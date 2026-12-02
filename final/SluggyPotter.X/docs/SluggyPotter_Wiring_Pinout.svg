@@ -1,0 +1,378 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1800" height="1180" viewBox="0 0 1800 1180" font-family="Inter, Segoe UI, -apple-system, BlinkMacSystemFont, Arial, sans-serif">
+  <defs>
+    <filter id="cardShadow" x="-4%" y="-4%" width="108%" height="110%"><feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0F172A" flood-opacity="0.06"/></filter>
+    <filter id="boardShadow" x="-3%" y="-3%" width="106%" height="106%"><feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#0F172A" flood-opacity="0.09"/></filter>
+    <clipPath id="boardClip"><rect x="610" y="106" width="580" height="884" rx="14"/></clipPath>
+    <clipPath id="clip_34_106"><rect x="34" y="106" width="470" height="188" rx="10"/></clipPath>
+    <clipPath id="clip_34_306"><rect x="34" y="306" width="470" height="78" rx="10"/></clipPath>
+    <clipPath id="clip_34_396"><rect x="34" y="396" width="470" height="62" rx="10"/></clipPath>
+    <clipPath id="clip_34_470"><rect x="34" y="470" width="470" height="88" rx="10"/></clipPath>
+    <clipPath id="clip_34_570"><rect x="34" y="570" width="470" height="112" rx="10"/></clipPath>
+    <clipPath id="clip_34_694"><rect x="34" y="694" width="470" height="190" rx="10"/></clipPath>
+    <clipPath id="clip_1296_106"><rect x="1296" y="106" width="470" height="86" rx="10"/></clipPath>
+    <clipPath id="clip_1296_206"><rect x="1296" y="206" width="470" height="98" rx="10"/></clipPath>
+    <clipPath id="clip_1296_318"><rect x="1296" y="318" width="470" height="148" rx="10"/></clipPath>
+    <clipPath id="clip_1296_480"><rect x="1296" y="480" width="470" height="98" rx="10"/></clipPath>
+    <clipPath id="clip_1296_592"><rect x="1296" y="592" width="470" height="148" rx="10"/></clipPath>
+  </defs>
+  <g id="layer-bg">
+    <rect x="0" y="0" width="1800" height="1180" fill="#FFFFFF"/>
+    <rect x="18" y="84" width="1764" height="916" rx="14" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1.2"/>
+    <text x="34" y="42" font-size="24" font-weight="800" fill="#0F172A" letter-spacing="-0.3">ECE-118 Sluggy Potter — Updated Uno32 Pinout &amp; Wiring Diagram</text>
+    <text x="34" y="66" font-size="13.5" font-weight="500" fill="#475569">ChipKit Uno32 (PIC32MX320F128H) + ECE-118 I/O Shield • Matched 1:1 to SluggyHardware.h (Drive ENB = Left, ENA = Right, V-4 Beacon ADC, 45° MG90S Gate Clamp)</text>
+    <rect x="1488" y="24" width="278" height="38" rx="8" fill="#EFF6FF" stroke="#BFDBFE" stroke-width="1.2"/>
+    <text x="1627" y="41" font-size="11.5" font-weight="700" text-anchor="middle" fill="#1E40AF">REV: COMPETITION HARNESS + V-4 ADC</text>
+    <text x="1627" y="55" font-size="10.5" font-weight="600" text-anchor="middle" fill="#3B82F6">From-Scratch ES_Framework • LED_BANK1 | LED_BANK3</text>
+    <text x="34" y="99" font-size="11" font-weight="700" fill="#64748B" letter-spacing="0.8">ACTUATORS &amp; DIGITAL INPUTS (LEFT HEADERS Z / Y / X)</text>
+    <text x="1296" y="99" font-size="11" font-weight="700" fill="#64748B" letter-spacing="0.8">ANALOG SENSORS &amp; THRESHOLDS (RIGHT HEADERS V / W, 10-BIT ADC)</text>
+  </g>
+  <g id="layer-board">
+    <rect x="610" y="106" width="580" height="884" rx="14" fill="#FFFFFF" stroke="#334155" stroke-width="2" filter="url(#boardShadow)"/>
+    <rect x="610" y="106" width="580" height="60" fill="#0F172A" clip-path="url(#boardClip)"/>
+    <text x="900.0" y="133" font-size="17" font-weight="800" text-anchor="middle" fill="#FFFFFF">ChipKit Uno32 + ECE-118 I/O Shield</text>
+    <text x="900.0" y="153" font-size="11.5" font-weight="500" text-anchor="middle" fill="#CBD5E1">PIC32MX320F128H (80 MHz) • Active Signals, Reserved Pins &amp; Shield Jumpers</text>
+    <line x1="900" y1="174" x2="900" y2="736" stroke="#CBD5E1" stroke-width="1.3" stroke-dasharray="5,4"/>
+    <text x="624" y="185" font-size="11.5" font-weight="800" fill="#1E293B">PORT_Z (Left Header)</text>
+    <text x="624" y="373" font-size="11.5" font-weight="800" fill="#1E293B">PORT_Y (Left Header)</text>
+    <text x="624" y="563" font-size="11.5" font-weight="800" fill="#1E293B">PORT_X (Left Header)</text>
+    <rect x="760" y="550" width="128" height="17" rx="4" fill="#FEF3C7" stroke="#F59E0B" stroke-width="1"/>
+    <text x="824" y="562" font-size="9.5" font-weight="700" text-anchor="middle" fill="#92400E">Pull JP7 Bank 2!</text>
+    <text x="1176" y="185" font-size="11.5" font-weight="800" text-anchor="end" fill="#1E293B">PORT_V (Right ADC)</text>
+    <text x="1176" y="596" font-size="11.5" font-weight="800" text-anchor="end" fill="#1E293B">PORT_W (Right ADC)</text>
+    <rect x="626" y="746" width="548" height="230" rx="10" fill="#FFFBEB" stroke="#F59E0B" stroke-width="1.6"/>
+    <text x="640" y="768" font-size="12.5" font-weight="800" fill="#92400E">MANDATORY HARDWARE &amp; JUMPER CHECKLIST (Uno32 I/O Board Manual)</text>
+    <line x1="638" y1="776" x2="1162" y2="776" stroke="#FCD34D" stroke-width="1"/>
+    <circle cx="644" cy="792" r="3" fill="#D97706"/>
+    <text x="654" y="796" font-size="10.5" font-weight="700" fill="#78350F">JP7 (LED CONTROL):</text>
+    <text x="766" y="796" font-size="10.1" font-weight="500" fill="#451A03">REMOVE Bank 2 jumper (RN10 fights X-07..X-10); LED_BANK1 &amp; BANK3 only.</text>
+    <circle cx="644" cy="821" r="3" fill="#D97706"/>
+    <text x="654" y="825" font-size="10.5" font-weight="700" fill="#78350F">J2 (SPI_CHOICE):</text>
+    <text x="766" y="825" font-size="10.1" font-weight="500" fill="#451A03">Keep BOTH jumpers UP (SPI MASTER) for X-07 (RG7) &amp; X-09 (RG8).</text>
+    <circle cx="644" cy="850" r="3" fill="#D97706"/>
+    <text x="654" y="854" font-size="10.5" font-weight="700" fill="#78350F">JP4 (Uno32 PWM5):</text>
+    <text x="766" y="854" font-size="10.1" font-weight="500" fill="#451A03">Verify OC5 / PWM jumper is installed so RD4 routes PWM5 to X-11 (Flywheel B).</text>
+    <circle cx="644" cy="879" r="3" fill="#D97706"/>
+    <text x="654" y="883" font-size="10.5" font-weight="700" fill="#78350F">JP1 (PDB Remote):</text>
+    <text x="766" y="883" font-size="10.1" font-weight="500" fill="#451A03">Wire mandatory competition Remote Power Switch across JP1 center + outer pin.</text>
+    <circle cx="644" cy="908" r="3" fill="#D97706"/>
+    <text x="654" y="912" font-size="10.5" font-weight="700" fill="#78350F">J1 Battery (6-30 V):</text>
+    <text x="766" y="912" font-size="10.1" font-weight="500" fill="#451A03">Keep J1 powered when sensors/motors attached (TL7726 clamps need J1 ON).</text>
+    <circle cx="644" cy="937" r="3" fill="#D97706"/>
+    <text x="654" y="941" font-size="10.5" font-weight="700" fill="#78350F">Pull-Ups &amp; UART:</text>
+    <text x="766" y="941" font-size="10.1" font-weight="500" fill="#451A03">External 10 kΩ pull-ups to 3.3 V on X-07..X-10 (X-08 lacks CN); skip Z-10/Z-12.</text>
+  </g>
+  <g id="layer-wires">
+    <path d="M 504.0 169.0 C 544.6 169.0, 579.4 206.0, 620.0 206.0" fill="none" stroke="#2563EB" stroke-width="2.2" stroke-linecap="round"/>
+    <circle cx="504.0" cy="169.0" r="3.2" fill="#2563EB"/>
+    <circle cx="620.0" cy="206.0" r="3.2" fill="#2563EB"/>
+    <path d="M 504.0 191.0 C 548.1 191.0, 582.9 238.0, 620.0 238.0" fill="none" stroke="#2563EB" stroke-width="2.2" stroke-linecap="round"/>
+    <circle cx="504.0" cy="191.0" r="3.2" fill="#2563EB"/>
+    <circle cx="620.0" cy="238.0" r="3.2" fill="#2563EB"/>
+    <path d="M 504.0 213.0 C 552.7 213.0, 587.5 270.0, 620.0 270.0" fill="none" stroke="#DC2626" stroke-width="2.2" stroke-linecap="round"/>
+    <circle cx="504.0" cy="213.0" r="3.2" fill="#DC2626"/>
+    <circle cx="620.0" cy="270.0" r="3.2" fill="#DC2626"/>
+    <path d="M 504.0 235.0 C 569.0 235.0, 594.5 426.0, 620.0 426.0" fill="none" stroke="#2563EB" stroke-width="2.2" stroke-linecap="round"/>
+    <circle cx="504.0" cy="235.0" r="3.2" fill="#2563EB"/>
+    <circle cx="620.0" cy="426.0" r="3.2" fill="#2563EB"/>
+    <path d="M 504.0 257.0 C 562.0 257.0, 587.5 490.0, 620.0 490.0" fill="none" stroke="#2563EB" stroke-width="2.2" stroke-linecap="round"/>
+    <circle cx="504.0" cy="257.0" r="3.2" fill="#2563EB"/>
+    <circle cx="620.0" cy="490.0" r="3.2" fill="#2563EB"/>
+    <path d="M 504.0 279.0 C 555.0 279.0, 580.6 522.0, 620.0 522.0" fill="none" stroke="#DC2626" stroke-width="2.2" stroke-linecap="round"/>
+    <circle cx="504.0" cy="279.0" r="3.2" fill="#DC2626"/>
+    <circle cx="620.0" cy="522.0" r="3.2" fill="#DC2626"/>
+    <path d="M 504.0 366.0 C 541.1 366.0, 567.8 302.0, 620.0 302.0" fill="none" stroke="#0D9488" stroke-width="2.3" stroke-linecap="round"/>
+    <circle cx="504.0" cy="366.0" r="3.2" fill="#0D9488"/>
+    <circle cx="620.0" cy="302.0" r="3.2" fill="#0D9488"/>
+    <path d="M 504.0 446.0 C 533.0 446.0, 556.2 334.0, 620.0 334.0" fill="none" stroke="#94A3B8" stroke-width="1.9" stroke-linecap="round" stroke-dasharray="6,5"/>
+    <circle cx="504.0" cy="446.0" r="3.2" fill="#94A3B8"/>
+    <circle cx="620.0" cy="334.0" r="3.2" fill="#94A3B8"/>
+    <path d="M 504.0 533.0 C 544.6 533.0, 579.4 394.0, 620.0 394.0" fill="none" stroke="#7C3AED" stroke-width="2.4" stroke-linecap="round"/>
+    <circle cx="504.0" cy="533.0" r="3.2" fill="#7C3AED"/>
+    <circle cx="620.0" cy="394.0" r="3.2" fill="#7C3AED"/>
+    <path d="M 504.0 634.0 C 538.8 634.0, 567.8 458.0, 620.0 458.0" fill="none" stroke="#DC2626" stroke-width="2.3" stroke-linecap="round"/>
+    <circle cx="504.0" cy="634.0" r="3.2" fill="#DC2626"/>
+    <circle cx="620.0" cy="458.0" r="3.2" fill="#DC2626"/>
+    <path d="M 504.0 662.0 C 587.5 662.0, 602.6 714.0, 620.0 714.0" fill="none" stroke="#C2410C" stroke-width="2.3" stroke-linecap="round"/>
+    <circle cx="504.0" cy="662.0" r="3.2" fill="#C2410C"/>
+    <circle cx="620.0" cy="714.0" r="3.2" fill="#C2410C"/>
+    <path d="M 504.0 762.0 C 544.6 762.0, 579.4 586.0, 620.0 586.0" fill="none" stroke="#D97706" stroke-width="2.2" stroke-linecap="round"/>
+    <circle cx="504.0" cy="762.0" r="3.2" fill="#D97706"/>
+    <circle cx="620.0" cy="586.0" r="3.2" fill="#D97706"/>
+    <path d="M 504.0 792.0 C 548.1 792.0, 582.9 618.0, 620.0 618.0" fill="none" stroke="#D97706" stroke-width="2.2" stroke-linecap="round"/>
+    <circle cx="504.0" cy="792.0" r="3.2" fill="#D97706"/>
+    <circle cx="620.0" cy="618.0" r="3.2" fill="#D97706"/>
+    <path d="M 504.0 822.0 C 552.7 822.0, 587.5 650.0, 620.0 650.0" fill="none" stroke="#D97706" stroke-width="2.2" stroke-linecap="round"/>
+    <circle cx="504.0" cy="822.0" r="3.2" fill="#D97706"/>
+    <circle cx="620.0" cy="650.0" r="3.2" fill="#D97706"/>
+    <path d="M 504.0 852.0 C 556.2 852.0, 591.0 682.0, 620.0 682.0" fill="none" stroke="#D97706" stroke-width="2.2" stroke-linecap="round"/>
+    <circle cx="504.0" cy="852.0" r="3.2" fill="#D97706"/>
+    <circle cx="620.0" cy="682.0" r="3.2" fill="#D97706"/>
+    <path d="M 1180.0 206.0 C 1232.2 206.0, 1243.8 171.0, 1296.0 171.0" fill="none" stroke="#94A3B8" stroke-width="1.9" stroke-linecap="round" stroke-dasharray="6,5"/>
+    <circle cx="1180.0" cy="206.0" r="3.2" fill="#94A3B8"/>
+    <circle cx="1296.0" cy="171.0" r="3.2" fill="#94A3B8"/>
+    <path d="M 1180.0 266.0 C 1232.2 266.0, 1243.8 268.0, 1296.0 268.0" fill="none" stroke="#0D9488" stroke-width="2.4" stroke-linecap="round"/>
+    <circle cx="1180.0" cy="266.0" r="3.2" fill="#0D9488"/>
+    <circle cx="1296.0" cy="268.0" r="3.2" fill="#0D9488"/>
+    <path d="M 1180.0 350.0 C 1232.2 350.0, 1243.8 388.0, 1296.0 388.0" fill="none" stroke="#15803D" stroke-width="2.2" stroke-linecap="round"/>
+    <circle cx="1180.0" cy="350.0" r="3.2" fill="#15803D"/>
+    <circle cx="1296.0" cy="388.0" r="3.2" fill="#15803D"/>
+    <path d="M 1180.0 382.0 C 1232.2 382.0, 1243.8 416.0, 1296.0 416.0" fill="none" stroke="#64748B" stroke-width="1.9" stroke-linecap="round" stroke-dasharray="6,5"/>
+    <circle cx="1180.0" cy="382.0" r="3.2" fill="#64748B"/>
+    <circle cx="1296.0" cy="416.0" r="3.2" fill="#64748B"/>
+    <path d="M 1180.0 414.0 C 1232.2 414.0, 1243.8 444.0, 1296.0 444.0" fill="none" stroke="#15803D" stroke-width="2.2" stroke-linecap="round"/>
+    <circle cx="1180.0" cy="414.0" r="3.2" fill="#15803D"/>
+    <circle cx="1296.0" cy="444.0" r="3.2" fill="#15803D"/>
+    <path d="M 1180.0 516.0 C 1232.2 516.0, 1243.8 543.0, 1296.0 543.0" fill="none" stroke="#B45309" stroke-width="2.4" stroke-linecap="round"/>
+    <circle cx="1180.0" cy="516.0" r="3.2" fill="#B45309"/>
+    <circle cx="1296.0" cy="543.0" r="3.2" fill="#B45309"/>
+    <path d="M 1180.0 626.0 C 1232.2 626.0, 1243.8 662.0, 1296.0 662.0" fill="none" stroke="#15803D" stroke-width="2.2" stroke-linecap="round"/>
+    <circle cx="1180.0" cy="626.0" r="3.2" fill="#15803D"/>
+    <circle cx="1296.0" cy="662.0" r="3.2" fill="#15803D"/>
+    <path d="M 1180.0 658.0 C 1232.2 658.0, 1243.8 690.0, 1296.0 690.0" fill="none" stroke="#64748B" stroke-width="1.9" stroke-linecap="round" stroke-dasharray="6,5"/>
+    <circle cx="1180.0" cy="658.0" r="3.2" fill="#64748B"/>
+    <circle cx="1296.0" cy="690.0" r="3.2" fill="#64748B"/>
+    <path d="M 1180.0 690.0 C 1232.2 690.0, 1243.8 718.0, 1296.0 718.0" fill="none" stroke="#15803D" stroke-width="2.2" stroke-linecap="round"/>
+    <circle cx="1180.0" cy="690.0" r="3.2" fill="#15803D"/>
+    <circle cx="1296.0" cy="718.0" r="3.2" fill="#15803D"/>
+  </g>
+  <g id="layer-cards">
+    <rect x="34" y="106" width="470" height="188" rx="10" fill="#FFFFFF" stroke="#DC2626" stroke-width="1.6" filter="url(#cardShadow)"/>
+    <rect x="34" y="106" width="470" height="44" fill="#FEF2F2" clip-path="url(#clip_34_106)"/>
+    <line x1="34" y1="150" x2="504" y2="150" stroke="#DC2626" stroke-opacity="0.28" stroke-width="1"/>
+    <text x="48" y="125" font-size="13.5" font-weight="700" fill="#991B1B">Drive H-Bridge (L298N #1)</text>
+    <text x="48" y="140" font-size="10.5" font-weight="500" fill="#475569">2 gear motors • battery via PDB • remove ENA/ENB jumpers</text>
+    <text x="50" y="173" font-size="11.5" font-weight="600" fill="#1E293B">IN1   Right Wheel Dir</text>
+    <text x="488" y="173" font-size="11.5" font-weight="700" font-family="Consolas, monospace" text-anchor="end" fill="#2563EB">→ Z-03</text>
+    <text x="50" y="195" font-size="11.5" font-weight="600" fill="#1E293B">IN2   Right Wheel Dir</text>
+    <text x="488" y="195" font-size="11.5" font-weight="700" font-family="Consolas, monospace" text-anchor="end" fill="#2563EB">→ Z-05</text>
+    <text x="50" y="217" font-size="11.5" font-weight="600" fill="#1E293B">ENA   Right Wheel PWM</text>
+    <text x="488" y="217" font-size="11.5" font-weight="700" font-family="Consolas, monospace" text-anchor="end" fill="#DC2626">→ Z-06</text>
+    <text x="50" y="239" font-size="11.5" font-weight="600" fill="#1E293B">IN3   Left Wheel Dir</text>
+    <text x="488" y="239" font-size="11.5" font-weight="700" font-family="Consolas, monospace" text-anchor="end" fill="#2563EB">→ Y-09</text>
+    <text x="50" y="261" font-size="11.5" font-weight="600" fill="#1E293B">IN4   Left Wheel Dir</text>
+    <text x="488" y="261" font-size="11.5" font-weight="700" font-family="Consolas, monospace" text-anchor="end" fill="#2563EB">→ Y-11</text>
+    <text x="50" y="283" font-size="11.5" font-weight="600" fill="#1E293B">ENB   Left Wheel PWM</text>
+    <text x="488" y="283" font-size="11.5" font-weight="700" font-family="Consolas, monospace" text-anchor="end" fill="#DC2626">→ Y-12</text>
+    <rect x="34" y="306" width="470" height="78" rx="10" fill="#FFFFFF" stroke="#0D9488" stroke-width="1.6" filter="url(#cardShadow)"/>
+    <rect x="34" y="306" width="470" height="44" fill="#F0FDFA" clip-path="url(#clip_34_306)"/>
+    <line x1="34" y1="350" x2="504" y2="350" stroke="#0D9488" stroke-opacity="0.28" stroke-width="1"/>
+    <text x="48" y="325" font-size="13.5" font-weight="700" fill="#115E59">2 kHz Opponent Beacon — Digital OUT</text>
+    <text x="48" y="340" font-size="10.5" font-weight="500" fill="#475569">Coaxial LEFT • 3.3 V PDB • recessed 1.0–1.5&quot; slit tube + baffle</text>
+    <rect x="392" y="314" width="100" height="18" rx="9" fill="#0D9488"/>
+    <text x="442.0" y="326.5" font-size="9.5" font-weight="700" text-anchor="middle" fill="#FFFFFF">Paired → V-4</text>
+    <text x="50" y="370" font-size="11.5" font-weight="600" fill="#1E293B">OUT  Comparator (Active-LOW)</text>
+    <text x="488" y="370" font-size="11.5" font-weight="700" font-family="Consolas, monospace" text-anchor="end" fill="#0D9488">→ Z-07</text>
+    <rect x="34" y="396" width="470" height="62" rx="10" fill="#F8FAFC" stroke="#94A3B8" stroke-width="1.6" filter="url(#cardShadow)" stroke-dasharray="6,4"/>
+    <rect x="34" y="396" width="470" height="39" fill="#F1F5F9" clip-path="url(#clip_34_396)"/>
+    <line x1="34" y1="435" x2="504" y2="435" stroke="#94A3B8" stroke-opacity="0.28" stroke-width="1"/>
+    <text x="48" y="415" font-size="13.5" font-weight="700" fill="#475569">Fan MOSFET (Optional)</text>
+    <text x="48" y="430" font-size="10.5" font-weight="500" fill="#475569">Optional cooling / downforce (initialized LOW)</text>
+    <rect x="420" y="404" width="72" height="18" rx="9" fill="#64748B"/>
+    <text x="456.0" y="416.5" font-size="9.5" font-weight="700" text-anchor="middle" fill="#FFFFFF">OPTIONAL</text>
+    <text x="50" y="450" font-size="11" font-weight="500" fill="#475569">MOSFET Gate Control (opt.)</text>
+    <text x="488" y="450" font-size="11" font-weight="700" font-family="Consolas, monospace" text-anchor="end" fill="#64748B">→ Z-11</text>
+    <rect x="34" y="470" width="470" height="88" rx="10" fill="#FFFFFF" stroke="#7C3AED" stroke-width="1.6" filter="url(#cardShadow)"/>
+    <rect x="34" y="470" width="470" height="44" fill="#F5F3FF" clip-path="url(#clip_34_470)"/>
+    <line x1="34" y1="514" x2="504" y2="514" stroke="#7C3AED" stroke-opacity="0.28" stroke-width="1"/>
+    <text x="48" y="489" font-size="13.5" font-weight="700" fill="#5B21B6">MG90S Gate Servo (Top Chute)</text>
+    <text x="48" y="504" font-size="10.5" font-weight="500" fill="#475569">+5 V &amp; GND from PDB 5 V rail • STRICT 45° clamp [1500..1950 µs]</text>
+    <rect x="413" y="478" width="79" height="18" rx="9" fill="#7C3AED"/>
+    <text x="452.5" y="490.5" font-size="9.5" font-weight="700" text-anchor="middle" fill="#FFFFFF">45° CLAMP</text>
+    <text x="50" y="537" font-size="11.5" font-weight="600" fill="#1E293B">Control Signal (orange wire)</text>
+    <text x="488" y="537" font-size="11.5" font-weight="700" font-family="Consolas, monospace" text-anchor="end" fill="#7C3AED">→ Y-07</text>
+    <rect x="34" y="570" width="470" height="112" rx="10" fill="#FFFFFF" stroke="#C2410C" stroke-width="1.6" filter="url(#cardShadow)"/>
+    <rect x="34" y="570" width="470" height="44" fill="#FFF7ED" clip-path="url(#clip_34_570)"/>
+    <line x1="34" y1="614" x2="504" y2="614" stroke="#C2410C" stroke-opacity="0.28" stroke-width="1"/>
+    <text x="48" y="589" font-size="13.5" font-weight="700" fill="#9A3412">Flywheel H-Bridge (L298N #2)</text>
+    <text x="48" y="604" font-size="10.5" font-weight="500" fill="#475569">IN1–IN4 hard-wired opposite • remove jumpers • check JP4</text>
+    <text x="50" y="638" font-size="11.5" font-weight="600" fill="#1E293B">ENA   Flywheel A (Left) PWM</text>
+    <text x="488" y="638" font-size="11.5" font-weight="700" font-family="Consolas, monospace" text-anchor="end" fill="#DC2626">→ Y-10</text>
+    <text x="50" y="666" font-size="11.5" font-weight="600" fill="#1E293B">ENB   Flywheel B (Right) PWM</text>
+    <text x="488" y="666" font-size="11.5" font-weight="700" font-family="Consolas, monospace" text-anchor="end" fill="#C2410C">→ X-11</text>
+    <rect x="34" y="694" width="470" height="190" rx="10" fill="#FFFFFF" stroke="#1D4ED8" stroke-width="1.6" filter="url(#cardShadow)"/>
+    <rect x="34" y="694" width="470" height="44" fill="#EFF6FF" clip-path="url(#clip_34_694)"/>
+    <line x1="34" y1="738" x2="504" y2="738" stroke="#1D4ED8" stroke-opacity="0.28" stroke-width="1"/>
+    <text x="48" y="713" font-size="13.5" font-weight="700" fill="#1E40AF">Bumper Switches ×4 (V-156-1C25)</text>
+    <text x="48" y="728" font-size="10.5" font-weight="500" fill="#475569">COM → GND, NO → pin • ext. 10 kΩ pull-ups to 3.3 V (Active-LOW)</text>
+    <text x="50" y="766" font-size="11.5" font-weight="600" fill="#1E293B">Front Right (FR)</text>
+    <text x="488" y="766" font-size="11.5" font-weight="700" font-family="Consolas, monospace" text-anchor="end" fill="#D97706">→ X-07</text>
+    <text x="50" y="796" font-size="11.5" font-weight="600" fill="#1E293B">Front Left  (FL)  (no internal CN pullup)</text>
+    <text x="488" y="796" font-size="11.5" font-weight="700" font-family="Consolas, monospace" text-anchor="end" fill="#D97706">→ X-08</text>
+    <text x="50" y="826" font-size="11.5" font-weight="600" fill="#1E293B">Rear Right  (RR)</text>
+    <text x="488" y="826" font-size="11.5" font-weight="700" font-family="Consolas, monospace" text-anchor="end" fill="#D97706">→ X-09</text>
+    <text x="50" y="856" font-size="11.5" font-weight="600" fill="#1E293B">Rear Left   (RL)</text>
+    <text x="488" y="856" font-size="11.5" font-weight="700" font-family="Consolas, monospace" text-anchor="end" fill="#D97706">→ X-10</text>
+    <rect x="34" y="898" width="470" height="88" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.4"/>
+    <text x="48" y="920" font-size="11.5" font-weight="700" fill="#0F172A">Mechanical &amp; Aiming Integration Notes</text>
+    <text x="48" y="939" font-size="10.5" fill="#334155">• Flywheels fire LEFT (+Y) coaxially with Z-07/V-4 Beacon &amp; V-8 Banner.</text>
+    <text x="48" y="956" font-size="10.5" fill="#334155">• CW perimeter riding puts left overhang ~1.5–3.5" from 8"-out Slime Towers.</text>
+    <text x="48" y="973" font-size="10.5" fill="#334155">• Sluggy_SetFeederServo() clamps Y-07 to [1500..1950 µs] to prevent chute stall.</text>
+    <rect x="1296" y="106" width="470" height="86" rx="10" fill="#F8FAFC" stroke="#94A3B8" stroke-width="1.6" filter="url(#cardShadow)" stroke-dasharray="6,4"/>
+    <rect x="1296" y="106" width="470" height="44" fill="#F1F5F9" clip-path="url(#clip_1296_106)"/>
+    <line x1="1296" y1="150" x2="1766" y2="150" stroke="#94A3B8" stroke-opacity="0.28" stroke-width="1"/>
+    <text x="1310" y="125" font-size="13.5" font-weight="700" fill="#475569">Track Wire Detector ×1 (Optional)</text>
+    <text x="1310" y="140" font-size="10.5" font-weight="500" fill="#475569">24–26 kHz peak detector • #define HAS_TRACK_WIRE 0 (drop-in)</text>
+    <rect x="1682" y="114" width="72" height="18" rx="9" fill="#64748B"/>
+    <text x="1718.0" y="126.5" font-size="9.5" font-weight="700" text-anchor="middle" fill="#FFFFFF">OPTIONAL</text>
+    <text x="1312" y="175" font-size="11.5" font-weight="700" font-family="Consolas, monospace" fill="#64748B">V-3 ←</text>
+    <text x="1368" y="175" font-size="11.5" font-weight="500" fill="#475569">Track Wire Peak OUT (AD_PORTV3)</text>
+    <rect x="1296" y="206" width="470" height="98" rx="10" fill="#FFFFFF" stroke="#0D9488" stroke-width="1.6" filter="url(#cardShadow)"/>
+    <rect x="1296" y="206" width="470" height="44" fill="#F0FDFA" clip-path="url(#clip_1296_206)"/>
+    <line x1="1296" y1="250" x2="1766" y2="250" stroke="#0D9488" stroke-opacity="0.28" stroke-width="1"/>
+    <text x="1310" y="225" font-size="13.5" font-weight="700" fill="#115E59">2 kHz Beacon Analog Envelope</text>
+    <text x="1310" y="240" font-size="10.5" font-weight="500" fill="#475569">Coaxial LEFT (w/ Z-07) • 0–3.3 V ADC peak-bisect &amp; range PWM</text>
+    <rect x="1675" y="214" width="79" height="18" rx="9" fill="#0D9488"/>
+    <text x="1714.5" y="226.5" font-size="9.5" font-weight="700" text-anchor="middle" fill="#FFFFFF">NEW • ADC</text>
+    <text x="1312" y="272" font-size="11.5" font-weight="700" font-family="Consolas, monospace" fill="#0D9488">V-4 ←</text>
+    <text x="1368" y="272" font-size="11.5" font-weight="600" fill="#0F172A">Beacon Analog ENV (AD_PORTV4)</text>
+    <text x="1368" y="291" font-size="10.2" font-weight="500" fill="#475569">Maps peakAdc [250..850] → Flywheel PWM [88%..55%]</text>
+    <rect x="1296" y="318" width="470" height="148" rx="10" fill="#FFFFFF" stroke="#15803D" stroke-width="1.6" filter="url(#cardShadow)"/>
+    <rect x="1296" y="318" width="470" height="44" fill="#F0FDF4" clip-path="url(#clip_1296_318)"/>
+    <line x1="1296" y1="362" x2="1766" y2="362" stroke="#15803D" stroke-opacity="0.28" stroke-width="1"/>
+    <text x="1310" y="337" font-size="13.5" font-weight="700" fill="#166534">Front Floor Tape ×2 Active (+1 Spare)</text>
+    <text x="1310" y="352" font-size="10.5" font-weight="500" fill="#475569">TCRT5000 black-tape • VCC = 3.3 V • TAPE_ENABLED_MASK = FL | FR</text>
+    <text x="1312" y="392" font-size="11.5" font-weight="700" font-family="Consolas, monospace" fill="#15803D">V-5 ←</text>
+    <text x="1368" y="392" font-size="11.5" font-weight="600" fill="#0F172A">Front Left   (FL — Active, AD_PORTV5)</text>
+    <text x="1312" y="420" font-size="11.5" font-weight="700" font-family="Consolas, monospace" fill="#64748B">V-6 ←</text>
+    <text x="1368" y="420" font-size="11.5" font-weight="500" fill="#64748B">Front Center (FC — Spare, unassigned)</text>
+    <text x="1312" y="448" font-size="11.5" font-weight="700" font-family="Consolas, monospace" fill="#15803D">V-7 ←</text>
+    <text x="1368" y="448" font-size="11.5" font-weight="600" fill="#0F172A">Front Right  (FR — Active, AD_PORTV7)</text>
+    <rect x="1296" y="480" width="470" height="98" rx="10" fill="#FFFFFF" stroke="#B45309" stroke-width="1.6" filter="url(#cardShadow)"/>
+    <rect x="1296" y="480" width="470" height="44" fill="#FFFBEB" clip-path="url(#clip_1296_480)"/>
+    <line x1="1296" y1="524" x2="1766" y2="524" stroke="#B45309" stroke-opacity="0.28" stroke-width="1"/>
+    <text x="1310" y="499" font-size="13.5" font-weight="700" fill="#92400E">Top Banner Tape Sensor ×1 (Active)</text>
+    <text x="1310" y="514" font-size="10.5" font-weight="500" fill="#475569">Left-facing at shooter exit (1.5–3.5&quot; overhang) • Tower/Stripe notch</text>
+    <text x="1312" y="547" font-size="11.5" font-weight="700" font-family="Consolas, monospace" fill="#B45309">V-8 ←</text>
+    <text x="1368" y="547" font-size="11.5" font-weight="600" fill="#0F172A">Top Banner Sensor (AD_PORTV8)</text>
+    <text x="1368" y="566" font-size="10.0" font-weight="500" fill="#475569">Bright tower (&lt;420) → Dark vertical stripe (≥580)</text>
+    <rect x="1296" y="592" width="470" height="148" rx="10" fill="#FFFFFF" stroke="#15803D" stroke-width="1.6" filter="url(#cardShadow)"/>
+    <rect x="1296" y="592" width="470" height="44" fill="#F0FDF4" clip-path="url(#clip_1296_592)"/>
+    <line x1="1296" y1="636" x2="1766" y2="636" stroke="#15803D" stroke-opacity="0.28" stroke-width="1"/>
+    <text x="1310" y="611" font-size="13.5" font-weight="700" fill="#166534">Rear Floor Tape ×2 Active (+1 Spare)</text>
+    <text x="1310" y="626" font-size="10.5" font-weight="500" fill="#475569">TCRT5000 black-tape • VCC = 3.3 V • TAPE_ENABLED_MASK = RL | RR</text>
+    <text x="1312" y="666" font-size="11.5" font-weight="700" font-family="Consolas, monospace" fill="#15803D">W-3 ←</text>
+    <text x="1368" y="666" font-size="11.5" font-weight="600" fill="#0F172A">Rear Left    (RL — Active, AD_PORTW3)</text>
+    <text x="1312" y="694" font-size="11.5" font-weight="700" font-family="Consolas, monospace" fill="#64748B">W-4 ←</text>
+    <text x="1368" y="694" font-size="11.5" font-weight="500" fill="#64748B">Rear Center  (RC — Spare, unassigned)</text>
+    <text x="1312" y="722" font-size="11.5" font-weight="700" font-family="Consolas, monospace" fill="#15803D">W-5 ←</text>
+    <text x="1368" y="722" font-size="11.5" font-weight="600" fill="#0F172A">Rear Right   (RR — Active, AD_PORTW5)</text>
+    <rect x="1296" y="754" width="470" height="232" rx="10" fill="#FFFFFF" stroke="#94A3B8" stroke-width="1.5" filter="url(#cardShadow)"/>
+    <text x="1312" y="778" font-size="12.5" font-weight="800" fill="#0F172A">CALIBRATED FIRMWARE PRESETS (SluggyHardware.h)</text>
+    <line x1="1310" y1="787" x2="1752" y2="787" stroke="#E2E8F0" stroke-width="1"/>
+    <text x="1312" y="809" font-size="10.8" font-weight="700" fill="#1E293B">Floor Tape (V-5/7, W-3/5):</text>
+    <text x="1466" y="809" font-size="10.5" font-weight="500" fill="#475569">DARK ≥ 600 ADC  |  WHITE ≤ 450 ADC (hysteresis)</text>
+    <text x="1312" y="838" font-size="10.8" font-weight="700" fill="#1E293B">Top Banner (V-8):</text>
+    <text x="1466" y="838" font-size="10.5" font-weight="500" fill="#475569">Tower Bright &lt; 420 (&gt;520 exit) | Banner ≥ 580 (≤480)</text>
+    <text x="1312" y="867" font-size="10.8" font-weight="700" fill="#1E293B">Beacon ADC (V-4):</text>
+    <text x="1466" y="867" font-size="10.5" font-weight="500" fill="#475569">Min ≥ 180 | Shootable ≥ 220 | 250..850 → 88..55% PWM</text>
+    <text x="1312" y="896" font-size="10.8" font-weight="700" fill="#1E293B">Tower Shooter PWM:</text>
+    <text x="1466" y="896" font-size="10.5" font-weight="500" fill="#475569">82% dual flywheel duty (2-ball volley per Slime Tower)</text>
+    <text x="1312" y="925" font-size="10.8" font-weight="700" fill="#1E293B">MG90S Gate (Y-07):</text>
+    <text x="1466" y="925" font-size="10.5" font-weight="500" fill="#475569">Hold 1500 µs | Wiggle 1550 µs | Feed 1950 µs (max +450)</text>
+    <text x="1312" y="954" font-size="10.8" font-weight="700" fill="#1E293B">Debouncers &amp; Spare ADC:</text>
+    <text x="1466" y="954" font-size="10.5" font-weight="500" fill="#475569">Bumpers 30 ms | Beacon 20 ms | Unused: W-6, W-7, W-8</text>
+  </g>
+  <g id="layer-pins">
+    <rect x="620" y="195.0" width="64" height="22" rx="5" fill="#2563EB"/>
+    <text x="652.0" y="210.2" font-size="11.5" font-weight="700" font-family="Consolas, Cascadia Mono, Menlo, monospace" text-anchor="middle" fill="#FFFFFF">Z-03</text>
+    <text x="692" y="210.0" font-size="11.5" font-weight="600" fill="#0F172A">Drive R IN1</text>
+    <rect x="620" y="227.0" width="64" height="22" rx="5" fill="#2563EB"/>
+    <text x="652.0" y="242.2" font-size="11.5" font-weight="700" font-family="Consolas, Cascadia Mono, Menlo, monospace" text-anchor="middle" fill="#FFFFFF">Z-05</text>
+    <text x="692" y="242.0" font-size="11.5" font-weight="600" fill="#0F172A">Drive R IN2</text>
+    <rect x="620" y="259.0" width="64" height="22" rx="5" fill="#DC2626"/>
+    <text x="652.0" y="274.2" font-size="11.5" font-weight="700" font-family="Consolas, Cascadia Mono, Menlo, monospace" text-anchor="middle" fill="#FFFFFF">Z-06</text>
+    <text x="692" y="274.0" font-size="11.5" font-weight="600" fill="#0F172A">PWM1 Drive R ENA</text>
+    <rect x="620" y="291.0" width="64" height="22" rx="5" fill="#2563EB"/>
+    <text x="652.0" y="306.2" font-size="11.5" font-weight="700" font-family="Consolas, Cascadia Mono, Menlo, monospace" text-anchor="middle" fill="#FFFFFF">Z-07</text>
+    <text x="692" y="306.0" font-size="11.5" font-weight="600" fill="#0F172A">Beacon 2 kHz Dig IN</text>
+    <rect x="620" y="323.0" width="64" height="22" rx="5" fill="#F1F5F9" stroke="#94A3B8" stroke-width="1.3" stroke-dasharray="4,3"/>
+    <text x="652.0" y="338.2" font-size="11.5" font-weight="700" font-family="Consolas, Cascadia Mono, Menlo, monospace" text-anchor="middle" fill="#475569">Z-11</text>
+    <text x="692" y="338.0" font-size="11.5" font-weight="500" fill="#64748B">Fan MOSFET (opt.)</text>
+    <rect x="620" y="383.0" width="64" height="22" rx="5" fill="#7C3AED"/>
+    <text x="652.0" y="398.2" font-size="11.5" font-weight="700" font-family="Consolas, Cascadia Mono, Menlo, monospace" text-anchor="middle" fill="#FFFFFF">Y-07</text>
+    <text x="692" y="398.0" font-size="11.5" font-weight="600" fill="#0F172A">MG90S Gate Servo (45°)</text>
+    <rect x="620" y="415.0" width="64" height="22" rx="5" fill="#2563EB"/>
+    <text x="652.0" y="430.2" font-size="11.5" font-weight="700" font-family="Consolas, Cascadia Mono, Menlo, monospace" text-anchor="middle" fill="#FFFFFF">Y-09</text>
+    <text x="692" y="430.0" font-size="11.5" font-weight="600" fill="#0F172A">Drive L IN3</text>
+    <rect x="620" y="447.0" width="64" height="22" rx="5" fill="#DC2626"/>
+    <text x="652.0" y="462.2" font-size="11.5" font-weight="700" font-family="Consolas, Cascadia Mono, Menlo, monospace" text-anchor="middle" fill="#FFFFFF">Y-10</text>
+    <text x="692" y="462.0" font-size="11.5" font-weight="600" fill="#0F172A">PWM3 Flywheel A ENA</text>
+    <rect x="620" y="479.0" width="64" height="22" rx="5" fill="#2563EB"/>
+    <text x="652.0" y="494.2" font-size="11.5" font-weight="700" font-family="Consolas, Cascadia Mono, Menlo, monospace" text-anchor="middle" fill="#FFFFFF">Y-11</text>
+    <text x="692" y="494.0" font-size="11.5" font-weight="600" fill="#0F172A">Drive L IN4</text>
+    <rect x="620" y="511.0" width="64" height="22" rx="5" fill="#DC2626"/>
+    <text x="652.0" y="526.2" font-size="11.5" font-weight="700" font-family="Consolas, Cascadia Mono, Menlo, monospace" text-anchor="middle" fill="#FFFFFF">Y-12</text>
+    <text x="692" y="526.0" font-size="11.5" font-weight="600" fill="#0F172A">PWM2 Drive L ENB</text>
+    <rect x="620" y="575.0" width="64" height="22" rx="5" fill="#D97706"/>
+    <text x="652.0" y="590.2" font-size="11.5" font-weight="700" font-family="Consolas, Cascadia Mono, Menlo, monospace" text-anchor="middle" fill="#FFFFFF">X-07</text>
+    <text x="692" y="590.0" font-size="11.5" font-weight="600" fill="#0F172A">Bumper FR</text>
+    <rect x="620" y="607.0" width="64" height="22" rx="5" fill="#D97706"/>
+    <text x="652.0" y="622.2" font-size="11.5" font-weight="700" font-family="Consolas, Cascadia Mono, Menlo, monospace" text-anchor="middle" fill="#FFFFFF">X-08</text>
+    <text x="692" y="622.0" font-size="11.5" font-weight="600" fill="#0F172A">Bumper FL (no CN pullup)</text>
+    <rect x="620" y="639.0" width="64" height="22" rx="5" fill="#D97706"/>
+    <text x="652.0" y="654.2" font-size="11.5" font-weight="700" font-family="Consolas, Cascadia Mono, Menlo, monospace" text-anchor="middle" fill="#FFFFFF">X-09</text>
+    <text x="692" y="654.0" font-size="11.5" font-weight="600" fill="#0F172A">Bumper RR</text>
+    <rect x="620" y="671.0" width="64" height="22" rx="5" fill="#D97706"/>
+    <text x="652.0" y="686.2" font-size="11.5" font-weight="700" font-family="Consolas, Cascadia Mono, Menlo, monospace" text-anchor="middle" fill="#FFFFFF">X-10</text>
+    <text x="692" y="686.0" font-size="11.5" font-weight="600" fill="#0F172A">Bumper RL</text>
+    <rect x="620" y="703.0" width="64" height="22" rx="5" fill="#DC2626"/>
+    <text x="652.0" y="718.2" font-size="11.5" font-weight="700" font-family="Consolas, Cascadia Mono, Menlo, monospace" text-anchor="middle" fill="#FFFFFF">X-11</text>
+    <text x="692" y="718.0" font-size="11.5" font-weight="600" fill="#0F172A">PWM5 Flywheel B ENB</text>
+    <rect x="1116" y="195.0" width="64" height="22" rx="5" fill="#F1F5F9" stroke="#94A3B8" stroke-width="1.3" stroke-dasharray="4,3"/>
+    <text x="1148.0" y="210.2" font-size="11.5" font-weight="700" font-family="Consolas, Cascadia Mono, Menlo, monospace" text-anchor="middle" fill="#475569">V-3</text>
+    <text x="1108" y="210.0" font-size="11.5" font-weight="500" text-anchor="end" fill="#64748B">AN2 Track Wire (opt.)</text>
+    <rect x="1116" y="255.0" width="64" height="22" rx="5" fill="#0D9488"/>
+    <text x="1148.0" y="270.2" font-size="11.5" font-weight="700" font-family="Consolas, Cascadia Mono, Menlo, monospace" text-anchor="middle" fill="#FFFFFF">V-4</text>
+    <text x="1108" y="270.0" font-size="11.5" font-weight="600" text-anchor="end" fill="#0F172A">AN3 Beacon Analog Env</text>
+    <rect x="1116" y="339.0" width="64" height="22" rx="5" fill="#15803D"/>
+    <text x="1148.0" y="354.2" font-size="11.5" font-weight="700" font-family="Consolas, Cascadia Mono, Menlo, monospace" text-anchor="middle" fill="#FFFFFF">V-5</text>
+    <text x="1108" y="354.0" font-size="11.5" font-weight="600" text-anchor="end" fill="#0F172A">AN4 Tape Front-Left</text>
+    <rect x="1116" y="371.0" width="64" height="22" rx="5" fill="#F1F5F9" stroke="#94A3B8" stroke-width="1.3" stroke-dasharray="4,3"/>
+    <text x="1148.0" y="386.2" font-size="11.5" font-weight="700" font-family="Consolas, Cascadia Mono, Menlo, monospace" text-anchor="middle" fill="#475569">V-6</text>
+    <text x="1108" y="386.0" font-size="11.5" font-weight="500" text-anchor="end" fill="#64748B">AN5 Tape Front-Center (spare)</text>
+    <rect x="1116" y="403.0" width="64" height="22" rx="5" fill="#15803D"/>
+    <text x="1148.0" y="418.2" font-size="11.5" font-weight="700" font-family="Consolas, Cascadia Mono, Menlo, monospace" text-anchor="middle" fill="#FFFFFF">V-7</text>
+    <text x="1108" y="418.0" font-size="11.5" font-weight="600" text-anchor="end" fill="#0F172A">AN8 Tape Front-Right</text>
+    <rect x="1116" y="505.0" width="64" height="22" rx="5" fill="#B45309"/>
+    <text x="1148.0" y="520.2" font-size="11.5" font-weight="700" font-family="Consolas, Cascadia Mono, Menlo, monospace" text-anchor="middle" fill="#FFFFFF">V-8</text>
+    <text x="1108" y="520.0" font-size="11.5" font-weight="600" text-anchor="end" fill="#0F172A">AN9 Top Banner (left exit)</text>
+    <rect x="1116" y="615.0" width="64" height="22" rx="5" fill="#15803D"/>
+    <text x="1148.0" y="630.2" font-size="11.5" font-weight="700" font-family="Consolas, Cascadia Mono, Menlo, monospace" text-anchor="middle" fill="#FFFFFF">W-3</text>
+    <text x="1108" y="630.0" font-size="11.5" font-weight="600" text-anchor="end" fill="#0F172A">AN11 Tape Rear-Left</text>
+    <rect x="1116" y="647.0" width="64" height="22" rx="5" fill="#F1F5F9" stroke="#94A3B8" stroke-width="1.3" stroke-dasharray="4,3"/>
+    <text x="1148.0" y="662.2" font-size="11.5" font-weight="700" font-family="Consolas, Cascadia Mono, Menlo, monospace" text-anchor="middle" fill="#475569">W-4</text>
+    <text x="1108" y="662.0" font-size="11.5" font-weight="500" text-anchor="end" fill="#64748B">AN10 Tape Rear-Center (spare)</text>
+    <rect x="1116" y="679.0" width="64" height="22" rx="5" fill="#15803D"/>
+    <text x="1148.0" y="694.2" font-size="11.5" font-weight="700" font-family="Consolas, Cascadia Mono, Menlo, monospace" text-anchor="middle" fill="#FFFFFF">W-5</text>
+    <text x="1108" y="694.0" font-size="11.5" font-weight="600" text-anchor="end" fill="#0F172A">AN13 Tape Rear-Right</text>
+  </g>
+  <g id="layer-footer">
+    <rect x="34" y="1012" width="696" height="146" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.4"/>
+    <text x="50" y="1036" font-size="12.5" font-weight="800" fill="#0F172A">PIN TYPE &amp; SIGNAL LEGEND</text>
+    <rect x="50" y="1054" width="26" height="16" rx="4" fill="#DC2626"/>
+    <text x="84" y="1066" font-size="10.8" font-weight="600" fill="#334155">PWM Output (Timer 2: Z-06, Y-10, Y-12, X-11)</text>
+    <rect x="50" y="1084" width="26" height="16" rx="4" fill="#7C3AED"/>
+    <text x="84" y="1096" font-size="10.8" font-weight="600" fill="#334155">RC Servo (Timer 4: Y-07, 45° clamped)</text>
+    <rect x="50" y="1114" width="26" height="16" rx="4" fill="#15803D"/>
+    <text x="84" y="1126" font-size="10.8" font-weight="600" fill="#334155">ADC Floor Tape (V-5, V-7, W-3, W-5)</text>
+    <rect x="382" y="1054" width="26" height="16" rx="4" fill="#0D9488"/>
+    <text x="416" y="1066" font-size="10.8" font-weight="600" fill="#334155">ADC Beacon Env / Banner (V-4 Teal / V-8 Gold)</text>
+    <rect x="382" y="1084" width="26" height="16" rx="4" fill="#2563EB"/>
+    <text x="416" y="1096" font-size="10.8" font-weight="600" fill="#334155">Digital Dir / Beacon IN (Z-03/05/07, Y-09/11)</text>
+    <rect x="382" y="1114" width="26" height="16" rx="4" fill="#D97706"/>
+    <text x="416" y="1126" font-size="10.8" font-weight="600" fill="#334155">LED-Shared Digital Bumpers (X-07..X-10, NO Bank 2!)</text>
+    <rect x="50" y="1137" width="26" height="14" rx="4" fill="#F1F5F9" stroke="#94A3B8" stroke-width="1.2" stroke-dasharray="3,2"/>
+    <text x="84" y="1148" font-size="10.5" font-weight="500" fill="#64748B">Dashed = Optional / Spare Pin (Z-11, V-3, V-6, W-4 — left unassigned by default)</text>
+    <rect x="750" y="1012" width="1016" height="146" rx="10" fill="#FFF7ED" stroke="#FDBA74" stroke-width="1.5"/>
+    <text x="768" y="1036" font-size="12.5" font-weight="800" fill="#9A3412">POWER DISTRIBUTION, HARDWARE TIMERS &amp; SAFETY RULES</text>
+    <text x="768" y="1060" font-size="10.8" font-weight="700" fill="#7C2D12">Power Rails (PDB):</text>
+    <text x="888" y="1060" font-size="10.3" font-weight="500" fill="#431407">J1 Battery (6–30 V) → L298N #1/#2 Vmotor | PDB 5 V → MG90S Servo | PDB 3.3 V → Tape, Beacon, 10 kΩ Pull-Ups | Common GND.</text>
+    <text x="768" y="1085" font-size="10.8" font-weight="700" fill="#7C2D12">Timer Allocation:</text>
+    <text x="888" y="1085" font-size="10.3" font-weight="500" fill="#431407">Timer 1 = ES_Timers (framework) | Timer 2 = pwm.c (4× PWM outputs) | Timer 4 = RC_Servo.c (Y-07) | Timer 3 = Free (skip timers.c).</text>
+    <text x="768" y="1110" font-size="10.8" font-weight="700" fill="#7C2D12">Shield Protection:</text>
+    <text x="888" y="1110" font-size="10.3" font-weight="500" fill="#431407">Sluggy_Init() enables LED_BANK1 (Red) &amp; LED_BANK3 (Green) only; HAL blocks LED_BANK2 so X-07..X-10 bumpers stay safe.</text>
+    <text x="768" y="1135" font-size="10.8" font-weight="700" fill="#7C2D12">Spare I/O Inventory:</text>
+    <text x="888" y="1135" font-size="10.3" font-weight="500" fill="#431407">Unused: V-3 (Track Wire opt.), V-6 (FC), W-4 (RC), W-6/W-7/W-8 (ADC), Z-08/Z-09/Y-06/X-03/X-04 (Servo), Z-04, Y-04. Never use Z-10/Z-12.</text>
+  </g>
+</svg>
