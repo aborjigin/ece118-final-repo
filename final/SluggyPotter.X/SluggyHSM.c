@@ -22,6 +22,7 @@
  *        (3.0 s < 5.0 s rule) via inward-arc bypass.
  ****************************************************************************/
 
+#include <stdio.h>
 #include "ES_Configure.h"
 #include "ES_Framework.h"
 #include "BOARD.h"
@@ -76,10 +77,27 @@ static uint8_t ballsRemaining  = MAX_AMMO_BALLS;
  * PRIVATE HELPER FUNCTIONS                                                    *
  ******************************************************************************/
 
+#ifndef BENCH_TEST_LANE_TOWER
 static uint8_t BothTasksAttempted(void)
 {
     return (opponentVolleys >= MIN_OPPONENT_VOLLEYS) &&
            (towerVolleys >= MIN_TOWER_VOLLEYS);
+}
+#endif
+
+static uint8_t HandleBumpInActiveState(uint16_t bumpMask)
+{
+#ifdef BENCH_TEST_LANE_TOWER
+    if (Sluggy_IsBackingUp()) {
+        printf("[%lu ms] BUMP_PRESSED (0x%02X) -> IGNORED (backing up)\r\n",
+                (unsigned long)ES_Timer_GetTime(), (unsigned int)bumpMask);
+        return FALSE;
+    }
+    printf("[%lu ms] BUMP_PRESSED (0x%02X) -> AvoidanceState\r\n",
+            (unsigned long)ES_Timer_GetTime(), (unsigned int)bumpMask);
+#endif
+    SubAvoidance_SetTrigger(AVOID_REASON_BUMP, bumpMask);
+    return TRUE;
 }
 
 /*******************************************************************************
@@ -90,6 +108,16 @@ uint8_t InitSluggyHSM(uint8_t Priority)
 {
     MyPriority   = Priority;
     CurrentState = InitPState;
+
+#ifdef BENCH_TEST_LANE_TOWER
+    printf("\r\n================================================================\r\n");
+    printf("  SLUGGY POTTER: LANE-KEEP + TOWER TEST MODE ACTIVE\r\n");
+    printf("  - Starts directly in PerimeterSearchState (skips OpponentStrike)\r\n");
+    printf("  - Continuous run (no 120 s match timer / ammo DoneState cutoff)\r\n");
+    printf("  - Bumpers logged on LED_BANK1 + serial;\r\n");
+    printf("    Forward -> AvoidanceState | Backing Up -> Wheels IGNORE bumps\r\n");
+    printf("================================================================\r\n");
+#endif
 
     if (ES_PostToService(MyPriority, INIT_EVENT) == TRUE) {
         return TRUE;
@@ -110,13 +138,16 @@ ES_Event RunSluggyHSM(ES_Event ThisEvent)
 
     ES_Tattle();
 
+#ifndef BENCH_TEST_LANE_TOWER
     // Global 2-minute competition round timeout check
     if ((CurrentState != InitPState) && (CurrentState != DoneState) &&
         (ThisEvent.EventType == ES_TIMEOUT) && (ThisEvent.EventParam == MATCH_TIMER)) {
         nextState = DoneState;
         makeTransition = TRUE;
         ThisEvent.EventType = ES_NO_EVENT;
-    } else {
+    } else
+#endif
+    {
         switch (CurrentState) {
         case InitPState:
             if (ThisEvent.EventType == ES_INIT) {
@@ -124,10 +155,15 @@ ES_Event RunSluggyHSM(ES_Event ThisEvent)
                 towerVolleys    = 0;
                 ballsRemaining  = MAX_AMMO_BALLS;
 
+#ifdef BENCH_TEST_LANE_TOWER
+                // Lane-Keep + Tower test mode skips OpponentStrikeState and runs continuously
+                nextState = PerimeterSearchState;
+#else
                 ES_Timer_InitTimer(MATCH_TIMER, MATCH_DURATION_MS);
 
                 // Start in center with unobstructed 360-deg opponent lock
                 nextState = OpponentStrikeState;
+#endif
                 makeTransition = TRUE;
                 ThisEvent.EventType = ES_NO_EVENT;
             }
@@ -196,29 +232,42 @@ ES_Event RunSluggyHSM(ES_Event ThisEvent)
 
                 switch (ThisEvent.EventType) {
                 case BUMP_PRESSED:
-                    SubAvoidance_SetTrigger(AVOID_REASON_BUMP, ThisEvent.EventParam);
-                    nextState = AvoidanceState;
-                    makeTransition = TRUE;
+                    if (HandleBumpInActiveState(ThisEvent.EventParam)) {
+                        nextState = AvoidanceState;
+                        makeTransition = TRUE;
+                    }
                     ThisEvent.EventType = ES_NO_EVENT;
                     break;
 
 #if !HAS_TRACK_WIRE
                 case TOWER_BODY_SEEN:
                 case BANNER_FOUND:
+#ifdef BENCH_TEST_LANE_TOWER
+                    if (SubPerimeter_IsWallStable()) {
+                        nextState = EngageTowerState;
+                        makeTransition = TRUE;
+                    }
+#else
                     if (SubPerimeter_IsWallStable() && (ballsRemaining > 0) &&
                         ((towerVolleys < MIN_TOWER_VOLLEYS) || BothTasksAttempted())) {
                         nextState = EngageTowerState;
                         makeTransition = TRUE;
                     }
+#endif
                     ThisEvent.EventType = ES_NO_EVENT;
                     break;
 #else
                 case TRACK_WIRE_FOUND:
+#ifdef BENCH_TEST_LANE_TOWER
+                    nextState = EngageTowerState;
+                    makeTransition = TRUE;
+#else
                     if ((ballsRemaining > 0) &&
                         ((towerVolleys < MIN_TOWER_VOLLEYS) || BothTasksAttempted())) {
                         nextState = EngageTowerState;
                         makeTransition = TRUE;
                     }
+#endif
                     ThisEvent.EventType = ES_NO_EVENT;
                     break;
 #endif
@@ -242,13 +291,20 @@ ES_Event RunSluggyHSM(ES_Event ThisEvent)
 
                 switch (ThisEvent.EventType) {
                 case BUMP_PRESSED:
-                    SubAvoidance_SetTrigger(AVOID_REASON_BUMP, ThisEvent.EventParam);
-                    nextState = AvoidanceState;
-                    makeTransition = TRUE;
+                    if (HandleBumpInActiveState(ThisEvent.EventParam)) {
+                        nextState = AvoidanceState;
+                        makeTransition = TRUE;
+                    }
                     ThisEvent.EventType = ES_NO_EVENT;
                     break;
 
                 case SHOT_FIRED:
+#ifdef BENCH_TEST_LANE_TOWER
+                    printf("[%lu ms] TEST SHOT_FIRED (tower=%u, param=%u)\r\n",
+                            (unsigned long)ES_Timer_GetTime(),
+                            (unsigned int)(towerVolleys + 1U),
+                            (unsigned int)ThisEvent.EventParam);
+#else
                     if (ballsRemaining > 0) {
                         ballsRemaining--;
                     }
@@ -256,11 +312,18 @@ ES_Event RunSluggyHSM(ES_Event ThisEvent)
                         nextState = DoneState;
                         makeTransition = TRUE;
                     }
+#endif
                     ThisEvent.EventType = ES_NO_EVENT;
                     break;
 
                 case VOLLEY_COMPLETE:
                     towerVolleys++;
+#ifdef BENCH_TEST_LANE_TOWER
+                    printf("[%lu ms] TEST VOLLEY_COMPLETE (towers=%u) -> PerimeterSearchState\r\n",
+                            (unsigned long)ES_Timer_GetTime(),
+                            (unsigned int)towerVolleys);
+                    nextState = PerimeterSearchState;
+#else
                     if (ballsRemaining == 0) {
                         nextState = DoneState;
                     } else if (opponentVolleys == 0) {
@@ -268,6 +331,7 @@ ES_Event RunSluggyHSM(ES_Event ThisEvent)
                     } else {
                         nextState = PerimeterSearchState;
                     }
+#endif
                     makeTransition = TRUE;
                     ThisEvent.EventType = ES_NO_EVENT;
                     break;
@@ -301,6 +365,15 @@ ES_Event RunSluggyHSM(ES_Event ThisEvent)
                 ThisEvent = RunSubAvoidanceHSM(ThisEvent);
 
                 switch (ThisEvent.EventType) {
+#ifdef BENCH_TEST_LANE_TOWER
+                case BUMP_PRESSED:
+                    printf("[%lu ms] BUMP_PRESSED (0x%02X) -> IGNORED (in AvoidanceState)\r\n",
+                            (unsigned long)ES_Timer_GetTime(),
+                            (unsigned int)ThisEvent.EventParam);
+                    ThisEvent.EventType = ES_NO_EVENT;
+                    break;
+#endif
+
                 case ES_TIMEOUT:
                     if ((ThisEvent.EventParam == NAV_TIMER) ||
                         (ThisEvent.EventParam == COLLISION_TIMER)) {

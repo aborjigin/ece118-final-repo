@@ -1,23 +1,23 @@
 /****************************************************************************
  * File:   SubTowerHSM.c
  * Description:
- *   2-Pass Slime Tower Engagement + Two-Edge Banner Centering Sub-HSM:
+ *   Dual-Sensor Slime Tower Engagement & Closed-Loop Centering Sub-HSM:
  *     1. Tower_ReversePreScan:    Backs up ~4.5" along boundary so Hole #1
- *                                 is guaranteed ahead of V-8, and resets latch.
+ *                                 is guaranteed ahead of V-4/V-8, resets latch.
  *     2. Tower_CrawlFindRim:      Pre-spins flywheels (TOWER_SHOOTER_PWM) and
- *                                 creeps CW at 24% until V-8 sees bright rim.
- *     3. Tower_CrawlFindBanner:   Creeps CW at 22% across tower body until V-8
- *                                 drops into Leading Edge 1 of dark banner.
- *     4. Tower_ScanFwdPastEdge:   Creeps CW (+20%) across banner until V-8 exits
- *                                 Trailing Edge 2 (BANNER_LOST) -> logs wFwdMs.
- *     5. Tower_ScanRevFindBanner: Reverses CW (-20%) to re-enter Trailing Edge 2.
- *     6. Tower_ScanRevPastEdge:   Reverses CW (-20%) across banner back to
- *                                 Leading Edge 1 (BANNER_LOST) -> logs wRevMs.
- *     7. Tower_CenterToMidpoint:  Advances CW (+20%) for avg/2 + lag + trim to
- *                                 park the barrel dead-center before firing.
- *     8. Tower_SpinUp + Burst:    Settles flywheels and fires 2 balls using the
+ *                                 creeps CW at 24% until V-4/V-8 sees bright rim.
+ *     3. Tower_CrawlFindBanner:   Creeps CW at 22% across tower body until a
+ *                                 top sensor enters the dark vertical banner.
+ *     4. Tower_CenterDualSensor:  Closed-loop centering using V-4 (Left/Lead)
+ *                                 + V-8 (Right/Trail) straddling shooter:
+ *                                   - 0x03 (both dark) -> locked center -> fire!
+ *                                   - Lead only        -> creep forward CW
+ *                                   - Trail only       -> reverse CW back to 0x03
+ *                                     (or narrow-stripe midpoint reverse if
+ *                                      a narrow gap Lead -> 0x00 -> Trail occurred)
+ *     5. Tower_SpinUp + Burst:    Settles flywheels and fires 2 balls using the
  *                                 45-deg clamped MG90S gate (Y-07).
- *     9. Tower_LeaveCooldown:     Drives CW for 1.4 s (~18") past this tower so
+ *     6. Tower_LeaveCooldown:     Drives CW for 1.4 s (~18") past this tower so
  *                                 the next search locks onto a DIFFERENT tower.
  ****************************************************************************/
 
@@ -35,14 +35,14 @@
 #define TOWER_REVERSE_SPEED     -32     /* Reverse pre-scan speed (%) */
 #define TOWER_REVERSE_MS        350     /* ~4.5 in backup along tape */
 #define TOWER_CRAWL_RIM_SPEED   24      /* Slow CW crawl looking for bright rim */
-#define TOWER_CRAWL_BANNER_SPD  22      /* Slower CW crawl to lock leading edge */
+#define TOWER_CRAWL_BANNER_SPD  22      /* Slower CW crawl to find dark banner */
 #define TOWER_CRAWL_TIMEOUT_MS  2500    /* Safety abort if rim/banner missed */
 
-#define TOWER_EDGE_SCAN_SPEED   20      /* Slow forward/reverse edge scan speed (%) */
-#define TOWER_MIN_STRIPE_MS     80      /* Minimum valid banner chord time (ms) */
-#define TOWER_MAX_STRIPE_MS     600     /* Max banner chord time before edge cap (ms) */
-#define TOWER_REV_REACQUIRE_MS  450     /* Max reverse time to re-enter banner (ms) */
+#define TOWER_CENTER_SPEED      18      /* Closed-loop dual-sensor creep speed (%) */
+#define TOWER_CENTER_TIMEOUT_MS 2200    /* Safety timeout on dual-sensor centering */
+#define TOWER_NARROW_GAP_MAX_MS 450     /* Max Lead->0->Trail gap for midpoint rev */
 #define TOWER_REACQUIRE_LAG_MS  35      /* Reversal backlash/hysteresis compensation (ms) */
+#define TOWER_BOTH_SETTLE_MS    30      /* Settle delay when entering already 0x03 */
 
 #define TOWER_SETTLE_SPIN_MS    300     /* Extra flywheel settle (already spun up) */
 #define TOWER_GATE_WIGGLE_MS    60      /* 5-deg micro-twitch inside 45-deg span */
@@ -54,15 +54,21 @@
 #define TOWER_LEAVE_SPEED       50      /* Cruise speed leaving scored tower (%) */
 #define TOWER_LEAVE_COOLDOWN_MS 1400    /* ~18 in CW travel past 12" tower */
 
+#if BANNER_SWAP_LR
+#define BANNER_LEAD_MASK        BANNER_RIGHT_MASK
+#define BANNER_TRAIL_MASK       BANNER_LEFT_MASK
+#else
+#define BANNER_LEAD_MASK        BANNER_LEFT_MASK
+#define BANNER_TRAIL_MASK       BANNER_RIGHT_MASK
+#endif
+
 typedef enum {
     InitPSubState,
     Tower_ReversePreScan,
     Tower_CrawlFindRim,
     Tower_CrawlFindBanner,
-    Tower_ScanFwdPastEdge,
-    Tower_ScanRevFindBanner,
-    Tower_ScanRevPastEdge,
-    Tower_CenterToMidpoint,
+    Tower_CenterDualSensor,
+    Tower_NarrowMidpointRev,
     Tower_SpinUp,
     Tower_GateWiggle,
     Tower_GateFeed,
@@ -76,10 +82,8 @@ static const char *StateNames[] = {
 	"Tower_ReversePreScan",
 	"Tower_CrawlFindRim",
 	"Tower_CrawlFindBanner",
-	"Tower_ScanFwdPastEdge",
-	"Tower_ScanRevFindBanner",
-	"Tower_ScanRevPastEdge",
-	"Tower_CenterToMidpoint",
+	"Tower_CenterDualSensor",
+	"Tower_NarrowMidpointRev",
 	"Tower_SpinUp",
 	"Tower_GateWiggle",
 	"Tower_GateFeed",
@@ -93,10 +97,12 @@ static const char *StateNames[] = {
  * PRIVATE MODULE VARIABLES                                                    *
  ******************************************************************************/
 static SubTowerHSMState_t CurrentState = InitPSubState;
-static uint8_t  shotsInVolley = 0;
-static uint32_t tEdgeStartMs  = 0;
-static uint16_t wFwdMs        = 200;
-static uint16_t wRevMs        = 200;
+static uint8_t  shotsInVolley  = 0;
+static uint8_t  lastBannerMask = 0x00;
+static uint8_t  sawLeadThenGap = FALSE;
+static uint8_t  everSawBanner  = FALSE;
+static uint32_t tGapStartMs    = 0;
+static uint16_t narrowRevMs    = 120;
 
 /*******************************************************************************
  * PRIVATE HELPER FUNCTIONS                                                    *
@@ -128,7 +134,7 @@ static void ApplyGuidedDriveCW(uint8_t tapeMask, int8_t baseSpeed)
 
 /*
  * Keeps CW alignment parallel along the inner tape edge while reversing
- * slowly across the banner during two-edge scanning.
+ * slowly during dual-sensor centering or narrow-stripe midpoint reverse.
  */
 static void ApplyGuidedReverseCW(uint8_t tapeMask, int8_t revSpeedMag)
 {
@@ -152,14 +158,63 @@ static void ApplyGuidedReverseCW(uint8_t tapeMask, int8_t revSpeedMag)
     }
 }
 
-static uint16_t ClampBannerChordMs(uint32_t elapsedMs)
+/*
+ * Closed-loop steering law for Tower_CenterDualSensor.
+ * Returns the next state (Tower_SpinUp, Tower_NarrowMidpointRev, or CurrentState).
+ */
+static SubTowerHSMState_t DriveForDualBannerMask(uint8_t mask, uint8_t tapeMask, uint8_t fromEntry)
 {
-    if (elapsedMs < TOWER_MIN_STRIPE_MS) {
-        elapsedMs = TOWER_MIN_STRIPE_MS;
-    } else if (elapsedMs > TOWER_MAX_STRIPE_MS) {
-        elapsedMs = TOWER_MAX_STRIPE_MS;
+    if (mask != 0) {
+        everSawBanner = TRUE;
     }
-    return (uint16_t)elapsedMs;
+
+    if (mask == BANNER_BOTH_MASK) {
+        Sluggy_StopMotors();
+        lastBannerMask = mask;
+        if (!fromEntry) {
+            return Tower_SpinUp;
+        }
+        return CurrentState;
+    }
+
+    if (mask == BANNER_LEAD_MASK) {
+        sawLeadThenGap = FALSE;
+        ApplyGuidedDriveCW(tapeMask, TOWER_CENTER_SPEED);
+    } else if (mask == BANNER_TRAIL_MASK) {
+        if (sawLeadThenGap) {
+            uint32_t gapMs = ES_Timer_GetTime() - tGapStartMs;
+            if (gapMs <= TOWER_NARROW_GAP_MAX_MS) {
+                int32_t revMs = (int32_t)(gapMs / 2U) +
+                                (int32_t)TOWER_REACQUIRE_LAG_MS +
+                                (int32_t)BANNER_CENTER_TRIM_MS;
+                if (revMs < 30) {
+                    revMs = 30;
+                } else if (revMs > 300) {
+                    revMs = 300;
+                }
+                narrowRevMs    = (uint16_t)revMs;
+                lastBannerMask = mask;
+                Sluggy_StopMotors();
+                if (!fromEntry) {
+                    return Tower_NarrowMidpointRev;
+                }
+                return CurrentState;
+            }
+            sawLeadThenGap = FALSE;
+        }
+        // Overshot a wide banner onto trailing sensor -> reverse CW back toward 0x03
+        ApplyGuidedReverseCW(tapeMask, TOWER_CENTER_SPEED);
+    } else {
+        // mask == 0x00: crossed off leading edge (record narrow-stripe gap start) or seeking
+        if ((mask != lastBannerMask) && (lastBannerMask == BANNER_LEAD_MASK)) {
+            sawLeadThenGap = TRUE;
+            tGapStartMs    = ES_Timer_GetTime();
+        }
+        ApplyGuidedDriveCW(tapeMask, TOWER_CENTER_SPEED);
+    }
+
+    lastBannerMask = mask;
+    return CurrentState;
 }
 
 /*******************************************************************************
@@ -170,12 +225,14 @@ uint8_t InitSubTowerHSM(void)
 {
     ES_Event returnEvent;
 
-    shotsInVolley = 0;
-    tEdgeStartMs  = 0;
-    wFwdMs        = 200;
-    wRevMs        = 200;
-    CurrentState  = InitPSubState;
-    returnEvent   = RunSubTowerHSM(INIT_EVENT);
+    shotsInVolley  = 0;
+    lastBannerMask = 0x00;
+    sawLeadThenGap = FALSE;
+    everSawBanner  = FALSE;
+    tGapStartMs    = 0;
+    narrowRevMs    = 120;
+    CurrentState   = InitPSubState;
+    returnEvent    = RunSubTowerHSM(INIT_EVENT);
     if (returnEvent.EventType == ES_NO_EVENT) {
         return TRUE;
     }
@@ -192,13 +249,16 @@ ES_Event RunSubTowerHSM(ES_Event ThisEvent)
     switch (CurrentState) {
     case InitPSubState:
         if (ThisEvent.EventType == ES_INIT) {
-            shotsInVolley = 0;
-            wFwdMs        = 200;
-            wRevMs        = 200;
-            if (Sluggy_IsBannerActive()) {
+            shotsInVolley  = 0;
+            lastBannerMask = 0x00;
+            sawLeadThenGap = FALSE;
+            everSawBanner  = FALSE;
+            tGapStartMs    = 0;
+            narrowRevMs    = 120;
+            if (Sluggy_GetCachedBannerMask() != 0) {
                 BannerChecker_EnableEdgeScanMode(TRUE);
                 Sluggy_SetLauncherPower(TOWER_SHOOTER_PWM);
-                nextState = Tower_ScanFwdPastEdge;
+                nextState = Tower_CenterDualSensor;
             } else {
                 nextState = Tower_ReversePreScan;
             }
@@ -257,7 +317,7 @@ ES_Event RunSubTowerHSM(ES_Event ThisEvent)
             break;
 
         case BANNER_FOUND:
-            nextState = Tower_ScanFwdPastEdge;
+            nextState = Tower_CenterDualSensor;
             makeTransition = TRUE;
             ThisEvent.EventType = ES_NO_EVENT;
             break;
@@ -294,8 +354,8 @@ ES_Event RunSubTowerHSM(ES_Event ThisEvent)
             break;
 
         case BANNER_FOUND:
-            // Leading Edge 1 found -> begin two-edge forward/reverse scan
-            nextState = Tower_ScanFwdPastEdge;
+            // First banner edge seen -> enter closed-loop dual-sensor centering
+            nextState = Tower_CenterDualSensor;
             makeTransition = TRUE;
             ThisEvent.EventType = ES_NO_EVENT;
             break;
@@ -317,152 +377,80 @@ ES_Event RunSubTowerHSM(ES_Event ThisEvent)
         }
         break;
 
-    case Tower_ScanFwdPastEdge:
-        switch (ThisEvent.EventType) {
-        case ES_ENTRY:
-            tEdgeStartMs = ES_Timer_GetTime();
-            Sluggy_SetLauncherPower(TOWER_SHOOTER_PWM);
-            BannerChecker_EnableEdgeScanMode(TRUE);
-            ApplyGuidedDriveCW(Sluggy_GetCachedTapeMask(), TOWER_EDGE_SCAN_SPEED);
-            ES_Timer_InitTimer(NAV_TIMER, TOWER_MAX_STRIPE_MS);
-            break;
-
-        case TAPE_DETECTED:
-        case TAPE_CLEARED:
-            ApplyGuidedDriveCW((uint8_t)ThisEvent.EventParam, TOWER_EDGE_SCAN_SPEED);
-            ThisEvent.EventType = ES_NO_EVENT;
-            break;
-
-        case BANNER_LOST:
-            wFwdMs = ClampBannerChordMs(ES_Timer_GetTime() - tEdgeStartMs);
-            Sluggy_StopMotors();
-            nextState = Tower_ScanRevFindBanner;
-            makeTransition = TRUE;
-            ThisEvent.EventType = ES_NO_EVENT;
-            break;
-
-        case ES_TIMEOUT:
-            if (ThisEvent.EventParam == NAV_TIMER) {
-                wFwdMs = ClampBannerChordMs(ES_Timer_GetTime() - tEdgeStartMs);
-                Sluggy_StopMotors();
-                nextState = Tower_ScanRevFindBanner;
-                makeTransition = TRUE;
-                ThisEvent.EventType = ES_NO_EVENT;
-            }
-            break;
-
-        case ES_EXIT:
-            ES_Timer_StopTimer(NAV_TIMER);
-            Sluggy_StopMotors();
-            break;
-
-        default:
-            break;
-        }
-        break;
-
-    case Tower_ScanRevFindBanner:
-        switch (ThisEvent.EventType) {
-        case ES_ENTRY:
-            ApplyGuidedReverseCW(Sluggy_GetCachedTapeMask(), TOWER_EDGE_SCAN_SPEED);
-            ES_Timer_InitTimer(NAV_TIMER, TOWER_REV_REACQUIRE_MS);
-            break;
-
-        case TAPE_DETECTED:
-        case TAPE_CLEARED:
-            ApplyGuidedReverseCW((uint8_t)ThisEvent.EventParam, TOWER_EDGE_SCAN_SPEED);
-            ThisEvent.EventType = ES_NO_EVENT;
-            break;
-
-        case BANNER_FOUND:
-            nextState = Tower_ScanRevPastEdge;
-            makeTransition = TRUE;
-            ThisEvent.EventType = ES_NO_EVENT;
-            break;
-
-        case ES_TIMEOUT:
-            if (ThisEvent.EventParam == NAV_TIMER) {
-                // Re-entry missed -> fall back to forward chord width
-                wRevMs = wFwdMs;
-                Sluggy_StopMotors();
-                nextState = Tower_CenterToMidpoint;
-                makeTransition = TRUE;
-                ThisEvent.EventType = ES_NO_EVENT;
-            }
-            break;
-
-        case ES_EXIT:
-            ES_Timer_StopTimer(NAV_TIMER);
-            Sluggy_StopMotors();
-            break;
-
-        default:
-            break;
-        }
-        break;
-
-    case Tower_ScanRevPastEdge:
-        switch (ThisEvent.EventType) {
-        case ES_ENTRY:
-            tEdgeStartMs = ES_Timer_GetTime();
-            ApplyGuidedReverseCW(Sluggy_GetCachedTapeMask(), TOWER_EDGE_SCAN_SPEED);
-            ES_Timer_InitTimer(NAV_TIMER, TOWER_MAX_STRIPE_MS);
-            break;
-
-        case TAPE_DETECTED:
-        case TAPE_CLEARED:
-            ApplyGuidedReverseCW((uint8_t)ThisEvent.EventParam, TOWER_EDGE_SCAN_SPEED);
-            ThisEvent.EventType = ES_NO_EVENT;
-            break;
-
-        case BANNER_LOST:
-            wRevMs = ClampBannerChordMs(ES_Timer_GetTime() - tEdgeStartMs);
-            Sluggy_StopMotors();
-            nextState = Tower_CenterToMidpoint;
-            makeTransition = TRUE;
-            ThisEvent.EventType = ES_NO_EVENT;
-            break;
-
-        case ES_TIMEOUT:
-            if (ThisEvent.EventParam == NAV_TIMER) {
-                wRevMs = ClampBannerChordMs(ES_Timer_GetTime() - tEdgeStartMs);
-                Sluggy_StopMotors();
-                nextState = Tower_CenterToMidpoint;
-                makeTransition = TRUE;
-                ThisEvent.EventType = ES_NO_EVENT;
-            }
-            break;
-
-        case ES_EXIT:
-            ES_Timer_StopTimer(NAV_TIMER);
-            Sluggy_StopMotors();
-            break;
-
-        default:
-            break;
-        }
-        break;
-
-    case Tower_CenterToMidpoint:
+    case Tower_CenterDualSensor:
         switch (ThisEvent.EventType) {
         case ES_ENTRY: {
-            uint16_t avgWidthMs = (uint16_t)((wFwdMs + wRevMs) / 2U);
-            int32_t  centerMs   = (int32_t)(avgWidthMs / 2U) +
-                                  (int32_t)TOWER_REACQUIRE_LAG_MS +
-                                  (int32_t)BANNER_CENTER_TRIM_MS;
-            if (centerMs < 30) {
-                centerMs = 30;
-            } else if (centerMs > 450) {
-                centerMs = 450;
+            uint8_t mask;
+            Sluggy_SetLauncherPower(TOWER_SHOOTER_PWM);
+            BannerChecker_EnableEdgeScanMode(TRUE);
+            mask = Sluggy_GetCachedBannerMask();
+            lastBannerMask = mask;
+            sawLeadThenGap = FALSE;
+            everSawBanner  = (mask != 0);
+            DriveForDualBannerMask(mask, Sluggy_GetCachedTapeMask(), TRUE);
+            ES_Timer_InitTimer(NAV_TIMER,
+                               (mask == BANNER_BOTH_MASK) ? TOWER_BOTH_SETTLE_MS : TOWER_CENTER_TIMEOUT_MS);
+            break;
+        }
+
+        case BANNER_FOUND:
+        case BANNER_LOST: {
+            SubTowerHSMState_t target = DriveForDualBannerMask(
+                (uint8_t)ThisEvent.EventParam, Sluggy_GetCachedTapeMask(), FALSE);
+            if (target != CurrentState) {
+                nextState = target;
+                makeTransition = TRUE;
             }
-            ApplyGuidedDriveCW(Sluggy_GetCachedTapeMask(), TOWER_EDGE_SCAN_SPEED);
-            ES_Timer_InitTimer(NAV_TIMER, (uint16_t)centerMs);
+            ThisEvent.EventType = ES_NO_EVENT;
             break;
         }
 
         case TAPE_DETECTED:
+        case TAPE_CLEARED: {
+            SubTowerHSMState_t target = DriveForDualBannerMask(
+                Sluggy_GetCachedBannerMask(), (uint8_t)ThisEvent.EventParam, FALSE);
+            if (target != CurrentState) {
+                nextState = target;
+                makeTransition = TRUE;
+            }
+            ThisEvent.EventType = ES_NO_EVENT;
+            break;
+        }
+
+        case ES_TIMEOUT:
+            if (ThisEvent.EventParam == NAV_TIMER) {
+                Sluggy_StopMotors();
+                if (everSawBanner) {
+                    nextState = Tower_SpinUp;
+                    makeTransition = TRUE;
+                    ThisEvent.EventType = ES_NO_EVENT;
+                } else {
+                    // Timed out without seeing either banner -> bubble to SluggyHSM
+                    Sluggy_SetLauncherPower(0);
+                }
+            }
+            break;
+
+        case ES_EXIT:
+            ES_Timer_StopTimer(NAV_TIMER);
+            Sluggy_StopMotors();
+            break;
+
+        default:
+            break;
+        }
+        break;
+
+    case Tower_NarrowMidpointRev:
+        switch (ThisEvent.EventType) {
+        case ES_ENTRY:
+            ApplyGuidedReverseCW(Sluggy_GetCachedTapeMask(), TOWER_CENTER_SPEED);
+            ES_Timer_InitTimer(NAV_TIMER, narrowRevMs);
+            break;
+
+        case TAPE_DETECTED:
         case TAPE_CLEARED:
-            ApplyGuidedDriveCW((uint8_t)ThisEvent.EventParam, TOWER_EDGE_SCAN_SPEED);
+            ApplyGuidedReverseCW((uint8_t)ThisEvent.EventParam, TOWER_CENTER_SPEED);
             ThisEvent.EventType = ES_NO_EVENT;
             break;
 

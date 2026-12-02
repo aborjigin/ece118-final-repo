@@ -20,9 +20,9 @@
     <rect x="0" y="0" width="1800" height="1180" fill="#FFFFFF"/>
     <rect x="18" y="84" width="1764" height="916" rx="14" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1.2"/>
     <text x="34" y="42" font-size="24" font-weight="800" fill="#0F172A" letter-spacing="-0.3">ECE-118 Sluggy Potter — Updated Uno32 Pinout &amp; Wiring Diagram</text>
-    <text x="34" y="66" font-size="13.5" font-weight="500" fill="#475569">ChipKit Uno32 (PIC32MX320F128H) + ECE-118 I/O Shield • Matched 1:1 to SluggyHardware.h (Drive ENB = Left, ENA = Right, V-4 Beacon ADC, 45° MG90S Gate Clamp)</text>
+    <text x="34" y="66" font-size="13.5" font-weight="500" fill="#475569">ChipKit Uno32 (PIC32MX320F128H) + ECE-118 I/O Shield • Matched 1:1 to SluggyHardware.h (Drive ENB=Left/ENA=Right, Z-07 Digital Beacon, Dual V-4/V-8 Banner, 45° Gate)</text>
     <rect x="1488" y="24" width="278" height="38" rx="8" fill="#EFF6FF" stroke="#BFDBFE" stroke-width="1.2"/>
-    <text x="1627" y="41" font-size="11.5" font-weight="700" text-anchor="middle" fill="#1E40AF">REV: COMPETITION HARNESS + V-4 ADC</text>
+    <text x="1627" y="41" font-size="11.5" font-weight="700" text-anchor="middle" fill="#1E40AF">REV: Z-07 DIG BEACON + DUAL V-4/V-8</text>
     <text x="1627" y="55" font-size="10.5" font-weight="600" text-anchor="middle" fill="#3B82F6">From-Scratch ES_Framework • LED_BANK1 | LED_BANK3</text>
     <text x="34" y="99" font-size="11" font-weight="700" fill="#64748B" letter-spacing="0.8">ACTUATORS &amp; DIGITAL INPUTS (LEFT HEADERS Z / Y / X)</text>
     <text x="1296" y="99" font-size="11" font-weight="700" fill="#64748B" letter-spacing="0.8">ANALOG SENSORS &amp; THRESHOLDS (RIGHT HEADERS V / W, 10-BIT ADC)</text>
@@ -111,9 +111,9 @@
     <path d="M 1180.0 206.0 C 1232.2 206.0, 1243.8 171.0, 1296.0 171.0" fill="none" stroke="#94A3B8" stroke-width="1.9" stroke-linecap="round" stroke-dasharray="6,5"/>
     <circle cx="1180.0" cy="206.0" r="3.2" fill="#94A3B8"/>
     <circle cx="1296.0" cy="171.0" r="3.2" fill="#94A3B8"/>
-    <path d="M 1180.0 266.0 C 1232.2 266.0, 1243.8 268.0, 1296.0 268.0" fill="none" stroke="#0D9488" stroke-width="2.4" stroke-linecap="round"/>
-    <circle cx="1180.0" cy="266.0" r="3.2" fill="#0D9488"/>
-    <circle cx="1296.0" cy="268.0" r="3.2" fill="#0D9488"/>
+    <path d="M 1180.0 266.0 C 1232.2 266.0, 1243.8 268.0, 1296.0 268.0" fill="none" stroke="#B45309" stroke-width="2.4" stroke-linecap="round"/>
+    <circle cx="1180.0" cy="266.0" r="3.2" fill="#B45309"/>
+    <circle cx="1296.0" cy="268.0" r="3.2" fill="#B45309"/>
     <path d="M 1180.0 350.0 C 1232.2 350.0, 1243.8 388.0, 1296.0 388.0" fill="none" stroke="#15803D" stroke-width="2.2" stroke-linecap="round"/>
     <circle cx="1180.0" cy="350.0" r="3.2" fill="#15803D"/>
     <circle cx="1296.0" cy="388.0" r="3.2" fill="#15803D"/>
@@ -157,11 +157,11 @@
     <rect x="34" y="306" width="470" height="78" rx="10" fill="#FFFFFF" stroke="#0D9488" stroke-width="1.6" filter="url(#cardShadow)"/>
     <rect x="34" y="306" width="470" height="44" fill="#F0FDFA" clip-path="url(#clip_34_306)"/>
     <line x1="34" y1="350" x2="504" y2="350" stroke="#0D9488" stroke-opacity="0.28" stroke-width="1"/>
-    <text x="48" y="325" font-size="13.5" font-weight="700" fill="#115E59">2 kHz Opponent Beacon — Digital OUT</text>
+    <text x="48" y="325" font-size="13.5" font-weight="700" fill="#115E59">2 kHz Opponent Beacon — Digital Only</text>
     <text x="48" y="340" font-size="10.5" font-weight="500" fill="#475569">Coaxial LEFT • 3.3 V PDB • recessed 1.0–1.5&quot; slit tube + baffle</text>
     <rect x="392" y="314" width="100" height="18" rx="9" fill="#0D9488"/>
-    <text x="442.0" y="326.5" font-size="9.5" font-weight="700" text-anchor="middle" fill="#FFFFFF">Paired → V-4</text>
-    <text x="50" y="370" font-size="11.5" font-weight="600" fill="#1E293B">OUT  Comparator (Active-LOW)</text>
+    <text x="442.0" y="326.5" font-size="9.5" font-weight="700" text-anchor="middle" fill="#FFFFFF">DIGITAL ONLY</text>
+    <text x="50" y="370" font-size="11.5" font-weight="600" fill="#1E293B">OUT  Detect / Clear (Active-LOW, 20 ms deb.)</text>
     <text x="488" y="370" font-size="11.5" font-weight="700" font-family="Consolas, monospace" text-anchor="end" fill="#0D9488">→ Z-07</text>
     <rect x="34" y="396" width="470" height="62" rx="10" fill="#F8FAFC" stroke="#94A3B8" stroke-width="1.6" filter="url(#cardShadow)" stroke-dasharray="6,4"/>
     <rect x="34" y="396" width="470" height="39" fill="#F1F5F9" clip-path="url(#clip_34_396)"/>
@@ -205,7 +205,7 @@
     <text x="488" y="856" font-size="11.5" font-weight="700" font-family="Consolas, monospace" text-anchor="end" fill="#D97706">→ X-10</text>
     <rect x="34" y="898" width="470" height="88" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.4"/>
     <text x="48" y="920" font-size="11.5" font-weight="700" fill="#0F172A">Mechanical &amp; Aiming Integration Notes</text>
-    <text x="48" y="939" font-size="10.5" fill="#334155">• Flywheels fire LEFT (+Y) coaxially with Z-07/V-4 Beacon &amp; V-8 Banner.</text>
+    <text x="48" y="939" font-size="10.5" fill="#334155">• Flywheels fire LEFT (+Y) coaxially with Z-07 Digital Beacon &amp; V-4/V-8 Banner.</text>
     <text x="48" y="956" font-size="10.5" fill="#334155">• CW perimeter riding puts left overhang ~1.5–3.5" from 8"-out Slime Towers.</text>
     <text x="48" y="973" font-size="10.5" fill="#334155">• Sluggy_SetFeederServo() clamps Y-07 to [1500..1950 µs] to prevent chute stall.</text>
     <rect x="1296" y="106" width="470" height="86" rx="10" fill="#F8FAFC" stroke="#94A3B8" stroke-width="1.6" filter="url(#cardShadow)" stroke-dasharray="6,4"/>
@@ -217,16 +217,16 @@
     <text x="1718.0" y="126.5" font-size="9.5" font-weight="700" text-anchor="middle" fill="#FFFFFF">OPTIONAL</text>
     <text x="1312" y="175" font-size="11.5" font-weight="700" font-family="Consolas, monospace" fill="#64748B">V-3 ←</text>
     <text x="1368" y="175" font-size="11.5" font-weight="500" fill="#475569">Track Wire Peak OUT (AD_PORTV3)</text>
-    <rect x="1296" y="206" width="470" height="98" rx="10" fill="#FFFFFF" stroke="#0D9488" stroke-width="1.6" filter="url(#cardShadow)"/>
-    <rect x="1296" y="206" width="470" height="44" fill="#F0FDFA" clip-path="url(#clip_1296_206)"/>
-    <line x1="1296" y1="250" x2="1766" y2="250" stroke="#0D9488" stroke-opacity="0.28" stroke-width="1"/>
-    <text x="1310" y="225" font-size="13.5" font-weight="700" fill="#115E59">2 kHz Beacon Analog Envelope</text>
-    <text x="1310" y="240" font-size="10.5" font-weight="500" fill="#475569">Coaxial LEFT (w/ Z-07) • 0–3.3 V ADC peak-bisect &amp; range PWM</text>
-    <rect x="1675" y="214" width="79" height="18" rx="9" fill="#0D9488"/>
-    <text x="1714.5" y="226.5" font-size="9.5" font-weight="700" text-anchor="middle" fill="#FFFFFF">NEW • ADC</text>
-    <text x="1312" y="272" font-size="11.5" font-weight="700" font-family="Consolas, monospace" fill="#0D9488">V-4 ←</text>
-    <text x="1368" y="272" font-size="11.5" font-weight="600" fill="#0F172A">Beacon Analog ENV (AD_PORTV4)</text>
-    <text x="1368" y="291" font-size="10.2" font-weight="500" fill="#475569">Maps peakAdc [250..850] → Flywheel PWM [88%..55%]</text>
+    <rect x="1296" y="206" width="470" height="98" rx="10" fill="#FFFFFF" stroke="#B45309" stroke-width="1.6" filter="url(#cardShadow)"/>
+    <rect x="1296" y="206" width="470" height="44" fill="#FFFBEB" clip-path="url(#clip_1296_206)"/>
+    <line x1="1296" y1="250" x2="1766" y2="250" stroke="#B45309" stroke-opacity="0.28" stroke-width="1"/>
+    <text x="1310" y="225" font-size="13.5" font-weight="700" fill="#92400E">Top Banner Left Sensor ×1 (V-4)</text>
+    <text x="1310" y="240" font-size="10.5" font-weight="500" fill="#475569">Left of shooter center (Lead CW, near servo) • Tower/Stripe notch</text>
+    <rect x="1661" y="214" width="93" height="18" rx="9" fill="#B45309"/>
+    <text x="1707.5" y="226.5" font-size="9.5" font-weight="700" text-anchor="middle" fill="#FFFFFF">DUAL • LEAD</text>
+    <text x="1312" y="272" font-size="11.5" font-weight="700" font-family="Consolas, monospace" fill="#B45309">V-4 ←</text>
+    <text x="1368" y="272" font-size="11.5" font-weight="600" fill="#0F172A">Top Banner Left (AD_PORTV4)</text>
+    <text x="1368" y="291" font-size="10.1" font-weight="500" fill="#475569">Pairs w/ V-8 Right → 0x03 (both dark) locks barrel center</text>
     <rect x="1296" y="318" width="470" height="148" rx="10" fill="#FFFFFF" stroke="#15803D" stroke-width="1.6" filter="url(#cardShadow)"/>
     <rect x="1296" y="318" width="470" height="44" fill="#F0FDF4" clip-path="url(#clip_1296_318)"/>
     <line x1="1296" y1="362" x2="1766" y2="362" stroke="#15803D" stroke-opacity="0.28" stroke-width="1"/>
@@ -241,11 +241,13 @@
     <rect x="1296" y="480" width="470" height="98" rx="10" fill="#FFFFFF" stroke="#B45309" stroke-width="1.6" filter="url(#cardShadow)"/>
     <rect x="1296" y="480" width="470" height="44" fill="#FFFBEB" clip-path="url(#clip_1296_480)"/>
     <line x1="1296" y1="524" x2="1766" y2="524" stroke="#B45309" stroke-opacity="0.28" stroke-width="1"/>
-    <text x="1310" y="499" font-size="13.5" font-weight="700" fill="#92400E">Top Banner Tape Sensor ×1 (Active)</text>
-    <text x="1310" y="514" font-size="10.5" font-weight="500" fill="#475569">Left-facing at shooter exit (1.5–3.5&quot; overhang) • Tower/Stripe notch</text>
+    <text x="1310" y="499" font-size="13.5" font-weight="700" fill="#92400E">Top Banner Right Sensor ×1 (V-8)</text>
+    <text x="1310" y="514" font-size="10.5" font-weight="500" fill="#475569">Slight right of shooter center (Trail CW) • Closed-loop align</text>
+    <rect x="1654" y="488" width="100" height="18" rx="9" fill="#B45309"/>
+    <text x="1704.0" y="500.5" font-size="9.5" font-weight="700" text-anchor="middle" fill="#FFFFFF">DUAL • TRAIL</text>
     <text x="1312" y="547" font-size="11.5" font-weight="700" font-family="Consolas, monospace" fill="#B45309">V-8 ←</text>
-    <text x="1368" y="547" font-size="11.5" font-weight="600" fill="#0F172A">Top Banner Sensor (AD_PORTV8)</text>
-    <text x="1368" y="566" font-size="10.0" font-weight="500" fill="#475569">Bright tower (&lt;420) → Dark vertical stripe (≥580)</text>
+    <text x="1368" y="547" font-size="11.5" font-weight="600" fill="#0F172A">Top Banner Right (AD_PORTV8)</text>
+    <text x="1368" y="566" font-size="10.0" font-weight="500" fill="#475569">V-8 only reverses to 0x03; narrow stripe centers via avg/2</text>
     <rect x="1296" y="592" width="470" height="148" rx="10" fill="#FFFFFF" stroke="#15803D" stroke-width="1.6" filter="url(#cardShadow)"/>
     <rect x="1296" y="592" width="470" height="44" fill="#F0FDF4" clip-path="url(#clip_1296_592)"/>
     <line x1="1296" y1="636" x2="1766" y2="636" stroke="#15803D" stroke-opacity="0.28" stroke-width="1"/>
@@ -262,12 +264,12 @@
     <line x1="1310" y1="787" x2="1752" y2="787" stroke="#E2E8F0" stroke-width="1"/>
     <text x="1312" y="809" font-size="10.8" font-weight="700" fill="#1E293B">Floor Tape (V-5/7, W-3/5):</text>
     <text x="1466" y="809" font-size="10.5" font-weight="500" fill="#475569">DARK ≥ 600 ADC  |  WHITE ≤ 450 ADC (hysteresis)</text>
-    <text x="1312" y="838" font-size="10.8" font-weight="700" fill="#1E293B">Top Banner (V-8):</text>
-    <text x="1466" y="838" font-size="10.5" font-weight="500" fill="#475569">Tower Bright &lt; 420 (&gt;520 exit) | Banner ≥ 580 (≤480)</text>
-    <text x="1312" y="867" font-size="10.8" font-weight="700" fill="#1E293B">Beacon ADC (V-4):</text>
-    <text x="1466" y="867" font-size="10.5" font-weight="500" fill="#475569">Min ≥ 180 | Shootable ≥ 220 | 250..850 → 88..55% PWM</text>
-    <text x="1312" y="896" font-size="10.8" font-weight="700" fill="#1E293B">Tower Shooter PWM:</text>
-    <text x="1466" y="896" font-size="10.5" font-weight="500" fill="#475569">82% dual flywheel duty (2-ball volley per Slime Tower)</text>
+    <text x="1312" y="838" font-size="10.8" font-weight="700" fill="#1E293B">Top Banner (V-4 / V-8):</text>
+    <text x="1466" y="838" font-size="10.5" font-weight="500" fill="#475569">Tower Bright &lt; 420 (&gt;520) | Banner Dark ≥ 580 (≤480)</text>
+    <text x="1312" y="867" font-size="10.8" font-weight="700" fill="#1E293B">2 kHz Beacon (Z-07):</text>
+    <text x="1466" y="867" font-size="10.5" font-weight="500" fill="#475569">Digital detect only (20 ms deb.) | Lobe bisection</text>
+    <text x="1312" y="896" font-size="10.8" font-weight="700" fill="#1E293B">Shooter PWMs:</text>
+    <text x="1466" y="896" font-size="10.5" font-weight="500" fill="#475569">Opponent = 75% (OPP_PWM) | Slime Tower = 82%</text>
     <text x="1312" y="925" font-size="10.8" font-weight="700" fill="#1E293B">MG90S Gate (Y-07):</text>
     <text x="1466" y="925" font-size="10.5" font-weight="500" fill="#475569">Hold 1500 µs | Wiggle 1550 µs | Feed 1950 µs (max +450)</text>
     <text x="1312" y="954" font-size="10.8" font-weight="700" fill="#1E293B">Debouncers &amp; Spare ADC:</text>
@@ -322,9 +324,9 @@
     <rect x="1116" y="195.0" width="64" height="22" rx="5" fill="#F1F5F9" stroke="#94A3B8" stroke-width="1.3" stroke-dasharray="4,3"/>
     <text x="1148.0" y="210.2" font-size="11.5" font-weight="700" font-family="Consolas, Cascadia Mono, Menlo, monospace" text-anchor="middle" fill="#475569">V-3</text>
     <text x="1108" y="210.0" font-size="11.5" font-weight="500" text-anchor="end" fill="#64748B">AN2 Track Wire (opt.)</text>
-    <rect x="1116" y="255.0" width="64" height="22" rx="5" fill="#0D9488"/>
+    <rect x="1116" y="255.0" width="64" height="22" rx="5" fill="#B45309"/>
     <text x="1148.0" y="270.2" font-size="11.5" font-weight="700" font-family="Consolas, Cascadia Mono, Menlo, monospace" text-anchor="middle" fill="#FFFFFF">V-4</text>
-    <text x="1108" y="270.0" font-size="11.5" font-weight="600" text-anchor="end" fill="#0F172A">AN3 Beacon Analog Env</text>
+    <text x="1108" y="270.0" font-size="11.5" font-weight="600" text-anchor="end" fill="#0F172A">AN3 Top Banner Left (Lead)</text>
     <rect x="1116" y="339.0" width="64" height="22" rx="5" fill="#15803D"/>
     <text x="1148.0" y="354.2" font-size="11.5" font-weight="700" font-family="Consolas, Cascadia Mono, Menlo, monospace" text-anchor="middle" fill="#FFFFFF">V-5</text>
     <text x="1108" y="354.0" font-size="11.5" font-weight="600" text-anchor="end" fill="#0F172A">AN4 Tape Front-Left</text>
@@ -336,7 +338,7 @@
     <text x="1108" y="418.0" font-size="11.5" font-weight="600" text-anchor="end" fill="#0F172A">AN8 Tape Front-Right</text>
     <rect x="1116" y="505.0" width="64" height="22" rx="5" fill="#B45309"/>
     <text x="1148.0" y="520.2" font-size="11.5" font-weight="700" font-family="Consolas, Cascadia Mono, Menlo, monospace" text-anchor="middle" fill="#FFFFFF">V-8</text>
-    <text x="1108" y="520.0" font-size="11.5" font-weight="600" text-anchor="end" fill="#0F172A">AN9 Top Banner (left exit)</text>
+    <text x="1108" y="520.0" font-size="11.5" font-weight="600" text-anchor="end" fill="#0F172A">AN9 Top Banner Right (Trail)</text>
     <rect x="1116" y="615.0" width="64" height="22" rx="5" fill="#15803D"/>
     <text x="1148.0" y="630.2" font-size="11.5" font-weight="700" font-family="Consolas, Cascadia Mono, Menlo, monospace" text-anchor="middle" fill="#FFFFFF">W-3</text>
     <text x="1108" y="630.0" font-size="11.5" font-weight="600" text-anchor="end" fill="#0F172A">AN11 Tape Rear-Left</text>
@@ -356,8 +358,8 @@
     <text x="84" y="1096" font-size="10.8" font-weight="600" fill="#334155">RC Servo (Timer 4: Y-07, 45° clamped)</text>
     <rect x="50" y="1114" width="26" height="16" rx="4" fill="#15803D"/>
     <text x="84" y="1126" font-size="10.8" font-weight="600" fill="#334155">ADC Floor Tape (V-5, V-7, W-3, W-5)</text>
-    <rect x="382" y="1054" width="26" height="16" rx="4" fill="#0D9488"/>
-    <text x="416" y="1066" font-size="10.8" font-weight="600" fill="#334155">ADC Beacon Env / Banner (V-4 Teal / V-8 Gold)</text>
+    <rect x="382" y="1054" width="26" height="16" rx="4" fill="#B45309"/>
+    <text x="416" y="1066" font-size="10.8" font-weight="600" fill="#334155">ADC Dual Top Banner (V-4 Left, V-8 Right)</text>
     <rect x="382" y="1084" width="26" height="16" rx="4" fill="#2563EB"/>
     <text x="416" y="1096" font-size="10.8" font-weight="600" fill="#334155">Digital Dir / Beacon IN (Z-03/05/07, Y-09/11)</text>
     <rect x="382" y="1114" width="26" height="16" rx="4" fill="#D97706"/>

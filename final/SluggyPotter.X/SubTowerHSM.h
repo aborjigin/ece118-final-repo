@@ -2,9 +2,9 @@
  * File:   SubTowerHSM.h
  * Description:
  *   Sub-HSM for Track-Wire-Free (or V-3 Track-Wire-Gated) Slime Tower locking:
- *   Reverse Pre-Scan -> Slow CW Rim & Banner Crawl -> Two-Edge Forward/Reverse
- *   Banner Scan & Midpoint Centering -> 2-Ball 45-deg MG90S Burst ->
- *   1.4 s Leave Cooldown to reach the next distinct tower.
+ *   Reverse Pre-Scan -> Slow CW Rim & Banner Crawl -> Dual-Sensor Closed-Loop
+ *   Banner Centering (V-4 Left + V-8 Right straddling shooter centerline) ->
+ *   2-Ball 45-deg MG90S Burst -> 1.4 s Leave Cooldown to reach the next tower.
  ****************************************************************************/
 
 #ifndef SUB_TOWER_HSM_H

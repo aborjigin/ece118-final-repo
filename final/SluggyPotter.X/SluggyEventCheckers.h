@@ -4,7 +4,7 @@
  *   Public prototypes for the atomic, hysteresis-protected Event Checkers
  *   polled by the ES_Framework main loop:
  *     - Floor Black-Tape Sensors (TAPE_ENABLED_MASK on PORT_V & PORT_W)
- *     - Top Banner Optical Detector (V-8: TOWER_BODY_SEEN / BANNER_FOUND)
+ *     - Dual Top Banner Optical Sensors (V-4 Left + V-8 Right)
  *     - Optional 24-26 kHz Track Wire Detector (V-3 when HAS_TRACK_WIRE = 1)
  ****************************************************************************/
 
@@ -25,25 +25,31 @@ uint8_t CheckTapeSensors(void);
 uint8_t Sluggy_GetCachedTapeMask(void);
 
 /**
- * @brief Two-stage optical hysteresis detector on V-8 (left-facing top sensor):
+ * @brief Two-stage optical hysteresis detector on V-4 (Left) & V-8 (Right):
  *        - Detects reflective Slime Tower surface -> TOWER_BODY_SEEN
- *        - Detects dark vertical banner notch while on tower -> BANNER_FOUND / BANNER_LOST
+ *        - Detects dark vertical banner notch on tower -> BANNER_FOUND / BANNER_LOST
+ *          with EventParam = 2-bit mask (bit0=V4 Left, bit1=V8 Right).
  */
 uint8_t CheckBannerAndTower(void);
 
 /**
- * @brief Resets the V-8 tower/banner surface latch between passes or towers.
+ * @brief Resets the V-4/V-8 tower/banner surface latch between passes or towers.
  */
 void BannerChecker_ResetTowerLatch(void);
 
 /**
- * @brief Returns TRUE if V-8 is currently inside the dark banner notch latch.
+ * @brief Returns latest 2-bit dark-banner mask (bit0=V4 Left, bit1=V8 Right).
+ */
+uint8_t Sluggy_GetCachedBannerMask(void);
+
+/**
+ * @brief Returns TRUE if either V-4 or V-8 is inside the dark banner notch latch.
  */
 uint8_t Sluggy_IsBannerActive(void);
 
 /**
- * @brief Enables/disables edge-scan mode on V-8 so CheckBannerAndTower() keeps
- *        inTowerSurface latched TRUE across forward & reverse edge crossings.
+ * @brief Enables/disables edge-scan mode on V-4/V-8 so CheckBannerAndTower() keeps
+ *        inTowerSurface latched TRUE across forward & reverse centering passes.
  */
 void BannerChecker_EnableEdgeScanMode(uint8_t enable);
 

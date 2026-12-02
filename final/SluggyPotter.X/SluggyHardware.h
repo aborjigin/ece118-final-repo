@@ -4,7 +4,8 @@
  *   Hardware Abstraction Layer (HAL) and centralized Uno32 pin mapping for
  *   Sluggy Potter and the Philosopher's Slime (ECE-118 Final Project).
  *   Matches the Nov 24 Uno32 Wiring Plan (Drive ENB = Left, ENA = Right)
- *   + V-4 Beacon ADC + 45-deg Servo Guard.
+ *   + Digital-only 2 kHz Beacon (Z-07) + Dual Top Banner Sensors (V-4 & V-8)
+ *   + 45-deg Servo Guard.
  *
  *   Pin Allocation Summary:
  *     - PORT Z (Drive Right + Beacon Digital + Optional Fan):
@@ -27,13 +28,13 @@
  *         X10: Bumper Rear-Left   (Active-LOW, 10k pull-up to 3.3V)
  *         X11: Flywheel B ENB PWM (L298N #2, RD4 — check JP4 on Uno32!)
  *         (Pull JP7 Bank 2 jumper! Only LED_BANK1 & LED_BANK3 are enabled.)
- *     - PORT V (Analog ADC — Beacon Env + Front Tape + Top Banner):
+ *     - PORT V (Analog ADC — Front Tape + Dual Top Banner):
  *         V03: Optional 24-26 kHz Track Wire Detector (HAS_TRACK_WIRE = 0/1)
- *         V04: 2 kHz Beacon Analog Envelope ADC (range & peak centering)
- *         V05: Floor Tape Front-Left   (AD_PORTV5)
- *         V06: Floor Tape Front-Center (AD_PORTV6, optional spare)
- *         V07: Floor Tape Front-Right  (AD_PORTV7)
- *         V08: Top Banner Tape Sensor  (AD_PORTV8, left-facing at shooter)
+ *         V04: Top Banner Left-of-Center Sensor  (AD_PORTV4, Leading CW, near servo)
+ *         V05: Floor Tape Front-Left             (AD_PORTV5)
+ *         V06: Floor Tape Front-Center           (AD_PORTV6, optional spare)
+ *         V07: Floor Tape Front-Right            (AD_PORTV7)
+ *         V08: Top Banner Right-of-Center Sensor (AD_PORTV8, Trailing CW)
  *     - PORT W (Analog ADC — Rear Tape):
  *         W03: Floor Tape Rear-Left    (AD_PORTW3)
  *         W04: Floor Tape Rear-Center  (AD_PORTW4, optional spare)
@@ -123,22 +124,27 @@
 #define BUMP_FRONT_MASK         (BUMP_FL_MASK | BUMP_FR_MASK)
 #define BUMP_REAR_MASK          (BUMP_RL_MASK | BUMP_RR_MASK)
 
-// --- 2 kHz Opponent IR Beacon Detector (Coaxial Left) ---
+// --- 2 kHz Opponent IR Beacon Detector (Coaxial Left, Digital Only) ---
 #define BEACON_DIG_TRIS         PORTZ07_TRIS
 #define BEACON_DIG_BIT          PORTZ07_BIT
 #define BEACON_ACTIVE_LOW       1       /* 1 if Z-07 goes LOW when 2 kHz beacon detected */
-#define BEACON_AD_PIN           AD_PORTV4
 
 // --- Optional Fan MOSFET (PORT Z-11) ---
 #define FAN_GATE_TRIS           PORTZ11_TRIS
 #define FAN_GATE_LAT            PORTZ11_LAT
 
-// --- Analog Tape, Top Banner & Optional Track Wire Pins ---
+// --- Analog Tape, Dual Top Banner & Optional Track Wire Pins ---
 #define TRACK_WIRE_AD_PIN       AD_PORTV3   /* Optional spare (HAS_TRACK_WIRE) */
+#define BANNER_LEFT_AD_PIN      AD_PORTV4   /* Left of shooter center (Leading CW, near servo) */
 #define TAPE_FL_AD_PIN          AD_PORTV5
 #define TAPE_FC_AD_PIN          AD_PORTV6   /* Spare center */
 #define TAPE_FR_AD_PIN          AD_PORTV7
-#define BANNER_AD_PIN           AD_PORTV8   /* Top-deck left-facing banner sensor */
+#define BANNER_RIGHT_AD_PIN     AD_PORTV8   /* Right of shooter center (Trailing CW) */
+
+#define BANNER_LEFT_MASK        (1 << 0)    /* V04: Left-of-center banner sensor */
+#define BANNER_RIGHT_MASK       (1 << 1)    /* V08: Right-of-center banner sensor */
+#define BANNER_BOTH_MASK        (BANNER_LEFT_MASK | BANNER_RIGHT_MASK)
+#define BANNER_SWAP_LR          0           /* Set to 1 to swap Leading/Trailing direction */
 
 #define TAPE_RL_AD_PIN          AD_PORTW3
 #define TAPE_RC_AD_PIN          AD_PORTW4   /* Spare center */
@@ -152,7 +158,7 @@
 #define TAPE_HIGH_THRESH            600     /* >= 600 -> on black tape */
 #define TAPE_LOW_THRESH             450     /* <= 450 -> on white floor */
 
-// Top Banner Sensor (V-8, left-facing at 1.5"-3.5" overhang distance):
+// Dual Top Banner Sensors (V-4 Left & V-8 Right, left-facing at 1.5"-3.5" overhang):
 // Open air & black vertical banner = LOW reflection (HIGH ADC when DARK_IS_HIGH=1).
 // Orange/white Slime Tower body = HIGH reflection (LOW ADC).
 #define BANNER_DARK_IS_HIGH         1
@@ -160,16 +166,17 @@
 #define TOWER_BRIGHT_EXIT_THRESH    520     /* Signal rises above 520 -> Left bright body */
 #define BANNER_DARK_ENTER_THRESH    580     /* On tower: rises >= 580 -> Black banner stripe */
 #define BANNER_DARK_EXIT_THRESH     480     /* Drops <= 480 -> Back onto bright tower face */
-#define BANNER_CENTER_TRIM_MS       0       /* Signed ms trim (+fwd / -rev) from V-8 sensor center to red shooter chute centerline */
+#define BANNER_CENTER_TRIM_MS       0       /* Signed ms trim (+fwd / -rev) for narrow-gap fallback */
 
-// Opponent Beacon ADC Range Estimation (V-4 envelope 0-1023)
-#define BEACON_MIN_ADC              180     /* Minimum V-4 signal considered real beacon */
-#define BEACON_SHOOTABLE_ADC        220     /* Below this = too far (>4.5 ft), close gap! */
-#define BEACON_FAR_ADC              250     /* Maps to OPP_PWM_FAR */
-#define BEACON_CLOSE_ADC            850     /* Maps to OPP_PWM_CLOSE */
-#define OPP_PWM_FAR                 88      /* (%) High speed for far opponent shots */
-#define OPP_PWM_CLOSE               55      /* (%) Lower speed so close shots hit body */
+// Dual Flywheel Presets
+#define OPP_SHOOTER_PWM             75      /* (%) Fixed dual flywheel speed for opponent shots */
 #define TOWER_SHOOTER_PWM           82      /* (%) Calibrated speed for 10" tower hole */
+
+// Dual Flywheel Speed Balance Trim (%) — compensates Left (Y-10, 1.8 ohm, faster)
+// vs Right (X-11, 2.3 ohm, slower) so balls launch straight without sidespin.
+// Tune live in BENCH_TEST_ALL with '[' / ']' while running flywheels ('f'), then save here.
+#define SHOOTER_LEFT_SCALE_PCT      50      /* Flywheel A (Y-10, 1.8 ohm, faster) scale % */
+#define SHOOTER_RIGHT_SCALE_PCT     100     /* Flywheel B (X-11, 2.3 ohm, slower) scale % */
 
 // Optional 24-26 kHz Track Wire Detector (V-3)
 #define TRACK_WIRE_HIGH_THRESH      450
@@ -194,16 +201,20 @@ void Sluggy_Drive(int8_t leftSpeed, int8_t rightSpeed);
 void Sluggy_StopMotors(void);
 
 /**
- * @brief Sets dual counter-rotating flywheel PWMs (0 to 100%).
+ * @brief Returns 1 when drive wheels are commanded in reverse
+ *        (both <= 0 and at least one < 0), else 0.
+ */
+uint8_t Sluggy_IsBackingUp(void);
+
+/**
+ * @brief Sets dual counter-rotating flywheel PWMs (0 to 100%) with trim applied.
  *        Direction is hard-wired on L298N #2.
  */
 void Sluggy_SetDualShooterPower(uint8_t leftPercent, uint8_t rightPercent);
 void Sluggy_SetLauncherPower(uint8_t percent);
-
-/**
- * @brief Maps V-4 peak beacon ADC to range-compensated opponent flywheel PWM (%).
- */
-uint8_t Sluggy_ComputeOpponentShooterPwm(uint16_t peakAdc);
+void Sluggy_SetShooterTrim(uint8_t leftScalePct, uint8_t rightScalePct);
+uint8_t Sluggy_GetLeftShooterTrim(void);
+uint8_t Sluggy_GetRightShooterTrim(void);
 
 /**
  * @brief Commands MG90S gate servo on Y-07, strictly clamped to 45-degree span
@@ -231,8 +242,8 @@ uint8_t Sluggy_ReadBeaconDigitalRaw(void);
 /**
  * @brief Reads 10-bit ADC values (0-1023) for analog sensors.
  */
-uint16_t Sluggy_ReadBeaconADC(void);
-uint16_t Sluggy_ReadBanner(void);
+uint16_t Sluggy_ReadBannerLeft(void);
+uint16_t Sluggy_ReadBannerRight(void);
 uint16_t Sluggy_ReadTrackWire(void);
 uint16_t Sluggy_ReadTapeSensor(uint16_t adPin);
 uint16_t Sluggy_ReadBatteryRaw(void);

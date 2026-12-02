@@ -3,8 +3,8 @@
  * Description:
  *   Periodic debouncing service (10 ms tick on SENSOR_POLL_TIMER) for:
  *     - 4x Mechanical Bumper Switches on PORT_X (X-07..X-10), 30 ms debounce.
- *     - 2 kHz Opponent Beacon digital output on Z-07, 20 ms debounce,
- *       attaching V-4 analog ADC value in EventParam.
+ *     - 2 kHz Opponent Beacon digital output on Z-07, 20 ms debounce
+ *       (digital detect/not-detected in EventParam).
  ****************************************************************************/
 
 #include "BOARD.h"
@@ -128,7 +128,7 @@ ES_Event RunSensorService(ES_Event ThisEvent)
 
                     debouncedBeacon = rawBeacon;
                     beaconEvent.EventType = debouncedBeacon ? BEACON_FOUND : BEACON_LOST;
-                    beaconEvent.EventParam = Sluggy_ReadBeaconADC();
+                    beaconEvent.EventParam = debouncedBeacon;
 
                     TARGET_EVENT_POSTER(beaconEvent);
                 }

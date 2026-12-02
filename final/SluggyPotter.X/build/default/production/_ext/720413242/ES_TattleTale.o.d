@@ -8,7 +8,7 @@ build/default/production/_ext/720413242/ES_TattleTale.o: \
  ../../ECE118/include/ES_PostList.h ../../ECE118/include/ES_PriorTables.h \
  ../../ECE118/include/ES_Queue.h ../../ECE118/include/ES_ServiceHeaders.h \
  SensorService.h ES_Configure.h ../../ECE118/include/ES_Events.h \
- SluggyHSM.h ../../ECE118/include/ES_TattleTale.h \
+ CumulativeTestService.h ../../ECE118/include/ES_TattleTale.h \
  ../../ECE118/include/ES_TattleTale.h ../../ECE118/include/serial.h
 
 ../../ECE118/include/BOARD.h:
@@ -45,7 +45,7 @@ ES_Configure.h:
 
 ../../ECE118/include/ES_Events.h:
 
-SluggyHSM.h:
+CumulativeTestService.h:
 
 ../../ECE118/include/ES_TattleTale.h:
 

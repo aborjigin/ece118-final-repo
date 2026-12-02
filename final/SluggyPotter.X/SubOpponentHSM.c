@@ -1,15 +1,13 @@
 /****************************************************************************
  * File:   SubOpponentHSM.c
  * Description:
- *   Opponent Engagement Sub-HSM (Left-Facing Coaxial Beacon Z-07 + V-4 ADC):
+ *   Opponent Engagement Sub-HSM (Left-Facing Coaxial Beacon Z-07, Digital Only):
  *     1. Opp_SpinScan:       360-deg slow CW tank spin searching for 2 kHz beacon.
- *     2. Opp_TrackPeak:      Samples V-4 ADC every 10 ms across the beacon lobe
- *                            to record peakAdc & tPeak until BEACON_LOST.
- *     3. Opp_CenterReverse:  Reverses CCW for (now - tPeak + brake) to lock
- *                            dead-on the IR peak.
- *     4. Distance Guard:     If peakAdc < BEACON_SHOOTABLE_ADC (>4.5 ft),
- *                            pivots 90 deg CCW -> drives closer -> pivots 90 deg CW.
- *     5. Opp_SpinUp + Burst: Spins dual flywheels at range-compensated PWM and
+ *     2. Opp_MeasureLobe:    Keeps spinning CW while Z-07 is active (recording
+ *                            tLobeStartMs) until BEACON_LOST or max lobe cap.
+ *     3. Opp_CenterReverse:  Reverses CCW for (lobeMs / 2) + OPP_BRAKE_TRIM_MS
+ *                            to aim at the digital beacon lobe midpoint.
+ *     4. Opp_SpinUp + Burst: Spins dual flywheels at fixed OPP_SHOOTER_PWM and
  *                            fires 3 balls using the 45-deg-clamped MG90S gate.
  ****************************************************************************/
 
@@ -25,15 +23,10 @@
  * MODULE #DEFINES                                                             *
  ******************************************************************************/
 #define OPP_SCAN_SPEED          32      /* Slow CW spin speed (%) */
-#define OPP_TURN_90_SPEED       50      /* 90-deg turn speed for close-the-gap (%) */
-#define OPP_APPROACH_SPEED      55      /* Forward approach speed (%) */
 
 #define OPP_SCAN_TIMEOUT_MS     4500    /* Max 360-deg search time before leaving */
-#define OPP_MAX_LOBE_MS         450     /* Safety cap on Opp_TrackPeak duration */
+#define OPP_MAX_LOBE_MS         450     /* Safety cap on Opp_MeasureLobe duration */
 #define OPP_BRAKE_TRIM_MS       35      /* Backlash/inertia trim on reversal */
-#define OPP_TURN_90_MS          420     /* ~90 deg turn duration (calibrate!) */
-#define OPP_APPROACH_MS         850     /* ~20 in forward close-the-gap duration */
-#define OPP_SAMPLE_PERIOD_MS    10      /* V-4 peak polling rate */
 
 #define OPP_SPINUP_MS           650     /* Dual flywheel spin-up time */
 #define OPP_GATE_WIGGLE_MS      60      /* Micro-twitch inside 45-deg safe span */
@@ -45,11 +38,8 @@
 typedef enum {
     InitPSubState,
     Opp_SpinScan,
-    Opp_TrackPeak,
+    Opp_MeasureLobe,
     Opp_CenterReverse,
-    Opp_TurnToApproach,
-    Opp_DriveCloser,
-    Opp_TurnBackLeft,
     Opp_SpinUp,
     Opp_GateWiggle,
     Opp_GateFeed,
@@ -60,11 +50,8 @@ typedef enum {
 static const char *StateNames[] = {
 	"InitPSubState",
 	"Opp_SpinScan",
-	"Opp_TrackPeak",
+	"Opp_MeasureLobe",
 	"Opp_CenterReverse",
-	"Opp_TurnToApproach",
-	"Opp_DriveCloser",
-	"Opp_TurnBackLeft",
 	"Opp_SpinUp",
 	"Opp_GateWiggle",
 	"Opp_GateFeed",
@@ -77,10 +64,8 @@ static const char *StateNames[] = {
  * PRIVATE MODULE VARIABLES                                                    *
  ******************************************************************************/
 static SubOpponentHSMState_t CurrentState = InitPSubState;
-static uint8_t  shotsInVolley  = 0;
-static uint8_t  approachedOnce = FALSE;
-static uint16_t peakAdc        = 0;
-static uint32_t tPeakMs        = 0;
+static uint8_t  shotsInVolley = 0;
+static uint32_t tLobeStartMs  = 0;
 
 /*******************************************************************************
  * PUBLIC FUNCTIONS                                                            *
@@ -90,11 +75,9 @@ uint8_t InitSubOpponentHSM(void)
 {
     ES_Event returnEvent;
 
-    shotsInVolley  = 0;
-    approachedOnce = FALSE;
-    peakAdc        = 0;
-    tPeakMs        = 0;
-    CurrentState   = InitPSubState;
+    shotsInVolley = 0;
+    tLobeStartMs  = 0;
+    CurrentState  = InitPSubState;
 
     returnEvent = RunSubOpponentHSM(INIT_EVENT);
     if (returnEvent.EventType == ES_NO_EVENT) {
@@ -113,10 +96,9 @@ ES_Event RunSubOpponentHSM(ES_Event ThisEvent)
     switch (CurrentState) {
     case InitPSubState:
         if (ThisEvent.EventType == ES_INIT) {
-            shotsInVolley  = 0;
-            approachedOnce = FALSE;
-            peakAdc        = 0;
-            nextState = SensorService_GetBeacon() ? Opp_TrackPeak : Opp_SpinScan;
+            shotsInVolley = 0;
+            tLobeStartMs  = 0;
+            nextState = SensorService_GetBeacon() ? Opp_MeasureLobe : Opp_SpinScan;
             makeTransition = TRUE;
             ThisEvent.EventType = ES_NO_EVENT;
         }
@@ -131,7 +113,7 @@ ES_Event RunSubOpponentHSM(ES_Event ThisEvent)
             break;
 
         case BEACON_FOUND:
-            nextState = Opp_TrackPeak;
+            nextState = Opp_MeasureLobe;
             makeTransition = TRUE;
             ThisEvent.EventType = ES_NO_EVENT;
             break;
@@ -150,30 +132,12 @@ ES_Event RunSubOpponentHSM(ES_Event ThisEvent)
         }
         break;
 
-    case Opp_TrackPeak:
+    case Opp_MeasureLobe:
         switch (ThisEvent.EventType) {
         case ES_ENTRY:
-            peakAdc = Sluggy_ReadBeaconADC();
-            tPeakMs = ES_Timer_GetTime();
+            tLobeStartMs = ES_Timer_GetTime();
             Sluggy_Drive(OPP_SCAN_SPEED, -OPP_SCAN_SPEED);
-            ES_Timer_InitTimer(BEACON_SAMPLE_TIMER, OPP_SAMPLE_PERIOD_MS);
             ES_Timer_InitTimer(NAV_TIMER, OPP_MAX_LOBE_MS);
-            break;
-
-        case ES_TIMEOUT:
-            if (ThisEvent.EventParam == BEACON_SAMPLE_TIMER) {
-                uint16_t curAdc = Sluggy_ReadBeaconADC();
-                if (curAdc >= peakAdc) {
-                    peakAdc = curAdc;
-                    tPeakMs = ES_Timer_GetTime();
-                }
-                ES_Timer_InitTimer(BEACON_SAMPLE_TIMER, OPP_SAMPLE_PERIOD_MS);
-                ThisEvent.EventType = ES_NO_EVENT;
-            } else if (ThisEvent.EventParam == NAV_TIMER) {
-                nextState = Opp_CenterReverse;
-                makeTransition = TRUE;
-                ThisEvent.EventType = ES_NO_EVENT;
-            }
             break;
 
         case BEACON_LOST:
@@ -182,8 +146,15 @@ ES_Event RunSubOpponentHSM(ES_Event ThisEvent)
             ThisEvent.EventType = ES_NO_EVENT;
             break;
 
+        case ES_TIMEOUT:
+            if (ThisEvent.EventParam == NAV_TIMER) {
+                nextState = Opp_CenterReverse;
+                makeTransition = TRUE;
+                ThisEvent.EventType = ES_NO_EVENT;
+            }
+            break;
+
         case ES_EXIT:
-            ES_Timer_StopTimer(BEACON_SAMPLE_TIMER);
             ES_Timer_StopTimer(NAV_TIMER);
             Sluggy_StopMotors();
             break;
@@ -196,14 +167,14 @@ ES_Event RunSubOpponentHSM(ES_Event ThisEvent)
     case Opp_CenterReverse:
         switch (ThisEvent.EventType) {
         case ES_ENTRY: {
-            uint32_t elapsed = ES_Timer_GetTime() - tPeakMs;
-            uint32_t backMs  = elapsed + OPP_BRAKE_TRIM_MS;
+            uint32_t lobeMs = ES_Timer_GetTime() - tLobeStartMs;
+            uint32_t backMs = (lobeMs / 2U) + OPP_BRAKE_TRIM_MS;
             if (backMs < 30U) {
                 backMs = 30U;
             } else if (backMs > 350U) {
                 backMs = 350U;
             }
-            // Reverse CCW back onto the recorded V-4 analog peak
+            // Reverse CCW back onto the digital Z-07 lobe midpoint
             Sluggy_Drive(-OPP_SCAN_SPEED, OPP_SCAN_SPEED);
             ES_Timer_InitTimer(NAV_TIMER, backMs);
             break;
@@ -212,99 +183,7 @@ ES_Event RunSubOpponentHSM(ES_Event ThisEvent)
         case ES_TIMEOUT:
             if (ThisEvent.EventParam == NAV_TIMER) {
                 Sluggy_StopMotors();
-                if ((peakAdc < BEACON_SHOOTABLE_ADC) && !approachedOnce) {
-                    // Opponent is too far (>4.5 ft) -> turn 90 deg CCW & close the gap
-                    approachedOnce = TRUE;
-                    nextState = Opp_TurnToApproach;
-                } else {
-                    nextState = Opp_SpinUp;
-                }
-                makeTransition = TRUE;
-                ThisEvent.EventType = ES_NO_EVENT;
-            }
-            break;
-
-        case ES_EXIT:
-            ES_Timer_StopTimer(NAV_TIMER);
-            Sluggy_StopMotors();
-            break;
-
-        default:
-            break;
-        }
-        break;
-
-    case Opp_TurnToApproach:
-        switch (ThisEvent.EventType) {
-        case ES_ENTRY:
-            // Pivot 90 deg CCW so FRONT points toward the left-aimed opponent
-            Sluggy_Drive(-OPP_TURN_90_SPEED, OPP_TURN_90_SPEED);
-            ES_Timer_InitTimer(NAV_TIMER, OPP_TURN_90_MS);
-            break;
-
-        case ES_TIMEOUT:
-            if (ThisEvent.EventParam == NAV_TIMER) {
-                nextState = Opp_DriveCloser;
-                makeTransition = TRUE;
-                ThisEvent.EventType = ES_NO_EVENT;
-            }
-            break;
-
-        case ES_EXIT:
-            ES_Timer_StopTimer(NAV_TIMER);
-            Sluggy_StopMotors();
-            break;
-
-        default:
-            break;
-        }
-        break;
-
-    case Opp_DriveCloser:
-        switch (ThisEvent.EventType) {
-        case ES_ENTRY:
-            Sluggy_Drive(OPP_APPROACH_SPEED, OPP_APPROACH_SPEED);
-            ES_Timer_InitTimer(NAV_TIMER, OPP_APPROACH_MS);
-            break;
-
-        case TAPE_DETECTED:
-            if ((ThisEvent.EventParam & (TAPE_FL_MASK | TAPE_FR_MASK)) != 0) {
-                // Stop before crossing boundary tape and turn shooter back toward opponent
-                nextState = Opp_TurnBackLeft;
-                makeTransition = TRUE;
-                ThisEvent.EventType = ES_NO_EVENT;
-            }
-            break;
-
-        case ES_TIMEOUT:
-            if (ThisEvent.EventParam == NAV_TIMER) {
-                nextState = Opp_TurnBackLeft;
-                makeTransition = TRUE;
-                ThisEvent.EventType = ES_NO_EVENT;
-            }
-            break;
-
-        case ES_EXIT:
-            ES_Timer_StopTimer(NAV_TIMER);
-            Sluggy_StopMotors();
-            break;
-
-        default:
-            break;
-        }
-        break;
-
-    case Opp_TurnBackLeft:
-        switch (ThisEvent.EventType) {
-        case ES_ENTRY:
-            // Pivot 90 deg CW so left shooter points at opponent again
-            Sluggy_Drive(OPP_TURN_90_SPEED, -OPP_TURN_90_SPEED);
-            ES_Timer_InitTimer(NAV_TIMER, OPP_TURN_90_MS);
-            break;
-
-        case ES_TIMEOUT:
-            if (ThisEvent.EventParam == NAV_TIMER) {
-                nextState = SensorService_GetBeacon() ? Opp_TrackPeak : Opp_SpinScan;
+                nextState = Opp_SpinUp;
                 makeTransition = TRUE;
                 ThisEvent.EventType = ES_NO_EVENT;
             }
@@ -324,7 +203,7 @@ ES_Event RunSubOpponentHSM(ES_Event ThisEvent)
         switch (ThisEvent.EventType) {
         case ES_ENTRY:
             Sluggy_StopMotors();
-            Sluggy_SetLauncherPower(Sluggy_ComputeOpponentShooterPwm(peakAdc));
+            Sluggy_SetLauncherPower(OPP_SHOOTER_PWM);
             ES_Timer_InitTimer(LAUNCHER_TIMER, OPP_SPINUP_MS);
             break;
 

@@ -2,7 +2,8 @@
  * File:   SluggyHardware.c
  * Description:
  *   Hardware Abstraction Layer implementation for Sluggy Potter (Nov 24
- *   Uno32 wiring map + V-4 beacon ADC + strict 45-deg MG90S gate clamp).
+ *   Uno32 wiring map + Digital Z-07 Beacon + Dual Top Banner Sensors V-4/V-8
+ *   + strict 45-deg MG90S gate clamp).
  ****************************************************************************/
 
 #include <xc.h>
@@ -13,6 +14,14 @@
 #include "RC_Servo.h"
 #include "LED.h"
 #include "SluggyHardware.h"
+
+/*******************************************************************************
+ * PRIVATE MODULE VARIABLES                                                    *
+ ******************************************************************************/
+static int8_t  currentLeftSpeed     = 0;
+static int8_t  currentRightSpeed    = 0;
+static uint8_t leftShooterScalePct  = SHOOTER_LEFT_SCALE_PCT;
+static uint8_t rightShooterScalePct = SHOOTER_RIGHT_SCALE_PCT;
 
 /*******************************************************************************
  * PRIVATE HELPER FUNCTIONS                                                    *
@@ -27,13 +36,26 @@ static uint16_t SpeedToDuty(int8_t speed)
     return (uint16_t)(mag * (MAX_PWM / 100));
 }
 
+static uint16_t PercentToScaledDuty(uint8_t percent, uint8_t scalePct)
+{
+    uint32_t duty;
+    if (percent > 100U) {
+        percent = 100U;
+    }
+    duty = ((uint32_t)percent * (uint32_t)scalePct * (uint32_t)(MAX_PWM / 100U) + 50U) / 100U;
+    if (duty > MAX_PWM) {
+        duty = MAX_PWM;
+    }
+    return (uint16_t)duty;
+}
+
 /*******************************************************************************
  * PUBLIC FUNCTIONS                                                            *
  ******************************************************************************/
 
 void Sluggy_Init(void)
 {
-    unsigned int adPins = BEACON_AD_PIN | BANNER_AD_PIN;
+    unsigned int adPins = BANNER_LEFT_AD_PIN | BANNER_RIGHT_AD_PIN;
 
 #if (TAPE_ENABLED_MASK & TAPE_FL_MASK)
     adPins |= TAPE_FL_AD_PIN;
@@ -72,6 +94,8 @@ void Sluggy_Init(void)
     RIGHT_MOTOR_IN1_TRIS = 0;
     RIGHT_MOTOR_IN2_TRIS = 0;
     Sluggy_StopMotors();
+    leftShooterScalePct  = SHOOTER_LEFT_SCALE_PCT;
+    rightShooterScalePct = SHOOTER_RIGHT_SCALE_PCT;
     Sluggy_SetLauncherPower(0);
 
     // 4. Initialize RC Servo (Timer 4) for MG90S Top Gate (Y-07) clamped to 45 deg
@@ -100,6 +124,7 @@ void Sluggy_Init(void)
 
 void Sluggy_SetLeftMotor(int8_t speed)
 {
+    currentLeftSpeed = speed;
     if (speed > 0) {
         LEFT_MOTOR_IN3_LAT = 1;
         LEFT_MOTOR_IN4_LAT = 0;
@@ -115,6 +140,7 @@ void Sluggy_SetLeftMotor(int8_t speed)
 
 void Sluggy_SetRightMotor(int8_t speed)
 {
+    currentRightSpeed = speed;
     if (speed > 0) {
         RIGHT_MOTOR_IN1_LAT = 1;
         RIGHT_MOTOR_IN2_LAT = 0;
@@ -140,17 +166,18 @@ void Sluggy_StopMotors(void)
     Sluggy_SetRightMotor(0);
 }
 
+uint8_t Sluggy_IsBackingUp(void)
+{
+    return (uint8_t)((currentLeftSpeed <= 0) && (currentRightSpeed <= 0) &&
+                     ((currentLeftSpeed < 0) || (currentRightSpeed < 0)));
+}
+
 void Sluggy_SetDualShooterPower(uint8_t leftPercent, uint8_t rightPercent)
 {
-    if (leftPercent > 100) {
-        leftPercent = 100;
-    }
-    if (rightPercent > 100) {
-        rightPercent = 100;
-    }
-    // Flywheel L298N #2 IN1-IN4 are hard-wired on hardware for opposite spin
-    PWM_SetDutyCycle(SHOOTER_LEFT_PWM,  (uint16_t)leftPercent  * (MAX_PWM / 100));
-    PWM_SetDutyCycle(SHOOTER_RIGHT_PWM, (uint16_t)rightPercent * (MAX_PWM / 100));
+    // Flywheel L298N #2 IN1-IN4 are hard-wired on hardware for opposite spin.
+    // Apply per-flywheel trim to equalize Left (1.8 ohm) and Right (2.3 ohm) RPM.
+    PWM_SetDutyCycle(SHOOTER_LEFT_PWM,  PercentToScaledDuty(leftPercent,  leftShooterScalePct));
+    PWM_SetDutyCycle(SHOOTER_RIGHT_PWM, PercentToScaledDuty(rightPercent, rightShooterScalePct));
 }
 
 void Sluggy_SetLauncherPower(uint8_t percent)
@@ -158,26 +185,30 @@ void Sluggy_SetLauncherPower(uint8_t percent)
     Sluggy_SetDualShooterPower(percent, percent);
 }
 
-uint8_t Sluggy_ComputeOpponentShooterPwm(uint16_t peakAdc)
+void Sluggy_SetShooterTrim(uint8_t leftScalePct, uint8_t rightScalePct)
 {
-    int32_t pwm;
-
-    if (peakAdc <= BEACON_FAR_ADC) {
-        pwm = OPP_PWM_FAR;
-    } else if (peakAdc >= BEACON_CLOSE_ADC) {
-        pwm = OPP_PWM_CLOSE;
-    } else {
-        pwm = (int32_t)OPP_PWM_FAR -
-              (((int32_t)(peakAdc - BEACON_FAR_ADC) * (int32_t)(OPP_PWM_FAR - OPP_PWM_CLOSE)) /
-               (int32_t)(BEACON_CLOSE_ADC - BEACON_FAR_ADC));
+    if (leftScalePct < 40U) {
+        leftScalePct = 40U;
+    } else if (leftScalePct > 100U) {
+        leftScalePct = 100U;
     }
-
-    if (pwm < 55) {
-        pwm = 55;
-    } else if (pwm > 90) {
-        pwm = 90;
+    if (rightScalePct < 40U) {
+        rightScalePct = 40U;
+    } else if (rightScalePct > 100U) {
+        rightScalePct = 100U;
     }
-    return (uint8_t)pwm;
+    leftShooterScalePct  = leftScalePct;
+    rightShooterScalePct = rightScalePct;
+}
+
+uint8_t Sluggy_GetLeftShooterTrim(void)
+{
+    return leftShooterScalePct;
+}
+
+uint8_t Sluggy_GetRightShooterTrim(void)
+{
+    return rightShooterScalePct;
 }
 
 void Sluggy_SetFeederServo(uint16_t pulseUs)
@@ -229,14 +260,14 @@ uint8_t Sluggy_ReadBeaconDigitalRaw(void)
 #endif
 }
 
-uint16_t Sluggy_ReadBeaconADC(void)
+uint16_t Sluggy_ReadBannerLeft(void)
 {
-    return (uint16_t)AD_ReadADPin(BEACON_AD_PIN);
+    return (uint16_t)AD_ReadADPin(BANNER_LEFT_AD_PIN);
 }
 
-uint16_t Sluggy_ReadBanner(void)
+uint16_t Sluggy_ReadBannerRight(void)
 {
-    return (uint16_t)AD_ReadADPin(BANNER_AD_PIN);
+    return (uint16_t)AD_ReadADPin(BANNER_RIGHT_AD_PIN);
 }
 
 uint16_t Sluggy_ReadTrackWire(void)

@@ -8,22 +8,29 @@
  *     Defines all system events, event checkers, timers, and services.
  *
  *   OPERATING MODES (uncomment AT MOST ONE bench-test macro below):
- *     1. Both commented out     -> Full autonomous Sluggy Potter robot HSM.
- *     2. #define BENCH_TEST_ALL -> Cumulative test of ALL sensors & bumpers
- *                                  (4x Bumpers, Beacon Z-07/V-4, 4x Floor Tape,
- *                                   Top Banner V-8, Optional V-3, Battery).
- *     3. #define BENCH_TEST_MOTORS -> Simple actuator test ('s' cycles Drive +
- *                                    Dual Flywheels, 'r'/'w'/'a'/'d' tests 45-deg
- *                                    MG90S gate servo on Y-07).
+ *     1. All commented out          -> Full autonomous Sluggy Potter robot HSM.
+ *     2. #define BENCH_TEST_ALL     -> Cumulative test of ALL sensors & bumpers
+ *                                      (4x Bumpers X-07..X-10, Digital Beacon Z-07,
+ *                                       4x Floor Tape V-5/V-7/W-3/W-5, Dual Top Banner
+ *                                       V-4/V-8, Optional V-3, Battery) + interactive
+ *                                      serial menu for each Drive wheel, Flywheel,
+ *                                      45-deg Gate Servo (Y-07), and Fan (Z-11).
+ *     3. #define BENCH_TEST_MOTORS  -> Simple actuator test ('s' cycles Drive +
+ *                                      Dual Flywheels, 'r'/'w'/'a'/'d' tests 45-deg
+ *                                      MG90S gate servo on Y-07).
+ *     4. #define BENCH_TEST_LANE_TOWER -> Autonomous Lane-Keep + Tower test ONLY
+ *                                      (skips OpponentStrikeState; bumps logged on
+ *                                       LED_BANK1 & serial, ignored while backing up).
  ****************************************************************************/
 
 #ifndef CONFIGURE_H
 #define CONFIGURE_H
 
 /****************************************************************************/
-// Select Operating Mode (comment both for Full Autonomous Competition Mode)
-//#define BENCH_TEST_ALL
+// Select Operating Mode (comment all for Full Autonomous Competition Mode)
+#define BENCH_TEST_ALL
 //#define BENCH_TEST_MOTORS
+//#define BENCH_TEST_LANE_TOWER
 
 // Keyboard input test harness (uncomment to inject events over serial)
 //#define USE_KEYBOARD_INPUT
@@ -68,12 +75,12 @@ typedef enum {
     BUMP_RELEASED,          /* EventParam = 4-bit bumper bitmask */
     TAPE_DETECTED,          /* EventParam = 6-bit floor tape bitmask */
     TAPE_CLEARED,           /* EventParam = 6-bit floor tape bitmask */
-    BEACON_FOUND,           /* 2 kHz opponent IR beacon detected (param = V-4 ADC) */
-    BEACON_LOST,            /* 2 kHz opponent IR beacon lost (param = V-4 ADC) */
-    TOWER_BODY_SEEN,        /* Top V-8 entered reflective tower surface */
-    TOWER_BODY_LOST,        /* Top V-8 left reflective tower surface */
-    BANNER_FOUND,           /* Top V-8 saw dark vertical banner notch on tower */
-    BANNER_LOST,            /* Top V-8 exited dark vertical banner notch */
+    BEACON_FOUND,           /* 2 kHz opponent IR beacon detected (param = 1 digital) */
+    BEACON_LOST,            /* 2 kHz opponent IR beacon lost (param = 0 digital) */
+    TOWER_BODY_SEEN,        /* Top V-4/V-8 entered reflective tower surface */
+    TOWER_BODY_LOST,        /* Top V-4/V-8 left reflective tower surface */
+    BANNER_FOUND,           /* Top banner dark notch detected (param = bit0:V4, bit1:V8) */
+    BANNER_LOST,            /* Both top banner sensors exited dark notch (param = 0) */
     TRACK_WIRE_FOUND,       /* Optional 24-26 kHz track wire detected on V-3 */
     TRACK_WIRE_LOST,        /* Optional 24-26 kHz track wire lost on V-3 */
     SHOT_FIRED,             /* One ping-pong ball gated (param: 0=opp, 1=tower) */
@@ -152,9 +159,9 @@ static const char *EventNames[] = {
 #define TIMER5_RESP_FUNC  TIMER_UNUSED
 #define TIMER6_RESP_FUNC  TIMER_UNUSED
 #define TIMER7_RESP_FUNC  PostCumulativeTestService
-#define TIMER8_RESP_FUNC  TIMER_UNUSED
+#define TIMER8_RESP_FUNC  PostCumulativeTestService
 #define TIMER9_RESP_FUNC  TIMER_UNUSED
-#define TIMER10_RESP_FUNC TIMER_UNUSED
+#define TIMER10_RESP_FUNC PostCumulativeTestService
 #else
 #define TIMER0_RESP_FUNC  PostSensorService
 #define TIMER1_RESP_FUNC  PostSluggyHSM
@@ -182,7 +189,7 @@ static const char *EventNames[] = {
 #define COLLISION_TIMER       3  /* Watchdog to ensure contact broken < 5 s */
 #define MATCH_TIMER           4  /* 2-minute (120,000 ms) competition round timer */
 #define TAPE_LOST_TIMER       5  /* Center '+' cross escape timer (700 ms) */
-#define BEACON_SAMPLE_TIMER   6  /* 10 ms V-4 analog peak sampling during Opp_TrackPeak */
+#define BEACON_SAMPLE_TIMER   6  /* Spare/unused (Z-07 digital-only beacon mode) */
 #define TOWER_COOLDOWN_TIMER  7  /* Leave-zone timer to avoid re-shooting same tower */
 #define TEST_DASHBOARD_TIMER  7  /* Periodic 1000 ms dashboard in BENCH_TEST_ALL */
 #define MOTOR_KEY_TIMER       8  /* Periodic 50 ms serial key poll for MotorTestService */
