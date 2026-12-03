@@ -22,7 +22,7 @@
     <text x="34" y="42" font-size="24" font-weight="800" fill="#0F172A" letter-spacing="-0.3">ECE-118 Sluggy Potter — Updated Uno32 Pinout &amp; Wiring Diagram</text>
     <text x="34" y="66" font-size="13.5" font-weight="500" fill="#475569">ChipKit Uno32 (PIC32MX320F128H) + ECE-118 I/O Shield • Matched 1:1 to SluggyHardware.h (Drive ENB=Left/ENA=Right, Z-07 Digital Beacon, Dual V-4/V-8 Banner, 45° Gate)</text>
     <rect x="1488" y="24" width="278" height="38" rx="8" fill="#EFF6FF" stroke="#BFDBFE" stroke-width="1.2"/>
-    <text x="1627" y="41" font-size="11.5" font-weight="700" text-anchor="middle" fill="#1E40AF">REV: Z-07 DIG BEACON + DUAL V-4/V-8</text>
+    <text x="1627" y="41" font-size="11.5" font-weight="700" text-anchor="middle" fill="#1E40AF">REV: BUMPERS FR X-06, RR X-05</text>
     <text x="1627" y="55" font-size="10.5" font-weight="600" text-anchor="middle" fill="#3B82F6">From-Scratch ES_Framework • LED_BANK1 | LED_BANK3</text>
     <text x="34" y="99" font-size="11" font-weight="700" fill="#64748B" letter-spacing="0.8">ACTUATORS &amp; DIGITAL INPUTS (LEFT HEADERS Z / Y / X)</text>
     <text x="1296" y="99" font-size="11" font-weight="700" fill="#64748B" letter-spacing="0.8">ANALOG SENSORS &amp; THRESHOLDS (RIGHT HEADERS V / W, 10-BIT ADC)</text>
@@ -45,10 +45,10 @@
     <line x1="638" y1="776" x2="1162" y2="776" stroke="#FCD34D" stroke-width="1"/>
     <circle cx="644" cy="792" r="3" fill="#D97706"/>
     <text x="654" y="796" font-size="10.5" font-weight="700" fill="#78350F">JP7 (LED CONTROL):</text>
-    <text x="766" y="796" font-size="10.1" font-weight="500" fill="#451A03">REMOVE Bank 2 jumper (RN10 fights X-07..X-10); LED_BANK1 &amp; BANK3 only.</text>
+    <text x="766" y="796" font-size="10.1" font-weight="500" fill="#451A03">REMOVE Bank 2 jumper. FL X-08 and RL X-10 are Bank 2. FR X-06 and RR X-05 are Bank 3.</text>
     <circle cx="644" cy="821" r="3" fill="#D97706"/>
     <text x="654" y="825" font-size="10.5" font-weight="700" fill="#78350F">J2 (SPI_CHOICE):</text>
-    <text x="766" y="825" font-size="10.1" font-weight="500" fill="#451A03">Keep BOTH jumpers UP (SPI MASTER) for X-07 (RG7) &amp; X-09 (RG8).</text>
+    <text x="766" y="825" font-size="10.1" font-weight="500" fill="#451A03">Bumpers are not on X-07/X-09. Those two pins still swap with the SPI jumpers.</text>
     <circle cx="644" cy="850" r="3" fill="#D97706"/>
     <text x="654" y="854" font-size="10.5" font-weight="700" fill="#78350F">JP4 (Uno32 PWM5):</text>
     <text x="766" y="854" font-size="10.1" font-weight="500" fill="#451A03">Verify OC5 / PWM jumper is installed so RD4 routes PWM5 to X-11 (Flywheel B).</text>
@@ -60,7 +60,7 @@
     <text x="766" y="912" font-size="10.1" font-weight="500" fill="#451A03">Keep J1 powered when sensors/motors attached (TL7726 clamps need J1 ON).</text>
     <circle cx="644" cy="937" r="3" fill="#D97706"/>
     <text x="654" y="941" font-size="10.5" font-weight="700" fill="#78350F">Pull-Ups &amp; UART:</text>
-    <text x="766" y="941" font-size="10.1" font-weight="500" fill="#451A03">External 10 kΩ pull-ups to 3.3 V on X-07..X-10 (X-08 lacks CN); skip Z-10/Z-12.</text>
+    <text x="766" y="941" font-size="10.1" font-weight="500" fill="#451A03">External 10 kΩ pull-ups to 3.3 V on X-06, X-08, X-05, X-10 (X-08 lacks CN); skip Z-10/Z-12.</text>
   </g>
   <g id="layer-wires">
     <path d="M 504.0 169.0 C 544.6 169.0, 579.4 206.0, 620.0 206.0" fill="none" stroke="#2563EB" stroke-width="2.2" stroke-linecap="round"/>
@@ -196,11 +196,11 @@
     <text x="48" y="713" font-size="13.5" font-weight="700" fill="#1E40AF">Bumper Switches ×4 (V-156-1C25)</text>
     <text x="48" y="728" font-size="10.5" font-weight="500" fill="#475569">COM → GND, NO → pin • ext. 10 kΩ pull-ups to 3.3 V (Active-LOW)</text>
     <text x="50" y="766" font-size="11.5" font-weight="600" fill="#1E293B">Front Right (FR)</text>
-    <text x="488" y="766" font-size="11.5" font-weight="700" font-family="Consolas, monospace" text-anchor="end" fill="#D97706">→ X-07</text>
+    <text x="488" y="766" font-size="11.5" font-weight="700" font-family="Consolas, monospace" text-anchor="end" fill="#D97706">→ X-06</text>
     <text x="50" y="796" font-size="11.5" font-weight="600" fill="#1E293B">Front Left  (FL)  (no internal CN pullup)</text>
     <text x="488" y="796" font-size="11.5" font-weight="700" font-family="Consolas, monospace" text-anchor="end" fill="#D97706">→ X-08</text>
     <text x="50" y="826" font-size="11.5" font-weight="600" fill="#1E293B">Rear Right  (RR)</text>
-    <text x="488" y="826" font-size="11.5" font-weight="700" font-family="Consolas, monospace" text-anchor="end" fill="#D97706">→ X-09</text>
+    <text x="488" y="826" font-size="11.5" font-weight="700" font-family="Consolas, monospace" text-anchor="end" fill="#D97706">→ X-05</text>
     <text x="50" y="856" font-size="11.5" font-weight="600" fill="#1E293B">Rear Left   (RL)</text>
     <text x="488" y="856" font-size="11.5" font-weight="700" font-family="Consolas, monospace" text-anchor="end" fill="#D97706">→ X-10</text>
     <rect x="34" y="898" width="470" height="88" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.4"/>
@@ -307,13 +307,13 @@
     <text x="652.0" y="526.2" font-size="11.5" font-weight="700" font-family="Consolas, Cascadia Mono, Menlo, monospace" text-anchor="middle" fill="#FFFFFF">Y-12</text>
     <text x="692" y="526.0" font-size="11.5" font-weight="600" fill="#0F172A">PWM2 Drive L ENB</text>
     <rect x="620" y="575.0" width="64" height="22" rx="5" fill="#D97706"/>
-    <text x="652.0" y="590.2" font-size="11.5" font-weight="700" font-family="Consolas, Cascadia Mono, Menlo, monospace" text-anchor="middle" fill="#FFFFFF">X-07</text>
+    <text x="652.0" y="590.2" font-size="11.5" font-weight="700" font-family="Consolas, Cascadia Mono, Menlo, monospace" text-anchor="middle" fill="#FFFFFF">X-06</text>
     <text x="692" y="590.0" font-size="11.5" font-weight="600" fill="#0F172A">Bumper FR</text>
     <rect x="620" y="607.0" width="64" height="22" rx="5" fill="#D97706"/>
     <text x="652.0" y="622.2" font-size="11.5" font-weight="700" font-family="Consolas, Cascadia Mono, Menlo, monospace" text-anchor="middle" fill="#FFFFFF">X-08</text>
     <text x="692" y="622.0" font-size="11.5" font-weight="600" fill="#0F172A">Bumper FL (no CN pullup)</text>
     <rect x="620" y="639.0" width="64" height="22" rx="5" fill="#D97706"/>
-    <text x="652.0" y="654.2" font-size="11.5" font-weight="700" font-family="Consolas, Cascadia Mono, Menlo, monospace" text-anchor="middle" fill="#FFFFFF">X-09</text>
+    <text x="652.0" y="654.2" font-size="11.5" font-weight="700" font-family="Consolas, Cascadia Mono, Menlo, monospace" text-anchor="middle" fill="#FFFFFF">X-05</text>
     <text x="692" y="654.0" font-size="11.5" font-weight="600" fill="#0F172A">Bumper RR</text>
     <rect x="620" y="671.0" width="64" height="22" rx="5" fill="#D97706"/>
     <text x="652.0" y="686.2" font-size="11.5" font-weight="700" font-family="Consolas, Cascadia Mono, Menlo, monospace" text-anchor="middle" fill="#FFFFFF">X-10</text>
@@ -363,7 +363,7 @@
     <rect x="382" y="1084" width="26" height="16" rx="4" fill="#2563EB"/>
     <text x="416" y="1096" font-size="10.8" font-weight="600" fill="#334155">Digital Dir / Beacon IN (Z-03/05/07, Y-09/11)</text>
     <rect x="382" y="1114" width="26" height="16" rx="4" fill="#D97706"/>
-    <text x="416" y="1126" font-size="10.8" font-weight="600" fill="#334155">LED-Shared Digital Bumpers (X-07..X-10, NO Bank 2!)</text>
+    <text x="416" y="1126" font-size="10.8" font-weight="600" fill="#334155">Bumpers: FR X-06, FL X-08, RR X-05, RL X-10</text>
     <rect x="50" y="1137" width="26" height="14" rx="4" fill="#F1F5F9" stroke="#94A3B8" stroke-width="1.2" stroke-dasharray="3,2"/>
     <text x="84" y="1148" font-size="10.5" font-weight="500" fill="#64748B">Dashed = Optional / Spare Pin (Z-11, V-3, V-6, W-4 — left unassigned by default)</text>
     <rect x="750" y="1012" width="1016" height="146" rx="10" fill="#FFF7ED" stroke="#FDBA74" stroke-width="1.5"/>
@@ -373,8 +373,8 @@
     <text x="768" y="1085" font-size="10.8" font-weight="700" fill="#7C2D12">Timer Allocation:</text>
     <text x="888" y="1085" font-size="10.3" font-weight="500" fill="#431407">Timer 1 = ES_Timers (framework) | Timer 2 = pwm.c (4× PWM outputs) | Timer 4 = RC_Servo.c (Y-07) | Timer 3 = Free (skip timers.c).</text>
     <text x="768" y="1110" font-size="10.8" font-weight="700" fill="#7C2D12">Shield Protection:</text>
-    <text x="888" y="1110" font-size="10.3" font-weight="500" fill="#431407">Sluggy_Init() enables LED_BANK1 (Red) &amp; LED_BANK3 (Green) only; HAL blocks LED_BANK2 so X-07..X-10 bumpers stay safe.</text>
+    <text x="888" y="1110" font-size="10.3" font-weight="500" fill="#431407">Sluggy_Init() enables LED_BANK1 only. Pull JP7: FL X-08 and RL X-10 are Bank 2. FR X-06 and RR X-05 are Bank 3.</text>
     <text x="768" y="1135" font-size="10.8" font-weight="700" fill="#7C2D12">Spare I/O Inventory:</text>
-    <text x="888" y="1135" font-size="10.3" font-weight="500" fill="#431407">Unused: V-3 (Track Wire opt.), V-6 (FC), W-4 (RC), W-6/W-7/W-8 (ADC), Z-08/Z-09/Y-06/X-03/X-04 (Servo), Z-04, Y-04. Never use Z-10/Z-12.</text>
+    <text x="888" y="1135" font-size="10.3" font-weight="500" fill="#431407">Unused: V-3 (Track Wire opt.), V-6, W-4, W-6/W-7/W-8, X-07, X-09, Z-08/Z-09. Never use Z-10/Z-12.</text>
   </g>
 </svg>
