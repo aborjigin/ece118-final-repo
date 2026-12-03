@@ -12,7 +12,8 @@
  *         Z03: Drive Right IN1 (L298N #1)
  *         Z05: Drive Right IN2 (L298N #1)
  *         Z06: Drive Right ENA PWM (L298N #1)
- *         Z07: 2 kHz Opponent Beacon Digital OUT (3.3V powered, Active-LOW)
+ *         Z07: 2 kHz Opponent Beacon Digital OUT (3.3V powered, Active-LOW).
+ *              Detector is on the left, aimed along the shooter.
  *         Z11: Optional Fan MOSFET Gate (Digital Out, initialized LOW)
  *         (Z10 & Z12 reserved for FTDI Serial UART!)
  *     - PORT Y (Drive Left + Flywheel A PWM + Gate Servo):
@@ -124,7 +125,7 @@
 #define BUMP_FRONT_MASK         (BUMP_FL_MASK | BUMP_FR_MASK)
 #define BUMP_REAR_MASK          (BUMP_RL_MASK | BUMP_RR_MASK)
 
-// --- 2 kHz Opponent IR Beacon Detector (Coaxial Left, Digital Only) ---
+// 2 kHz detector is on the left, aimed along the shooter.
 #define BEACON_DIG_TRIS         PORTZ07_TRIS
 #define BEACON_DIG_BIT          PORTZ07_BIT
 #define BEACON_ACTIVE_LOW       1       /* 1 if Z-07 goes LOW when 2 kHz beacon detected */
