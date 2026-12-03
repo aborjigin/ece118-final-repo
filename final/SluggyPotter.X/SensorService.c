@@ -137,6 +137,9 @@ ES_Event RunSensorService(ES_Event ThisEvent)
                 beaconStableCount = 0;
             }
 
+            // 3. Step MG90S feeder servo software ramp every 10 ms tick
+            Sluggy_ServiceFeederServo();
+
             // Restart periodic 10 ms sensor timer
             ES_Timer_InitTimer(SENSOR_POLL_TIMER, SENSOR_POLL_PERIOD_MS);
         }

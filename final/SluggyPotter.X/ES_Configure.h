@@ -13,7 +13,8 @@
  *                                      (4x Bumpers, Digital Beacon Z-07, 4x Floor Tape,
  *                                       Dual Top Banner V-4/V-8, Optional V-3, Battery)
  *                                      plus a serial menu for each Drive wheel, Flywheel,
- *                                      45-deg Gate Servo (Y-07), and Fan (Z-11).
+ *                                      MG90S Gate Servo (Y-07, + 'v' Calibration Sub-Menu),
+ *                                      and Fan (Z-11).
  *     3. #define BENCH_TEST_MOTORS  -> Simple actuator test ('s' cycles Drive +
  *                                      Dual Flywheels, 'r'/'w'/'a'/'d' tests 45-deg
  *                                      MG90S gate servo on Y-07). Comment COMPETITION_MODE out.

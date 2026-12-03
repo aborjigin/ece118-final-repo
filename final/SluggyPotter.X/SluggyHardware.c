@@ -20,8 +20,12 @@
  ******************************************************************************/
 static int8_t  currentLeftSpeed     = 0;
 static int8_t  currentRightSpeed    = 0;
-static uint8_t leftShooterScalePct  = SHOOTER_LEFT_SCALE_PCT;
-static uint8_t rightShooterScalePct = SHOOTER_RIGHT_SCALE_PCT;
+static uint8_t  leftShooterScalePct  = SHOOTER_LEFT_SCALE_PCT;
+static uint8_t  rightShooterScalePct = SHOOTER_RIGHT_SCALE_PCT;
+static uint16_t servoCurrentUs       = GATE_HOLD_US;
+static uint16_t servoTargetUs        = GATE_HOLD_US;
+static uint16_t servoOpenStepUs      = GATE_OPEN_STEP_US_10MS;
+static uint16_t servoCloseStepUs     = GATE_CLOSE_STEP_US_10MS;
 
 /*******************************************************************************
  * PRIVATE HELPER FUNCTIONS                                                    *
@@ -101,7 +105,11 @@ void Sluggy_Init(void)
     // 4. Initialize RC Servo (Timer 4) for MG90S Top Gate (Y-07) clamped to 45 deg
     RC_Init();
     RC_AddPins(FEEDER_SERVO_PIN);
-    Sluggy_SetFeederServo(GATE_HOLD_US);
+    servoCurrentUs   = GATE_HOLD_US;
+    servoTargetUs    = GATE_HOLD_US;
+    servoOpenStepUs  = GATE_OPEN_STEP_US_10MS;
+    servoCloseStepUs = GATE_CLOSE_STEP_US_10MS;
+    RC_SetPulseTime(FEEDER_SERVO_PIN, GATE_HOLD_US);
 
     // 5. Configure 4x Bumpers on PORT_X as Digital Inputs (X-07..X-10)
     BUMP_FR_TRIS = 1;
@@ -221,13 +229,80 @@ void Sluggy_SetFeederServo(uint16_t pulseUs)
         pulseUs = GATE_MAX_SAFE_US;
     }
 
+    Sluggy_SetFeederServoTargetRaw(pulseUs);
+}
+
+void Sluggy_SetFeederServoTargetRaw(uint16_t pulseUs)
+{
     if (pulseUs < MINPULSE) {
         pulseUs = MINPULSE;
     } else if (pulseUs > MAXPULSE) {
         pulseUs = MAXPULSE;
     }
 
-    RC_SetPulseTime(FEEDER_SERVO_PIN, pulseUs);
+    servoTargetUs = pulseUs;
+}
+
+void Sluggy_ServiceFeederServo(void)
+{
+    uint16_t step;
+
+    if (servoCurrentUs == servoTargetUs) {
+        return;
+    }
+
+    if (servoTargetUs < servoCurrentUs) {
+        /* Moving lower pulse width = opening gate toward GATE_FEED_US */
+        step = (servoOpenStepUs > 0U) ? servoOpenStepUs : 1U;
+        if ((uint16_t)(servoCurrentUs - servoTargetUs) <= step) {
+            servoCurrentUs = servoTargetUs;
+        } else {
+            servoCurrentUs = (uint16_t)(servoCurrentUs - step);
+        }
+    } else {
+        /* Moving higher pulse width = backstroke / closing toward GATE_HOLD_US */
+        step = (servoCloseStepUs > 0U) ? servoCloseStepUs : 1U;
+        if ((uint16_t)(servoTargetUs - servoCurrentUs) <= step) {
+            servoCurrentUs = servoTargetUs;
+        } else {
+            servoCurrentUs = (uint16_t)(servoCurrentUs + step);
+        }
+    }
+
+    RC_SetPulseTime(FEEDER_SERVO_PIN, servoCurrentUs);
+}
+
+void Sluggy_SetFeederServoSpeeds(uint16_t openStepUs10ms, uint16_t closeStepUs10ms)
+{
+    if (openStepUs10ms < 1U) {
+        openStepUs10ms = 1U;
+    } else if (openStepUs10ms > MAXPULSE) {
+        openStepUs10ms = MAXPULSE;
+    }
+
+    if (closeStepUs10ms < 1U) {
+        closeStepUs10ms = 1U;
+    } else if (closeStepUs10ms > MAXPULSE) {
+        closeStepUs10ms = MAXPULSE;
+    }
+
+    servoOpenStepUs  = openStepUs10ms;
+    servoCloseStepUs = closeStepUs10ms;
+}
+
+uint16_t Sluggy_GetFeederOpenStep(void)
+{
+    return servoOpenStepUs;
+}
+
+uint16_t Sluggy_GetFeederCloseStep(void)
+{
+    return servoCloseStepUs;
+}
+
+uint16_t Sluggy_GetFeederServoCurrentUs(void)
+{
+    return servoCurrentUs;
 }
 
 void Sluggy_SetFan(uint8_t on)

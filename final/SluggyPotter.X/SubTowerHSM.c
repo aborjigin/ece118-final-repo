@@ -45,10 +45,9 @@
 #define TOWER_BOTH_SETTLE_MS    30      /* Settle delay when entering already 0x03 */
 
 #define TOWER_SETTLE_SPIN_MS    300     /* Extra flywheel settle (already spun up) */
-#define TOWER_GATE_WIGGLE_MS    60      /* 5-deg micro-twitch inside 45-deg span */
-#define TOWER_GATE_FEED_MS      300     /* 45-deg open hold time */
-#define TOWER_GATE_RETURN_MS    250     /* Close gate to 1500 us */
-#define TOWER_RELOAD_WAIT_MS    200     /* Pause between burst balls */
+#define TOWER_GATE_FEED_MS      310     /* Full-speed forward push (~120 ms) + open dwell */
+#define TOWER_GATE_RETURN_MS    1350    /* ~1200 ms slow backstroke + margin */
+#define TOWER_RELOAD_WAIT_MS    1000    /* 1.0 s delay between burst shots */
 #define TOWER_SHOTS_PER_VOLLEY  2       /* 1 required + 1 spare insurance */
 
 #define TOWER_LEAVE_SPEED       50      /* Cruise speed leaving scored tower (%) */
@@ -70,7 +69,6 @@ typedef enum {
     Tower_CenterDualSensor,
     Tower_NarrowMidpointRev,
     Tower_SpinUp,
-    Tower_GateWiggle,
     Tower_GateFeed,
     Tower_GateReturn,
     Tower_ReloadWait,
@@ -85,7 +83,6 @@ static const char *StateNames[] = {
 	"Tower_CenterDualSensor",
 	"Tower_NarrowMidpointRev",
 	"Tower_SpinUp",
-	"Tower_GateWiggle",
 	"Tower_GateFeed",
 	"Tower_GateReturn",
 	"Tower_ReloadWait",
@@ -483,30 +480,6 @@ ES_Event RunSubTowerHSM(ES_Event ThisEvent)
 
         case ES_TIMEOUT:
             if (ThisEvent.EventParam == LAUNCHER_TIMER) {
-                nextState = Tower_GateWiggle;
-                makeTransition = TRUE;
-                ThisEvent.EventType = ES_NO_EVENT;
-            }
-            break;
-
-        case ES_EXIT:
-            ES_Timer_StopTimer(LAUNCHER_TIMER);
-            break;
-
-        default:
-            break;
-        }
-        break;
-
-    case Tower_GateWiggle:
-        switch (ThisEvent.EventType) {
-        case ES_ENTRY:
-            Sluggy_SetFeederServo(GATE_WIGGLE_US);
-            ES_Timer_InitTimer(LAUNCHER_TIMER, TOWER_GATE_WIGGLE_MS);
-            break;
-
-        case ES_TIMEOUT:
-            if (ThisEvent.EventParam == LAUNCHER_TIMER) {
                 nextState = Tower_GateFeed;
                 makeTransition = TRUE;
                 ThisEvent.EventType = ES_NO_EVENT;
@@ -525,7 +498,7 @@ ES_Event RunSubTowerHSM(ES_Event ThisEvent)
     case Tower_GateFeed:
         switch (ThisEvent.EventType) {
         case ES_ENTRY:
-            // Rotate MG90S exactly 45 deg open (1950 us clamped)
+            // Open MG90S gate at full speed to calibrated GATE_FEED_US (1400 us)
             Sluggy_SetFeederServo(GATE_FEED_US);
             ES_Timer_InitTimer(LAUNCHER_TIMER, TOWER_GATE_FEED_MS);
             break;
@@ -589,7 +562,7 @@ ES_Event RunSubTowerHSM(ES_Event ThisEvent)
 
         case ES_TIMEOUT:
             if (ThisEvent.EventParam == LAUNCHER_TIMER) {
-                nextState = Tower_GateWiggle;
+                nextState = Tower_GateFeed;
                 makeTransition = TRUE;
                 ThisEvent.EventType = ES_NO_EVENT;
             }

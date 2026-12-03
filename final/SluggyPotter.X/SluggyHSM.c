@@ -6,8 +6,10 @@
  *
  *   Autonomous Game Loop:
  *     1. OpponentStrikeState (SubOpponentHSM):
- *        Immediately off the center start, performs a 360-deg peak-bisect
- *        lock on the 2 kHz beacon (Z-07 + V-4 ADC) and fires a 3-ball burst.
+ *        Immediately off the center start, performs a 360-deg spin lock on
+ *        the 2 kHz beacon (Z-07), executes a 90-deg CCW hybrid approach with
+ *        front tape & front bumper backoff guards, CW re-locks, and fires
+ *        a 3-ball burst.
  *     2. PerimeterSearchState (SubPerimeterHSM):
  *        Drives to the 80" x 80" outer boundary (escaping the 36" center '+'
  *        cross automatically) and follows Clockwise (CW) so the left-facing
