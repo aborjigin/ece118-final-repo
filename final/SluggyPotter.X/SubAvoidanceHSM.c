@@ -77,7 +77,9 @@ ES_Event RunSubAvoidanceHSM(ES_Event ThisEvent)
 {
     uint8_t makeTransition = FALSE;
     SubAvoidanceHSMState_t nextState = CurrentState;
-    uint8_t isFrontTrigger = ((triggerMask & BUMP_FRONT_MASK) != 0) || (triggerMask == 0);
+    uint8_t isFrontTrigger = (triggerReason == AVOID_REASON_TAPE)
+        ? ((triggerMask & TAPE_FRONT_MASK) != 0)
+        : ((triggerMask & BUMP_FRONT_MASK) != 0 || triggerMask == 0);
 
     ES_Tattle();
 
@@ -93,9 +95,6 @@ ES_Event RunSubAvoidanceHSM(ES_Event ThisEvent)
     case Avoid_BackUp:
         switch (ThisEvent.EventType) {
         case ES_ENTRY:
-            if (triggerReason == AVOID_REASON_TAPE) {
-                isFrontTrigger = (triggerMask & TAPE_FRONT_MASK) != 0;
-            }
             if (isFrontTrigger) {
                 Sluggy_Drive(-AVOID_DRIVE_SPEED, -AVOID_DRIVE_SPEED);
                 ES_Timer_InitTimer(NAV_TIMER, AVOID_FRONT_BACK_MS);

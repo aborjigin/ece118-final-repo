@@ -35,6 +35,11 @@
 #include "SubTowerHSM.h"
 #include "SubAvoidanceHSM.h"
 
+#ifdef HSM_KEYBOARD_CONTROL
+#include "serial.h"
+#define HSM_KEYBOARD_POLL_MS  50
+#endif
+
 /*******************************************************************************
  * MODULE #DEFINES                                                             *
  ******************************************************************************/
@@ -72,6 +77,9 @@ static uint8_t MyPriority;
 static uint8_t opponentVolleys = 0;
 static uint8_t towerVolleys    = 0;
 static uint8_t ballsRemaining  = MAX_AMMO_BALLS;
+#if defined(HSM_KEYBOARD_CONTROL) && !defined(BENCH_TEST_LANE_TOWER)
+static uint8_t matchExpired;
+#endif
 
 /*******************************************************************************
  * PRIVATE HELPER FUNCTIONS                                                    *
@@ -109,7 +117,9 @@ uint8_t InitSluggyHSM(uint8_t Priority)
     MyPriority   = Priority;
     CurrentState = InitPState;
 
-#ifdef BENCH_TEST_LANE_TOWER
+#ifdef HSM_KEYBOARD_CONTROL
+    printf("HSM keys: 0 stop, 1 perimeter, 2 tower, 3 opponent, 4 avoidance\r\n");
+#elif defined(BENCH_TEST_LANE_TOWER)
     printf("\r\n================================================================\r\n");
     printf("  SLUGGY POTTER: LANE-KEEP + TOWER TEST MODE ACTIVE\r\n");
     printf("  - Starts directly in PerimeterSearchState (skips OpponentStrike)\r\n");
@@ -138,12 +148,55 @@ ES_Event RunSluggyHSM(ES_Event ThisEvent)
 
     ES_Tattle();
 
+#ifdef HSM_KEYBOARD_CONTROL
+    if (ThisEvent.EventType == ES_TIMEOUT &&
+        ThisEvent.EventParam == HSM_KEYBOARD_TIMER) {
+        ES_Timer_InitTimer(HSM_KEYBOARD_TIMER, HSM_KEYBOARD_POLL_MS);
+        if (!IsReceiveEmpty()) {
+            switch (GetChar()) {
+            case '0':
+                nextState = DoneState;
+                break;
+            case '1':
+                nextState = PerimeterSearchState;
+                break;
+            case '2':
+                nextState = EngageTowerState;
+                break;
+            case '3':
+                nextState = OpponentStrikeState;
+                break;
+            case '4':
+                SubAvoidance_SetTrigger(AVOID_REASON_BUMP, BUMP_FRONT_MASK);
+                nextState = AvoidanceState;
+                break;
+            default:
+                break;
+            }
+        }
+#ifndef BENCH_TEST_LANE_TOWER
+        if ((matchExpired || ballsRemaining == 0) && nextState != DoneState) {
+            nextState = CurrentState;
+        }
+#endif
+        if (nextState != CurrentState) {
+            printf("HSM keyboard: %s -> %s\r\n",
+                   StateNames[CurrentState], StateNames[nextState]);
+            makeTransition = TRUE;
+        }
+        ThisEvent.EventType = ES_NO_EVENT;
+    } else
+#endif
+
 #ifndef BENCH_TEST_LANE_TOWER
     // Global 2-minute competition round timeout check
-    if ((CurrentState != InitPState) && (CurrentState != DoneState) &&
+    if ((CurrentState != InitPState) &&
         (ThisEvent.EventType == ES_TIMEOUT) && (ThisEvent.EventParam == MATCH_TIMER)) {
+#ifdef HSM_KEYBOARD_CONTROL
+        matchExpired = TRUE;
+#endif
         nextState = DoneState;
-        makeTransition = TRUE;
+        makeTransition = (CurrentState != DoneState);
         ThisEvent.EventType = ES_NO_EVENT;
     } else
 #endif
@@ -155,10 +208,16 @@ ES_Event RunSluggyHSM(ES_Event ThisEvent)
                 towerVolleys    = 0;
                 ballsRemaining  = MAX_AMMO_BALLS;
 
+#ifdef HSM_KEYBOARD_CONTROL
+                ES_Timer_InitTimer(HSM_KEYBOARD_TIMER, HSM_KEYBOARD_POLL_MS);
+#endif
 #ifdef BENCH_TEST_LANE_TOWER
                 // Lane-Keep + Tower test mode skips OpponentStrikeState and runs continuously
                 nextState = PerimeterSearchState;
 #else
+#ifdef HSM_KEYBOARD_CONTROL
+                matchExpired = FALSE;
+#endif
                 ES_Timer_InitTimer(MATCH_TIMER, MATCH_DURATION_MS);
 
                 // Start in center with unobstructed 360-deg opponent lock
@@ -231,6 +290,15 @@ ES_Event RunSluggyHSM(ES_Event ThisEvent)
                 ThisEvent = RunSubPerimeterHSM(ThisEvent);
 
                 switch (ThisEvent.EventType) {
+                case ES_TIMEOUT:
+                    if (ThisEvent.EventParam == NAV_TIMER) {
+                        printf("HSM: front tape search timed out; stopping\r\n");
+                        nextState = DoneState;
+                        makeTransition = TRUE;
+                        ThisEvent.EventType = ES_NO_EVENT;
+                    }
+                    break;
+
                 case BUMP_PRESSED:
                     if (HandleBumpInActiveState(ThisEvent.EventParam)) {
                         nextState = AvoidanceState;

@@ -28,16 +28,18 @@
 
 /****************************************************************************/
 // Select Operating Mode (comment all for Full Autonomous Competition Mode)
-#define BENCH_TEST_ALL
+//#define BENCH_TEST_ALL
 //#define BENCH_TEST_MOTORS
 //#define BENCH_TEST_LANE_TOWER
+#define HSM_KEYBOARD_CONTROL  /* Enable serial state selection in HSM modes. */
 
 // Keyboard input test harness (uncomment to inject events over serial)
 //#define USE_KEYBOARD_INPUT
 //#define POSTFUNCTION_FOR_KEYBOARD_INPUT PostSluggyHSM
 
-// TattleTale state-transition tracing over serial (disabled during bench tests)
-#if !defined(BENCH_TEST_ALL) && !defined(BENCH_TEST_MOTORS)
+// Keep the serial console clear during keyboard polling.
+#if !defined(BENCH_TEST_ALL) && !defined(BENCH_TEST_MOTORS) && \
+    !defined(HSM_KEYBOARD_CONTROL)
 #define USE_TATTLETALE
 #endif
 
@@ -189,7 +191,7 @@ static const char *EventNames[] = {
 #define COLLISION_TIMER       3  /* Watchdog to ensure contact broken < 5 s */
 #define MATCH_TIMER           4  /* 2-minute (120,000 ms) competition round timer */
 #define TAPE_LOST_TIMER       5  /* Center '+' cross escape timer (700 ms) */
-#define BEACON_SAMPLE_TIMER   6  /* Spare/unused (Z-07 digital-only beacon mode) */
+#define HSM_KEYBOARD_TIMER    6  /* Serial polling for HSM state selection */
 #define TOWER_COOLDOWN_TIMER  7  /* Leave-zone timer to avoid re-shooting same tower */
 #define TEST_DASHBOARD_TIMER  7  /* Periodic 1000 ms dashboard in BENCH_TEST_ALL */
 #define MOTOR_KEY_TIMER       8  /* Periodic 50 ms serial key poll for MotorTestService */
