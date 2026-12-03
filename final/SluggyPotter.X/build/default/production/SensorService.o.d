@@ -8,9 +8,9 @@ build/default/production/SensorService.o: SensorService.c \
  ../../ECE118/include/ES_PostList.h ../../ECE118/include/ES_PriorTables.h \
  ../../ECE118/include/ES_Queue.h ../../ECE118/include/ES_ServiceHeaders.h \
  ES_Configure.h SensorService.h ES_Configure.h \
- ../../ECE118/include/ES_Events.h CumulativeTestService.h \
+ ../../ECE118/include/ES_Events.h SluggyHSM.h \
  ../../ECE118/include/ES_TattleTale.h ../../ECE118/include/LED.h \
- SluggyHardware.h SensorService.h CumulativeTestService.h
+ SluggyHardware.h SensorService.h SluggyHSM.h
 ../../ECE118/include/BOARD.h:
 ES_Configure.h:
 ../../ECE118/include/ES_Framework.h:
@@ -29,9 +29,9 @@ ES_Configure.h:
 SensorService.h:
 ES_Configure.h:
 ../../ECE118/include/ES_Events.h:
-CumulativeTestService.h:
+SluggyHSM.h:
 ../../ECE118/include/ES_TattleTale.h:
 ../../ECE118/include/LED.h:
 SluggyHardware.h:
 SensorService.h:
-CumulativeTestService.h:
+SluggyHSM.h:

@@ -30,10 +30,10 @@
 
 /****************************************************************************/
 // Select Operating Mode (define exactly one; comment the others out)
-//#define COMPETITION_MODE
+#define COMPETITION_MODE
 //#define BENCH_TEST_MOTORS
 //#define BENCH_TEST_LANE_TOWER
-#define BENCH_TEST_BANNER_ADC
+//#define BENCH_TEST_BANNER_ADC
 
 // Keyboard input test harness (uncomment to inject events over serial)
 //#define USE_KEYBOARD_INPUT
