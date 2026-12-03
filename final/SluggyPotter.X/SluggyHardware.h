@@ -21,13 +21,13 @@
  *         Y10: Flywheel A ENA PWM (L298N #2, IN1-IN4 hard-wired opposite spin)
  *         Y11: Drive Left IN4 (L298N #1)
  *         Y12: Drive Left ENB PWM (L298N #1)
- *     - PORT X (4x Bumpers + Flywheel B PWM — NEVER enable LED_BANK2!):
- *         X07: Bumper Front-Right (Active-LOW, 10k pull-up to 3.3V)
- *         X08: Bumper Front-Left  (Active-LOW, 10k pull-up to 3.3V)
- *         X09: Bumper Rear-Right  (Active-LOW, 10k pull-up to 3.3V)
- *         X10: Bumper Rear-Left   (Active-LOW, 10k pull-up to 3.3V)
+ *     - PORT X (4x Bumpers + Flywheel B PWM):
+ *         X05: Bumper Rear-Right  (Active-LOW, 10k pull-up to 3.3V, LED bank 3)
+ *         X06: Bumper Front-Right (Active-LOW, 10k pull-up to 3.3V, LED bank 3)
+ *         X08: Bumper Front-Left  (Active-LOW, 10k pull-up to 3.3V, LED bank 2, no CN)
+ *         X10: Bumper Rear-Left   (Active-LOW, 10k pull-up to 3.3V, LED bank 2)
  *         X11: Flywheel B ENB PWM (L298N #2, RD4 — check JP4 on Uno32!)
- *         (Pull JP7 Bank 2 jumper! Only LED_BANK1 & LED_BANK3 are enabled.)
+ *         (Pull JP7. Sluggy_Init enables LED_BANK1 only. X-07 and X-09 are unused.)
  *     - PORT V (Analog ADC — Front Tape + Dual Top Banner):
  *         V03: Optional 24-26 kHz Track Wire Detector (HAS_TRACK_WIRE = 0/1)
  *         V04: Top Banner Left-of-Center Sensor  (AD_PORTV4, Leading CW, near servo)
@@ -104,9 +104,9 @@
 #define FEEDER_HOLD_PULSE       GATE_HOLD_US
 #define FEEDER_RELEASE_PULSE    GATE_FEED_US
 
-// --- Bumper Switches x4 (PORT_X, swapped per Amber Nov 24) ---
-// External 10k pull-ups to 3.3V, COM -> GND, Active-LOW.
-// IMPORTANT: Pull JP7 Bank 2 jumper on Uno32 I/O board!
+// --- Bumper Switches x4 (PORT_X) ---
+// FR X-06, FL X-08, RR X-05, RL X-10. External 10k pull-ups to 3.3V, COM -> GND, Active-LOW.
+// Pull JP7: FL (X-08) and RL (X-10) are LED bank 2. FR (X-06) and RR (X-05) are LED bank 3.
 #define BUMP_FR_TRIS            PORTX06_TRIS
 #define BUMP_FR_BIT             PORTX06_BIT
 #define BUMP_FL_TRIS            PORTX08_TRIS
@@ -229,7 +229,7 @@ void Sluggy_SetFan(uint8_t on);
 
 /**
  * @brief Reads raw 4-bit bumper state (1 = pressed, 0 = released).
- *        Bits: [3:RR(X10? No: X09), 2:RL(X10), 1:FR(X07), 0:FL(X08)]
+ *        Bits: [3:RR(X05), 2:RL(X10), 1:FR(X06), 0:FL(X08)]
  *        Matches BUMP_FL_MASK..BUMP_RR_MASK.
  */
 uint8_t Sluggy_ReadBumpersRaw(void);
@@ -249,8 +249,8 @@ uint16_t Sluggy_ReadTapeSensor(uint16_t adPin);
 uint16_t Sluggy_ReadBatteryRaw(void);
 
 /**
- * @brief Sets LED_BANK1 (Red) or LED_BANK3 (Green). Ignores LED_BANK2 so
- *        PORT_X bumper inputs (X-07..X-10) are never overwritten.
+ * @brief Sets LED_BANK1 (Red). Other banks are ignored so the bumper pins stay inputs.
+ *        FL X-08 and RL X-10 are bank 2. FR X-06 and RR X-05 are bank 3.
  */
 void Sluggy_SetLEDs(uint8_t bank, uint8_t pattern);
 
