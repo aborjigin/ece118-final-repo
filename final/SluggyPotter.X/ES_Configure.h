@@ -28,7 +28,7 @@
 
 /****************************************************************************/
 // Select Operating Mode (comment all for Full Autonomous Competition Mode)
-//#define BENCH_TEST_ALL
+#define BENCH_TEST_ALL
 //#define BENCH_TEST_MOTORS
 //#define BENCH_TEST_LANE_TOWER
 
@@ -184,7 +184,7 @@ static const char *EventNames[] = {
 /****************************************************************************/
 // Symbolic timer names (must match TIMERx_RESP_FUNC above)
 #define SENSOR_POLL_TIMER     0  /* Periodic 10 ms Bumper (X7-10) & Beacon (Z7) poll */
-#define NAV_TIMER             1  // Drive/turn/backup/scan maneuver timer 4.5 s opponent scan is OPP_SCAN_TIMEOUT_MS in SubOpponentHSM.c, which arms NAV_TIMER.
+#define NAV_TIMER             1  /* Drive/turn/backup/scan maneuver timer */
 #define LAUNCHER_TIMER        2  /* Flywheel spin-up & 45-deg gate timing */
 #define COLLISION_TIMER       3  /* Watchdog to ensure contact broken < 5 s */
 #define MATCH_TIMER           4  /* 2-minute (120,000 ms) competition round timer */

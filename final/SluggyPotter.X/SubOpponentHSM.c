@@ -1,14 +1,14 @@
 /****************************************************************************
  * File:   SubOpponentHSM.c
  * Description:
- *   Opponent Engagement Sub-HSM (Z-07 digital beacon on the left, aimed along the shooter):
+ *   Opponent Engagement Sub-HSM (Left-Facing Coaxial Beacon Z-07, Digital Only):
  *     1. Opp_SpinScan:       360-deg slow CW tank spin searching for 2 kHz beacon.
  *     2. Opp_MeasureLobe:    Keeps spinning CW while Z-07 is active (recording
  *                            tLobeStartMs) until BEACON_LOST or max lobe cap.
  *     3. Opp_CenterReverse:  Reverses CCW for (lobeMs / 2) + OPP_BRAKE_TRIM_MS
  *                            to aim at the digital beacon lobe midpoint.
  *     4. Opp_SpinUp + Burst: Spins dual flywheels at fixed OPP_SHOOTER_PWM and
- *                            fires 2 balls using the 45-deg-clamped MG90S gate.
+ *                            fires 3 balls using the 45-deg-clamped MG90S gate.
  ****************************************************************************/
 
 #include "ES_Configure.h"
@@ -33,7 +33,7 @@
 #define OPP_GATE_FEED_MS        300     /* Hold 45 deg open to drop 1 ball */
 #define OPP_GATE_RETURN_MS      250     /* Return gate to 1500 us closed */
 #define OPP_RELOAD_WAIT_MS      200     /* Pause for serpentine chute refill */
-#define OPP_SHOTS_PER_VOLLEY    2       /* One 2-ball burst per opponent visit */
+#define OPP_SHOTS_PER_VOLLEY    3       /* 2 required + 1 spare insurance */
 
 typedef enum {
     InitPSubState,
