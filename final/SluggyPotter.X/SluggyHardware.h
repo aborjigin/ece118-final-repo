@@ -107,12 +107,12 @@
 // --- Bumper Switches x4 (PORT_X, swapped per Amber Nov 24) ---
 // External 10k pull-ups to 3.3V, COM -> GND, Active-LOW.
 // IMPORTANT: Pull JP7 Bank 2 jumper on Uno32 I/O board!
-#define BUMP_FR_TRIS            PORTX07_TRIS
-#define BUMP_FR_BIT             PORTX07_BIT
+#define BUMP_FR_TRIS            PORTX06_TRIS
+#define BUMP_FR_BIT             PORTX06_BIT
 #define BUMP_FL_TRIS            PORTX08_TRIS
 #define BUMP_FL_BIT             PORTX08_BIT
-#define BUMP_RR_TRIS            PORTX09_TRIS
-#define BUMP_RR_BIT             PORTX09_BIT
+#define BUMP_RR_TRIS            PORTX05_TRIS
+#define BUMP_RR_BIT             PORTX05_BIT
 #define BUMP_RL_TRIS            PORTX10_TRIS
 #define BUMP_RL_BIT             PORTX10_BIT
 #define BUMP_ACTIVE_LOW         1
