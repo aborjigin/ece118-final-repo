@@ -7,38 +7,42 @@
  *     Philosopher's Slime (ECE-118 Final Project).
  *     Defines all system events, event checkers, timers, and services.
  *
- *   OPERATING MODES (uncomment AT MOST ONE bench-test macro below):
- *     1. All commented out          -> Full autonomous Sluggy Potter robot HSM.
- *     2. #define BENCH_TEST_ALL     -> Cumulative test of ALL sensors & bumpers
- *                                      (4x Bumpers X-07..X-10, Digital Beacon Z-07,
- *                                       4x Floor Tape V-5/V-7/W-3/W-5, Dual Top Banner
- *                                       V-4/V-8, Optional V-3, Battery) + interactive
- *                                      serial menu for each Drive wheel, Flywheel,
+ *   OPERATING MODES (define exactly one):
+ *     1. #define COMPETITION_MODE   -> Full autonomous Sluggy Potter robot HSM.
+ *     2. Comment COMPETITION_MODE out -> Cumulative test of ALL sensors & bumpers
+ *                                      (4x Bumpers, Digital Beacon Z-07, 4x Floor Tape,
+ *                                       Dual Top Banner V-4/V-8, Optional V-3, Battery)
+ *                                      plus a serial menu for each Drive wheel, Flywheel,
  *                                      45-deg Gate Servo (Y-07), and Fan (Z-11).
  *     3. #define BENCH_TEST_MOTORS  -> Simple actuator test ('s' cycles Drive +
  *                                      Dual Flywheels, 'r'/'w'/'a'/'d' tests 45-deg
- *                                      MG90S gate servo on Y-07).
+ *                                      MG90S gate servo on Y-07). Comment COMPETITION_MODE out.
  *     4. #define BENCH_TEST_LANE_TOWER -> Autonomous Lane-Keep + Tower test ONLY
  *                                      (skips OpponentStrikeState; bumps logged on
  *                                       LED_BANK1 & serial, ignored while backing up).
+ *                                      Comment COMPETITION_MODE out.
+ *     5. #define BENCH_TEST_BANNER_ADC -> Print V-4 and V-8 ADC counts only.
+ *                                      Comment COMPETITION_MODE out. No motors.
  ****************************************************************************/
 
 #ifndef CONFIGURE_H
 #define CONFIGURE_H
 
 /****************************************************************************/
-// Select Operating Mode (comment all for Full Autonomous Competition Mode)
-#define BENCH_TEST_ALL
+// Select Operating Mode (define exactly one; comment the others out)
+#define COMPETITION_MODE
 //#define BENCH_TEST_MOTORS
 //#define BENCH_TEST_LANE_TOWER
+//#define BENCH_TEST_BANNER_ADC
 
 // Keyboard input test harness (uncomment to inject events over serial)
 //#define USE_KEYBOARD_INPUT
 //#define POSTFUNCTION_FOR_KEYBOARD_INPUT PostSluggyHSM
 
-// TattleTale state-transition tracing over serial (disabled during bench tests)
-#if !defined(BENCH_TEST_ALL) && !defined(BENCH_TEST_MOTORS)
-#define USE_TATTLETALE
+// TattleTale state and event printing. Off: the dump stops Timer1 and blocks
+// on the UART, which stalls the robot.
+#if !defined(BENCH_TEST_MOTORS) && (defined(COMPETITION_MODE) || defined(BENCH_TEST_LANE_TOWER))
+//#define USE_TATTLETALE
 #endif
 
 // Uncomment to hide ES_ENTRY and ES_EXIT lines from TattleTale output
@@ -47,7 +51,7 @@
 /****************************************************************************/
 // Automatic event-consumer routing (routes SensorService & EventCheckers)
 /****************************************************************************/
-#ifdef BENCH_TEST_ALL
+#if !defined(COMPETITION_MODE) && !defined(BENCH_TEST_MOTORS) && !defined(BENCH_TEST_LANE_TOWER)
 #define TARGET_EVENT_HEADER "CumulativeTestService.h"
 #define TARGET_EVENT_POSTER PostCumulativeTestService
 #else
@@ -150,7 +154,7 @@ static const char *EventNames[] = {
 #define TIMER8_RESP_FUNC  PostMotorTestService
 #define TIMER9_RESP_FUNC  PostMotorTestService
 #define TIMER10_RESP_FUNC PostMotorTestService
-#elif defined(BENCH_TEST_ALL)
+#elif !defined(COMPETITION_MODE) && !defined(BENCH_TEST_LANE_TOWER)
 #define TIMER0_RESP_FUNC  PostSensorService
 #define TIMER1_RESP_FUNC  TIMER_UNUSED
 #define TIMER2_RESP_FUNC  TIMER_UNUSED
@@ -191,7 +195,7 @@ static const char *EventNames[] = {
 #define TAPE_LOST_TIMER       5  /* Center '+' cross escape timer (700 ms) */
 #define BEACON_SAMPLE_TIMER   6  /* Spare/unused (Z-07 digital-only beacon mode) */
 #define TOWER_COOLDOWN_TIMER  7  /* Leave-zone timer to avoid re-shooting same tower */
-#define TEST_DASHBOARD_TIMER  7  /* Periodic 1000 ms dashboard in BENCH_TEST_ALL */
+#define TEST_DASHBOARD_TIMER  7  /* Periodic 1000 ms dashboard when COMPETITION_MODE is off */
 #define MOTOR_KEY_TIMER       8  /* Periodic 50 ms serial key poll for MotorTestService */
 #define MOTOR_STEP_TIMER      9  /* Step duration timer for MotorTestService */
 #define SERVO_SWEEP_TIMER    10  /* Auto-sweep timer for MG90S servo test */
@@ -235,7 +239,7 @@ static const char *EventNames[] = {
 /****************************************************************************/
 // Service 2 (Highest Priority): CumulativeTestService OR Top-Level SluggyHSM
 #if NUM_SERVICES > 2
-#ifdef BENCH_TEST_ALL
+#if !defined(COMPETITION_MODE) && !defined(BENCH_TEST_LANE_TOWER)
 #define SERV_2_HEADER "CumulativeTestService.h"
 #define SERV_2_INIT   InitCumulativeTestService
 #define SERV_2_RUN    RunCumulativeTestService

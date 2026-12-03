@@ -110,6 +110,16 @@ void BOARD_End()
     TRISF = 0xff;
     TRISG = 0xff;
 
+    // Output compare keeps driving after TRIS is set to input. Turn it off and
+    // hold the five PWM pins (RD0-RD4) low so the flywheel enables go low.
+    OC1CON = 0;
+    OC2CON = 0;
+    OC3CON = 0;
+    OC4CON = 0;
+    OC5CON = 0;
+    TRISDCLR = 0x1F;
+    LATDCLR = 0x1F;
+
 
 }
 

@@ -15,7 +15,7 @@
  *     - MG90S Top Gate Servo (Y-07, clamped 45 deg: 1500..1950 us)
  *     - Optional Fan MOSFET (Z-11)
  *
- *   Activate by uncommenting `#define BENCH_TEST_ALL` in ES_Configure.h.
+ *   Activate by commenting out `#define COMPETITION_MODE` in ES_Configure.h.
  ****************************************************************************/
 
 #ifndef CUMULATIVE_TEST_SERVICE_H

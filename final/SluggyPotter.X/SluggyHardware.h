@@ -12,7 +12,7 @@
  *         Z03: Drive Right IN1 (L298N #1)
  *         Z05: Drive Right IN2 (L298N #1)
  *         Z06: Drive Right ENA PWM (L298N #1)
- *         Z07: 2 kHz Opponent Beacon Digital OUT (3.3V powered, Active-LOW)
+ *         Z07: 2 kHz Opponent Beacon Digital OUT (3.3V powered, active high)
  *         Z11: Optional Fan MOSFET Gate (Digital Out, initialized LOW)
  *         (Z10 & Z12 reserved for FTDI Serial UART!)
  *     - PORT Y (Drive Left + Flywheel A PWM + Gate Servo):
@@ -127,7 +127,7 @@
 // --- 2 kHz Opponent IR Beacon Detector (Coaxial Left, Digital Only) ---
 #define BEACON_DIG_TRIS         PORTZ07_TRIS
 #define BEACON_DIG_BIT          PORTZ07_BIT
-#define BEACON_ACTIVE_LOW       1       /* 1 if Z-07 goes LOW when 2 kHz beacon detected */
+#define BEACON_ACTIVE_LOW       0       /* 0: Z-07 goes HIGH when the 2 kHz beacon is detected */
 
 // --- Optional Fan MOSFET (PORT Z-11) ---
 #define FAN_GATE_TRIS           PORTZ11_TRIS
@@ -174,7 +174,7 @@
 
 // Dual Flywheel Speed Balance Trim (%) — compensates Left (Y-10, 1.8 ohm, faster)
 // vs Right (X-11, 2.3 ohm, slower) so balls launch straight without sidespin.
-// Tune live in BENCH_TEST_ALL with '[' / ']' while running flywheels ('f'), then save here.
+// Tune live in the sensor menu (COMPETITION_MODE commented out) with '[' / ']' while running flywheels ('f'), then save here.
 #define SHOOTER_LEFT_SCALE_PCT      50      /* Flywheel A (Y-10, 1.8 ohm, faster) scale % */
 #define SHOOTER_RIGHT_SCALE_PCT     100     /* Flywheel B (X-11, 2.3 ohm, slower) scale % */
 
