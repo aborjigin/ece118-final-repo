@@ -290,17 +290,15 @@ uint16_t Sluggy_ReadBatteryRaw(void)
     return (uint16_t)AD_ReadADPin(BAT_VOLTAGE);
 }
 
-/*
-void Sluggy_SetLEDs(uint8_t bank, uint8_t pattern)
+/*void Sluggy_SetLEDs(uint8_t bank, uint8_t pattern)
 {
     // Guard against ever driving Bank 2 pins (X-07..X-10 belong to Bumpers!)
     if ((bank != LED_BANK1) && (bank != LED_BANK3)) {
         return;
     }
     LED_SetBank(bank, pattern & 0x0F);
-}
-*/
- 
+}*/
+
 void Sluggy_SetLEDs(uint8_t bank, uint8_t pattern)
 {
     if (bank == LED_BANK1) {

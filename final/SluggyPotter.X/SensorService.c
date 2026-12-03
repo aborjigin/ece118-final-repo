@@ -63,7 +63,7 @@ uint8_t InitSensorService(uint8_t Priority)
     lastRawBeacon     = debouncedBeacon;
     beaconStableCount = 0;
 
-    // Mirror initial bumper state on LED Bank 1 (Red) ? never touch Bank 2
+    // Mirror initial bumper state on LED Bank 1 (Red) — never touch Bank 2
     Sluggy_SetLEDs(LED_BANK1, debouncedBumpers);
 
     ES_Timer_InitTimer(SENSOR_POLL_TIMER, SENSOR_POLL_PERIOD_MS);

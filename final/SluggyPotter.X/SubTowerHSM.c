@@ -620,9 +620,14 @@ ES_Event RunSubTowerHSM(ES_Event ThisEvent)
 
         case ES_TIMEOUT:
             if (ThisEvent.EventParam == TOWER_COOLDOWN_TIMER) {
-                /* Let the parent leave the tower before commanding more motion. */
-                ThisEvent.EventType = VOLLEY_COMPLETE;
-                ThisEvent.EventParam = 1;
+                ES_Event volleyEv = {VOLLEY_COMPLETE, 1};
+                Sluggy_StopMotors();
+                BannerChecker_ResetTowerLatch();
+                PostSluggyHSM(volleyEv);
+
+                nextState = Tower_ReversePreScan;
+                makeTransition = TRUE;
+                ThisEvent.EventType = ES_NO_EVENT;
             }
             break;
 
