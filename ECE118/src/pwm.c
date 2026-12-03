@@ -46,6 +46,20 @@ static volatile unsigned int * const Config_Registers[] = {&OC1CON, &OC2CON, &OC
 static unsigned int PWMActivePins;
 static unsigned int PWMFrequency;
 
+/*
+ * PWM mode drives the pin high for the whole period when the compare value is 0.
+ * Flywheel direction is hard-wired, so that reads as full speed on the L298N enable.
+ * A duty of 0 turns the compare off and holds the PORTD pin low instead.
+ */
+static void PWM_ForcePinIdle(unsigned int channel)
+{
+    *Config_Registers[channel] = 0;
+    *Duty_Registers[channel] = 0;
+    *Reset_Registers[channel] = 0;
+    TRISDCLR = (1u << channel);
+    LATDCLR = (1u << channel);
+}
+
 /*******************************************************************************
  * PUBLIC FUNCTIONS                                                           *
  ******************************************************************************/
@@ -145,10 +159,7 @@ char PWM_AddPins(unsigned short int AddPins)
     //sets new pwm pins in the on state while setting their duty cycles to zero
     for (PinCount = 0; PinCount < ALLPWMPINS; PinCount++) {
         if (AddPins & (1 << PinCount)) {
-            *Duty_Registers[PinCount] = 0;
-            *Reset_Registers[PinCount] = 0;
-            // we can use OC1 for all masks as the registers don't change
-            *Config_Registers[PinCount] = (_OC1CON_ON_MASK | 0b110 << _OC1CON_OCM_POSITION);
+            PWM_ForcePinIdle((unsigned int)PinCount);
             dbprintf("PWM pin #%d has been added to the system\r\n", PinCount);
         }
     }
@@ -180,9 +191,7 @@ char PWM_RemovePins(unsigned int PWMPins)
     int PinCount = 0;
     for (PinCount = 0; PinCount < ALLPWMPINS; PinCount++) {
         if (PWMPins & (1 << PinCount)) {
-            *Duty_Registers[PinCount] = 0;
-            *Reset_Registers[PinCount] = 0;
-            *Config_Registers[PinCount] &= (~_OC1CON_ON_MASK);
+            PWM_ForcePinIdle((unsigned int)PinCount);
         }
     }
     PWMActivePins &= (~PWMPins);
@@ -236,7 +245,15 @@ char PWM_SetDutyCycle(unsigned char Channel, unsigned int Duty)
         TranslatedChannel++;
     }
     dbprintf("Translated Channel is %d and Scaled Duty is %d\r\n", TranslatedChannel, ScaledDuty);
-    *Duty_Registers[TranslatedChannel] = ScaledDuty;
+    if (ScaledDuty == 0) {
+        PWM_ForcePinIdle(TranslatedChannel);
+    } else if ((*Config_Registers[TranslatedChannel] & _OC1CON_ON_MASK) == 0) {
+        *Reset_Registers[TranslatedChannel] = ScaledDuty;
+        *Duty_Registers[TranslatedChannel] = ScaledDuty;
+        *Config_Registers[TranslatedChannel] = (_OC1CON_ON_MASK | 0b110 << _OC1CON_OCM_POSITION);
+    } else {
+        *Duty_Registers[TranslatedChannel] = ScaledDuty;
+    }
     return SUCCESS;
 
 }
@@ -298,8 +315,7 @@ char PWM_End(void)
         return ERROR;
     }
     for (Curpin = 0; Curpin < NUM_PWM_CHANNELS; Curpin++) {
-        *Duty_Registers[Curpin] = 0;
-        *Reset_Registers[Curpin] = 0;
+        PWM_ForcePinIdle((unsigned int)Curpin);
     }
     IEC0CLR = _IEC0_T2IE_MASK | _IEC0_OC1IE_MASK | _IEC0_OC2IE_MASK | _IEC0_OC3IE_MASK | _IEC0_OC4IE_MASK | _IEC0_OC5IE_MASK;
 

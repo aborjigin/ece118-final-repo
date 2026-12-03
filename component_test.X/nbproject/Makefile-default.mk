@@ -51,17 +51,17 @@ OBJECTDIR=build/${CND_CONF}/${IMAGE_TYPE}
 DISTDIR=dist/${CND_CONF}/${IMAGE_TYPE}
 
 # Source Files Quoted if spaced
-SOURCEFILES_QUOTED_IF_SPACED=/Users/aborjigin/ece118-final-repo/ECE118/src/AD.c /Users/aborjigin/ece118-final-repo/ECE118/src/BOARD.c /Users/aborjigin/ece118-final-repo/ECE118/src/ES_CheckEvents.c /Users/aborjigin/ece118-final-repo/ECE118/src/ES_Framework.c /Users/aborjigin/ece118-final-repo/ECE118/src/ES_KeyboardInput.c /Users/aborjigin/ece118-final-repo/ECE118/src/ES_PostList.c /Users/aborjigin/ece118-final-repo/ECE118/src/ES_Queue.c /Users/aborjigin/ece118-final-repo/ECE118/src/ES_TattleTale.c /Users/aborjigin/ece118-final-repo/ECE118/src/ES_Timers.c /Users/aborjigin/ece118-final-repo/ECE118/src/IO_Ports.c /Users/aborjigin/ece118-final-repo/ECE118/src/LED.c /Users/aborjigin/ece118-final-repo/ECE118/src/pwm.c /Users/aborjigin/ece118-final-repo/ECE118/src/RC_Servo.c /Users/aborjigin/ece118-final-repo/ECE118/src/roach.c /Users/aborjigin/ece118-final-repo/ECE118/src/serial.c /Users/aborjigin/ece118-final-repo/ECE118/src/timers.c /Users/aborjigin/ece118-final-repo/component_test.X/tape_sensor.c /Users/aborjigin/ece118-final-repo/component_test.X/beacon_detector.c /Users/aborjigin/ece118-final-repo/component_test.X/drive_motor.c /Users/aborjigin/ece118-final-repo/component_test.X/gate_servo.c /Users/aborjigin/ece118-final-repo/component_test.X/bumper_switches.c
+SOURCEFILES_QUOTED_IF_SPACED=/Users/aborjigin/ece118-final-repo/ECE118/src/AD.c /Users/aborjigin/ece118-final-repo/ECE118/src/BOARD.c /Users/aborjigin/ece118-final-repo/ECE118/src/IO_Ports.c /Users/aborjigin/ece118-final-repo/ECE118/src/LED.c /Users/aborjigin/ece118-final-repo/ECE118/src/pwm.c /Users/aborjigin/ece118-final-repo/ECE118/src/RC_Servo.c /Users/aborjigin/ece118-final-repo/ECE118/src/roach.c /Users/aborjigin/ece118-final-repo/ECE118/src/serial.c /Users/aborjigin/ece118-final-repo/ECE118/src/timers.c /Users/aborjigin/ece118-final-repo/component_test.X/tape_sensor.c /Users/aborjigin/ece118-final-repo/component_test.X/beacon_detector.c /Users/aborjigin/ece118-final-repo/component_test.X/drive_motor.c /Users/aborjigin/ece118-final-repo/component_test.X/gate_servo.c /Users/aborjigin/ece118-final-repo/component_test.X/bumper_switches.c /Users/aborjigin/ece118-final-repo/component_test.X/flywheel.c /Users/aborjigin/ece118-final-repo/component_test.X/track_wire.c
 
 # Object Files Quoted if spaced
-OBJECTFILES_QUOTED_IF_SPACED=${OBJECTDIR}/_ext/1803043316/AD.o ${OBJECTDIR}/_ext/1803043316/BOARD.o ${OBJECTDIR}/_ext/1803043316/ES_CheckEvents.o ${OBJECTDIR}/_ext/1803043316/ES_Framework.o ${OBJECTDIR}/_ext/1803043316/ES_KeyboardInput.o ${OBJECTDIR}/_ext/1803043316/ES_PostList.o ${OBJECTDIR}/_ext/1803043316/ES_Queue.o ${OBJECTDIR}/_ext/1803043316/ES_TattleTale.o ${OBJECTDIR}/_ext/1803043316/ES_Timers.o ${OBJECTDIR}/_ext/1803043316/IO_Ports.o ${OBJECTDIR}/_ext/1803043316/LED.o ${OBJECTDIR}/_ext/1803043316/pwm.o ${OBJECTDIR}/_ext/1803043316/RC_Servo.o ${OBJECTDIR}/_ext/1803043316/roach.o ${OBJECTDIR}/_ext/1803043316/serial.o ${OBJECTDIR}/_ext/1803043316/timers.o ${OBJECTDIR}/_ext/1156796188/tape_sensor.o ${OBJECTDIR}/_ext/1156796188/beacon_detector.o ${OBJECTDIR}/_ext/1156796188/drive_motor.o ${OBJECTDIR}/_ext/1156796188/gate_servo.o ${OBJECTDIR}/_ext/1156796188/bumper_switches.o
-POSSIBLE_DEPFILES=${OBJECTDIR}/_ext/1803043316/AD.o.d ${OBJECTDIR}/_ext/1803043316/BOARD.o.d ${OBJECTDIR}/_ext/1803043316/ES_CheckEvents.o.d ${OBJECTDIR}/_ext/1803043316/ES_Framework.o.d ${OBJECTDIR}/_ext/1803043316/ES_KeyboardInput.o.d ${OBJECTDIR}/_ext/1803043316/ES_PostList.o.d ${OBJECTDIR}/_ext/1803043316/ES_Queue.o.d ${OBJECTDIR}/_ext/1803043316/ES_TattleTale.o.d ${OBJECTDIR}/_ext/1803043316/ES_Timers.o.d ${OBJECTDIR}/_ext/1803043316/IO_Ports.o.d ${OBJECTDIR}/_ext/1803043316/LED.o.d ${OBJECTDIR}/_ext/1803043316/pwm.o.d ${OBJECTDIR}/_ext/1803043316/RC_Servo.o.d ${OBJECTDIR}/_ext/1803043316/roach.o.d ${OBJECTDIR}/_ext/1803043316/serial.o.d ${OBJECTDIR}/_ext/1803043316/timers.o.d ${OBJECTDIR}/_ext/1156796188/tape_sensor.o.d ${OBJECTDIR}/_ext/1156796188/beacon_detector.o.d ${OBJECTDIR}/_ext/1156796188/drive_motor.o.d ${OBJECTDIR}/_ext/1156796188/gate_servo.o.d ${OBJECTDIR}/_ext/1156796188/bumper_switches.o.d
+OBJECTFILES_QUOTED_IF_SPACED=${OBJECTDIR}/_ext/1803043316/AD.o ${OBJECTDIR}/_ext/1803043316/BOARD.o ${OBJECTDIR}/_ext/1803043316/IO_Ports.o ${OBJECTDIR}/_ext/1803043316/LED.o ${OBJECTDIR}/_ext/1803043316/pwm.o ${OBJECTDIR}/_ext/1803043316/RC_Servo.o ${OBJECTDIR}/_ext/1803043316/roach.o ${OBJECTDIR}/_ext/1803043316/serial.o ${OBJECTDIR}/_ext/1803043316/timers.o ${OBJECTDIR}/_ext/1156796188/tape_sensor.o ${OBJECTDIR}/_ext/1156796188/beacon_detector.o ${OBJECTDIR}/_ext/1156796188/drive_motor.o ${OBJECTDIR}/_ext/1156796188/gate_servo.o ${OBJECTDIR}/_ext/1156796188/bumper_switches.o ${OBJECTDIR}/_ext/1156796188/flywheel.o ${OBJECTDIR}/_ext/1156796188/track_wire.o
+POSSIBLE_DEPFILES=${OBJECTDIR}/_ext/1803043316/AD.o.d ${OBJECTDIR}/_ext/1803043316/BOARD.o.d ${OBJECTDIR}/_ext/1803043316/IO_Ports.o.d ${OBJECTDIR}/_ext/1803043316/LED.o.d ${OBJECTDIR}/_ext/1803043316/pwm.o.d ${OBJECTDIR}/_ext/1803043316/RC_Servo.o.d ${OBJECTDIR}/_ext/1803043316/roach.o.d ${OBJECTDIR}/_ext/1803043316/serial.o.d ${OBJECTDIR}/_ext/1803043316/timers.o.d ${OBJECTDIR}/_ext/1156796188/tape_sensor.o.d ${OBJECTDIR}/_ext/1156796188/beacon_detector.o.d ${OBJECTDIR}/_ext/1156796188/drive_motor.o.d ${OBJECTDIR}/_ext/1156796188/gate_servo.o.d ${OBJECTDIR}/_ext/1156796188/bumper_switches.o.d ${OBJECTDIR}/_ext/1156796188/flywheel.o.d ${OBJECTDIR}/_ext/1156796188/track_wire.o.d
 
 # Object Files
-OBJECTFILES=${OBJECTDIR}/_ext/1803043316/AD.o ${OBJECTDIR}/_ext/1803043316/BOARD.o ${OBJECTDIR}/_ext/1803043316/ES_CheckEvents.o ${OBJECTDIR}/_ext/1803043316/ES_Framework.o ${OBJECTDIR}/_ext/1803043316/ES_KeyboardInput.o ${OBJECTDIR}/_ext/1803043316/ES_PostList.o ${OBJECTDIR}/_ext/1803043316/ES_Queue.o ${OBJECTDIR}/_ext/1803043316/ES_TattleTale.o ${OBJECTDIR}/_ext/1803043316/ES_Timers.o ${OBJECTDIR}/_ext/1803043316/IO_Ports.o ${OBJECTDIR}/_ext/1803043316/LED.o ${OBJECTDIR}/_ext/1803043316/pwm.o ${OBJECTDIR}/_ext/1803043316/RC_Servo.o ${OBJECTDIR}/_ext/1803043316/roach.o ${OBJECTDIR}/_ext/1803043316/serial.o ${OBJECTDIR}/_ext/1803043316/timers.o ${OBJECTDIR}/_ext/1156796188/tape_sensor.o ${OBJECTDIR}/_ext/1156796188/beacon_detector.o ${OBJECTDIR}/_ext/1156796188/drive_motor.o ${OBJECTDIR}/_ext/1156796188/gate_servo.o ${OBJECTDIR}/_ext/1156796188/bumper_switches.o
+OBJECTFILES=${OBJECTDIR}/_ext/1803043316/AD.o ${OBJECTDIR}/_ext/1803043316/BOARD.o ${OBJECTDIR}/_ext/1803043316/IO_Ports.o ${OBJECTDIR}/_ext/1803043316/LED.o ${OBJECTDIR}/_ext/1803043316/pwm.o ${OBJECTDIR}/_ext/1803043316/RC_Servo.o ${OBJECTDIR}/_ext/1803043316/roach.o ${OBJECTDIR}/_ext/1803043316/serial.o ${OBJECTDIR}/_ext/1803043316/timers.o ${OBJECTDIR}/_ext/1156796188/tape_sensor.o ${OBJECTDIR}/_ext/1156796188/beacon_detector.o ${OBJECTDIR}/_ext/1156796188/drive_motor.o ${OBJECTDIR}/_ext/1156796188/gate_servo.o ${OBJECTDIR}/_ext/1156796188/bumper_switches.o ${OBJECTDIR}/_ext/1156796188/flywheel.o ${OBJECTDIR}/_ext/1156796188/track_wire.o
 
 # Source Files
-SOURCEFILES=/Users/aborjigin/ece118-final-repo/ECE118/src/AD.c /Users/aborjigin/ece118-final-repo/ECE118/src/BOARD.c /Users/aborjigin/ece118-final-repo/ECE118/src/ES_CheckEvents.c /Users/aborjigin/ece118-final-repo/ECE118/src/ES_Framework.c /Users/aborjigin/ece118-final-repo/ECE118/src/ES_KeyboardInput.c /Users/aborjigin/ece118-final-repo/ECE118/src/ES_PostList.c /Users/aborjigin/ece118-final-repo/ECE118/src/ES_Queue.c /Users/aborjigin/ece118-final-repo/ECE118/src/ES_TattleTale.c /Users/aborjigin/ece118-final-repo/ECE118/src/ES_Timers.c /Users/aborjigin/ece118-final-repo/ECE118/src/IO_Ports.c /Users/aborjigin/ece118-final-repo/ECE118/src/LED.c /Users/aborjigin/ece118-final-repo/ECE118/src/pwm.c /Users/aborjigin/ece118-final-repo/ECE118/src/RC_Servo.c /Users/aborjigin/ece118-final-repo/ECE118/src/roach.c /Users/aborjigin/ece118-final-repo/ECE118/src/serial.c /Users/aborjigin/ece118-final-repo/ECE118/src/timers.c /Users/aborjigin/ece118-final-repo/component_test.X/tape_sensor.c /Users/aborjigin/ece118-final-repo/component_test.X/beacon_detector.c /Users/aborjigin/ece118-final-repo/component_test.X/drive_motor.c /Users/aborjigin/ece118-final-repo/component_test.X/gate_servo.c /Users/aborjigin/ece118-final-repo/component_test.X/bumper_switches.c
+SOURCEFILES=/Users/aborjigin/ece118-final-repo/ECE118/src/AD.c /Users/aborjigin/ece118-final-repo/ECE118/src/BOARD.c /Users/aborjigin/ece118-final-repo/ECE118/src/IO_Ports.c /Users/aborjigin/ece118-final-repo/ECE118/src/LED.c /Users/aborjigin/ece118-final-repo/ECE118/src/pwm.c /Users/aborjigin/ece118-final-repo/ECE118/src/RC_Servo.c /Users/aborjigin/ece118-final-repo/ECE118/src/roach.c /Users/aborjigin/ece118-final-repo/ECE118/src/serial.c /Users/aborjigin/ece118-final-repo/ECE118/src/timers.c /Users/aborjigin/ece118-final-repo/component_test.X/tape_sensor.c /Users/aborjigin/ece118-final-repo/component_test.X/beacon_detector.c /Users/aborjigin/ece118-final-repo/component_test.X/drive_motor.c /Users/aborjigin/ece118-final-repo/component_test.X/gate_servo.c /Users/aborjigin/ece118-final-repo/component_test.X/bumper_switches.c /Users/aborjigin/ece118-final-repo/component_test.X/flywheel.c /Users/aborjigin/ece118-final-repo/component_test.X/track_wire.c
 
 
 
@@ -101,258 +101,198 @@ endif
 # ------------------------------------------------------------------------------------
 # Rules for buildStep: compile
 ifeq ($(TYPE_IMAGE), DEBUG_RUN)
-${OBJECTDIR}/_ext/1803043316/AD.o: /Users/aborjigin/ece118-final-repo/ECE118/src/AD.c  .generated_files/flags/default/e95977df42e9ede05a79208aa0b1a29a84c305c0 .generated_files/flags/default/da39a3ee5e6b4b0d3255bfef95601890afd80709
+${OBJECTDIR}/_ext/1803043316/AD.o: /Users/aborjigin/ece118-final-repo/ECE118/src/AD.c  .generated_files/flags/default/cdc3f91a8895d57b268d2d8c5b7a7612815b404a .generated_files/flags/default/da39a3ee5e6b4b0d3255bfef95601890afd80709
 	@${MKDIR} "${OBJECTDIR}/_ext/1803043316" 
 	@${RM} ${OBJECTDIR}/_ext/1803043316/AD.o.d 
 	@${RM} ${OBJECTDIR}/_ext/1803043316/AD.o 
-	${MP_CC}  $(MP_EXTRA_CC_PRE) -g -D__DEBUG -D__MPLAB_DEBUGGER_SIMULATOR=1  -fframe-base-loclist  -x c -c -mprocessor=$(MP_PROCESSOR_OPTION)  -O0 -fno-common -MP -MMD -MF "${OBJECTDIR}/_ext/1803043316/AD.o.d" -o ${OBJECTDIR}/_ext/1803043316/AD.o /Users/aborjigin/ece118-final-repo/ECE118/src/AD.c    -DXPRJ_default=$(CND_CONF)    $(COMPARISON_BUILD)  -mdfp="${DFP_DIR}"  
+	${MP_CC}  $(MP_EXTRA_CC_PRE) -g -D__DEBUG -D__MPLAB_DEBUGGER_SIMULATOR=1  -fframe-base-loclist  -x c -c -mprocessor=$(MP_PROCESSOR_OPTION)  -O0 -fno-common -I"../ECE118/include" -MP -MMD -MF "${OBJECTDIR}/_ext/1803043316/AD.o.d" -o ${OBJECTDIR}/_ext/1803043316/AD.o /Users/aborjigin/ece118-final-repo/ECE118/src/AD.c    -DXPRJ_default=$(CND_CONF)    $(COMPARISON_BUILD)  -mdfp="${DFP_DIR}"  
 	
-${OBJECTDIR}/_ext/1803043316/BOARD.o: /Users/aborjigin/ece118-final-repo/ECE118/src/BOARD.c  .generated_files/flags/default/d36a7e826ae96c110f1f196497413ad55a4b6657 .generated_files/flags/default/da39a3ee5e6b4b0d3255bfef95601890afd80709
+${OBJECTDIR}/_ext/1803043316/BOARD.o: /Users/aborjigin/ece118-final-repo/ECE118/src/BOARD.c  .generated_files/flags/default/9e1832235b066e09932df6c6d6348a2a1aaf2d8d .generated_files/flags/default/da39a3ee5e6b4b0d3255bfef95601890afd80709
 	@${MKDIR} "${OBJECTDIR}/_ext/1803043316" 
 	@${RM} ${OBJECTDIR}/_ext/1803043316/BOARD.o.d 
 	@${RM} ${OBJECTDIR}/_ext/1803043316/BOARD.o 
-	${MP_CC}  $(MP_EXTRA_CC_PRE) -g -D__DEBUG -D__MPLAB_DEBUGGER_SIMULATOR=1  -fframe-base-loclist  -x c -c -mprocessor=$(MP_PROCESSOR_OPTION)  -O0 -fno-common -MP -MMD -MF "${OBJECTDIR}/_ext/1803043316/BOARD.o.d" -o ${OBJECTDIR}/_ext/1803043316/BOARD.o /Users/aborjigin/ece118-final-repo/ECE118/src/BOARD.c    -DXPRJ_default=$(CND_CONF)    $(COMPARISON_BUILD)  -mdfp="${DFP_DIR}"  
+	${MP_CC}  $(MP_EXTRA_CC_PRE) -g -D__DEBUG -D__MPLAB_DEBUGGER_SIMULATOR=1  -fframe-base-loclist  -x c -c -mprocessor=$(MP_PROCESSOR_OPTION)  -O0 -fno-common -I"../ECE118/include" -MP -MMD -MF "${OBJECTDIR}/_ext/1803043316/BOARD.o.d" -o ${OBJECTDIR}/_ext/1803043316/BOARD.o /Users/aborjigin/ece118-final-repo/ECE118/src/BOARD.c    -DXPRJ_default=$(CND_CONF)    $(COMPARISON_BUILD)  -mdfp="${DFP_DIR}"  
 	
-${OBJECTDIR}/_ext/1803043316/ES_CheckEvents.o: /Users/aborjigin/ece118-final-repo/ECE118/src/ES_CheckEvents.c  .generated_files/flags/default/913a89b3472e412400d502656cf12af3255fd77 .generated_files/flags/default/da39a3ee5e6b4b0d3255bfef95601890afd80709
-	@${MKDIR} "${OBJECTDIR}/_ext/1803043316" 
-	@${RM} ${OBJECTDIR}/_ext/1803043316/ES_CheckEvents.o.d 
-	@${RM} ${OBJECTDIR}/_ext/1803043316/ES_CheckEvents.o 
-	${MP_CC}  $(MP_EXTRA_CC_PRE) -g -D__DEBUG -D__MPLAB_DEBUGGER_SIMULATOR=1  -fframe-base-loclist  -x c -c -mprocessor=$(MP_PROCESSOR_OPTION)  -O0 -fno-common -MP -MMD -MF "${OBJECTDIR}/_ext/1803043316/ES_CheckEvents.o.d" -o ${OBJECTDIR}/_ext/1803043316/ES_CheckEvents.o /Users/aborjigin/ece118-final-repo/ECE118/src/ES_CheckEvents.c    -DXPRJ_default=$(CND_CONF)    $(COMPARISON_BUILD)  -mdfp="${DFP_DIR}"  
-	
-${OBJECTDIR}/_ext/1803043316/ES_Framework.o: /Users/aborjigin/ece118-final-repo/ECE118/src/ES_Framework.c  .generated_files/flags/default/890ce2d9470e05e047d4008e78b5ccf213e2657a .generated_files/flags/default/da39a3ee5e6b4b0d3255bfef95601890afd80709
-	@${MKDIR} "${OBJECTDIR}/_ext/1803043316" 
-	@${RM} ${OBJECTDIR}/_ext/1803043316/ES_Framework.o.d 
-	@${RM} ${OBJECTDIR}/_ext/1803043316/ES_Framework.o 
-	${MP_CC}  $(MP_EXTRA_CC_PRE) -g -D__DEBUG -D__MPLAB_DEBUGGER_SIMULATOR=1  -fframe-base-loclist  -x c -c -mprocessor=$(MP_PROCESSOR_OPTION)  -O0 -fno-common -MP -MMD -MF "${OBJECTDIR}/_ext/1803043316/ES_Framework.o.d" -o ${OBJECTDIR}/_ext/1803043316/ES_Framework.o /Users/aborjigin/ece118-final-repo/ECE118/src/ES_Framework.c    -DXPRJ_default=$(CND_CONF)    $(COMPARISON_BUILD)  -mdfp="${DFP_DIR}"  
-	
-${OBJECTDIR}/_ext/1803043316/ES_KeyboardInput.o: /Users/aborjigin/ece118-final-repo/ECE118/src/ES_KeyboardInput.c  .generated_files/flags/default/d27e493d2834ac53b1b3f4f98573f619adcecff7 .generated_files/flags/default/da39a3ee5e6b4b0d3255bfef95601890afd80709
-	@${MKDIR} "${OBJECTDIR}/_ext/1803043316" 
-	@${RM} ${OBJECTDIR}/_ext/1803043316/ES_KeyboardInput.o.d 
-	@${RM} ${OBJECTDIR}/_ext/1803043316/ES_KeyboardInput.o 
-	${MP_CC}  $(MP_EXTRA_CC_PRE) -g -D__DEBUG -D__MPLAB_DEBUGGER_SIMULATOR=1  -fframe-base-loclist  -x c -c -mprocessor=$(MP_PROCESSOR_OPTION)  -O0 -fno-common -MP -MMD -MF "${OBJECTDIR}/_ext/1803043316/ES_KeyboardInput.o.d" -o ${OBJECTDIR}/_ext/1803043316/ES_KeyboardInput.o /Users/aborjigin/ece118-final-repo/ECE118/src/ES_KeyboardInput.c    -DXPRJ_default=$(CND_CONF)    $(COMPARISON_BUILD)  -mdfp="${DFP_DIR}"  
-	
-${OBJECTDIR}/_ext/1803043316/ES_PostList.o: /Users/aborjigin/ece118-final-repo/ECE118/src/ES_PostList.c  .generated_files/flags/default/d777655be217dcc678431759f9bae621278efafd .generated_files/flags/default/da39a3ee5e6b4b0d3255bfef95601890afd80709
-	@${MKDIR} "${OBJECTDIR}/_ext/1803043316" 
-	@${RM} ${OBJECTDIR}/_ext/1803043316/ES_PostList.o.d 
-	@${RM} ${OBJECTDIR}/_ext/1803043316/ES_PostList.o 
-	${MP_CC}  $(MP_EXTRA_CC_PRE) -g -D__DEBUG -D__MPLAB_DEBUGGER_SIMULATOR=1  -fframe-base-loclist  -x c -c -mprocessor=$(MP_PROCESSOR_OPTION)  -O0 -fno-common -MP -MMD -MF "${OBJECTDIR}/_ext/1803043316/ES_PostList.o.d" -o ${OBJECTDIR}/_ext/1803043316/ES_PostList.o /Users/aborjigin/ece118-final-repo/ECE118/src/ES_PostList.c    -DXPRJ_default=$(CND_CONF)    $(COMPARISON_BUILD)  -mdfp="${DFP_DIR}"  
-	
-${OBJECTDIR}/_ext/1803043316/ES_Queue.o: /Users/aborjigin/ece118-final-repo/ECE118/src/ES_Queue.c  .generated_files/flags/default/5b862cdd640cab4277f78be2bb51b715361e5f67 .generated_files/flags/default/da39a3ee5e6b4b0d3255bfef95601890afd80709
-	@${MKDIR} "${OBJECTDIR}/_ext/1803043316" 
-	@${RM} ${OBJECTDIR}/_ext/1803043316/ES_Queue.o.d 
-	@${RM} ${OBJECTDIR}/_ext/1803043316/ES_Queue.o 
-	${MP_CC}  $(MP_EXTRA_CC_PRE) -g -D__DEBUG -D__MPLAB_DEBUGGER_SIMULATOR=1  -fframe-base-loclist  -x c -c -mprocessor=$(MP_PROCESSOR_OPTION)  -O0 -fno-common -MP -MMD -MF "${OBJECTDIR}/_ext/1803043316/ES_Queue.o.d" -o ${OBJECTDIR}/_ext/1803043316/ES_Queue.o /Users/aborjigin/ece118-final-repo/ECE118/src/ES_Queue.c    -DXPRJ_default=$(CND_CONF)    $(COMPARISON_BUILD)  -mdfp="${DFP_DIR}"  
-	
-${OBJECTDIR}/_ext/1803043316/ES_TattleTale.o: /Users/aborjigin/ece118-final-repo/ECE118/src/ES_TattleTale.c  .generated_files/flags/default/3f027388078eb6cdc847375241e39ccadc619be5 .generated_files/flags/default/da39a3ee5e6b4b0d3255bfef95601890afd80709
-	@${MKDIR} "${OBJECTDIR}/_ext/1803043316" 
-	@${RM} ${OBJECTDIR}/_ext/1803043316/ES_TattleTale.o.d 
-	@${RM} ${OBJECTDIR}/_ext/1803043316/ES_TattleTale.o 
-	${MP_CC}  $(MP_EXTRA_CC_PRE) -g -D__DEBUG -D__MPLAB_DEBUGGER_SIMULATOR=1  -fframe-base-loclist  -x c -c -mprocessor=$(MP_PROCESSOR_OPTION)  -O0 -fno-common -MP -MMD -MF "${OBJECTDIR}/_ext/1803043316/ES_TattleTale.o.d" -o ${OBJECTDIR}/_ext/1803043316/ES_TattleTale.o /Users/aborjigin/ece118-final-repo/ECE118/src/ES_TattleTale.c    -DXPRJ_default=$(CND_CONF)    $(COMPARISON_BUILD)  -mdfp="${DFP_DIR}"  
-	
-${OBJECTDIR}/_ext/1803043316/ES_Timers.o: /Users/aborjigin/ece118-final-repo/ECE118/src/ES_Timers.c  .generated_files/flags/default/e5be8bbbbe083424dfb2e7b7008eaac8b12faa00 .generated_files/flags/default/da39a3ee5e6b4b0d3255bfef95601890afd80709
-	@${MKDIR} "${OBJECTDIR}/_ext/1803043316" 
-	@${RM} ${OBJECTDIR}/_ext/1803043316/ES_Timers.o.d 
-	@${RM} ${OBJECTDIR}/_ext/1803043316/ES_Timers.o 
-	${MP_CC}  $(MP_EXTRA_CC_PRE) -g -D__DEBUG -D__MPLAB_DEBUGGER_SIMULATOR=1  -fframe-base-loclist  -x c -c -mprocessor=$(MP_PROCESSOR_OPTION)  -O0 -fno-common -MP -MMD -MF "${OBJECTDIR}/_ext/1803043316/ES_Timers.o.d" -o ${OBJECTDIR}/_ext/1803043316/ES_Timers.o /Users/aborjigin/ece118-final-repo/ECE118/src/ES_Timers.c    -DXPRJ_default=$(CND_CONF)    $(COMPARISON_BUILD)  -mdfp="${DFP_DIR}"  
-	
-${OBJECTDIR}/_ext/1803043316/IO_Ports.o: /Users/aborjigin/ece118-final-repo/ECE118/src/IO_Ports.c  .generated_files/flags/default/4dba5e0b3a1c92fd6cec4ad22230f0f78a79a52a .generated_files/flags/default/da39a3ee5e6b4b0d3255bfef95601890afd80709
+${OBJECTDIR}/_ext/1803043316/IO_Ports.o: /Users/aborjigin/ece118-final-repo/ECE118/src/IO_Ports.c  .generated_files/flags/default/acd4b0e8d609ae8661610449493c4424b7ab4b6a .generated_files/flags/default/da39a3ee5e6b4b0d3255bfef95601890afd80709
 	@${MKDIR} "${OBJECTDIR}/_ext/1803043316" 
 	@${RM} ${OBJECTDIR}/_ext/1803043316/IO_Ports.o.d 
 	@${RM} ${OBJECTDIR}/_ext/1803043316/IO_Ports.o 
-	${MP_CC}  $(MP_EXTRA_CC_PRE) -g -D__DEBUG -D__MPLAB_DEBUGGER_SIMULATOR=1  -fframe-base-loclist  -x c -c -mprocessor=$(MP_PROCESSOR_OPTION)  -O0 -fno-common -MP -MMD -MF "${OBJECTDIR}/_ext/1803043316/IO_Ports.o.d" -o ${OBJECTDIR}/_ext/1803043316/IO_Ports.o /Users/aborjigin/ece118-final-repo/ECE118/src/IO_Ports.c    -DXPRJ_default=$(CND_CONF)    $(COMPARISON_BUILD)  -mdfp="${DFP_DIR}"  
+	${MP_CC}  $(MP_EXTRA_CC_PRE) -g -D__DEBUG -D__MPLAB_DEBUGGER_SIMULATOR=1  -fframe-base-loclist  -x c -c -mprocessor=$(MP_PROCESSOR_OPTION)  -O0 -fno-common -I"../ECE118/include" -MP -MMD -MF "${OBJECTDIR}/_ext/1803043316/IO_Ports.o.d" -o ${OBJECTDIR}/_ext/1803043316/IO_Ports.o /Users/aborjigin/ece118-final-repo/ECE118/src/IO_Ports.c    -DXPRJ_default=$(CND_CONF)    $(COMPARISON_BUILD)  -mdfp="${DFP_DIR}"  
 	
-${OBJECTDIR}/_ext/1803043316/LED.o: /Users/aborjigin/ece118-final-repo/ECE118/src/LED.c  .generated_files/flags/default/15470c80339b0f2fc310e3687ed7e53c0ba421f5 .generated_files/flags/default/da39a3ee5e6b4b0d3255bfef95601890afd80709
+${OBJECTDIR}/_ext/1803043316/LED.o: /Users/aborjigin/ece118-final-repo/ECE118/src/LED.c  .generated_files/flags/default/cea2a2d46181b8f436036bd7f111f06f4f2bc87f .generated_files/flags/default/da39a3ee5e6b4b0d3255bfef95601890afd80709
 	@${MKDIR} "${OBJECTDIR}/_ext/1803043316" 
 	@${RM} ${OBJECTDIR}/_ext/1803043316/LED.o.d 
 	@${RM} ${OBJECTDIR}/_ext/1803043316/LED.o 
-	${MP_CC}  $(MP_EXTRA_CC_PRE) -g -D__DEBUG -D__MPLAB_DEBUGGER_SIMULATOR=1  -fframe-base-loclist  -x c -c -mprocessor=$(MP_PROCESSOR_OPTION)  -O0 -fno-common -MP -MMD -MF "${OBJECTDIR}/_ext/1803043316/LED.o.d" -o ${OBJECTDIR}/_ext/1803043316/LED.o /Users/aborjigin/ece118-final-repo/ECE118/src/LED.c    -DXPRJ_default=$(CND_CONF)    $(COMPARISON_BUILD)  -mdfp="${DFP_DIR}"  
+	${MP_CC}  $(MP_EXTRA_CC_PRE) -g -D__DEBUG -D__MPLAB_DEBUGGER_SIMULATOR=1  -fframe-base-loclist  -x c -c -mprocessor=$(MP_PROCESSOR_OPTION)  -O0 -fno-common -I"../ECE118/include" -MP -MMD -MF "${OBJECTDIR}/_ext/1803043316/LED.o.d" -o ${OBJECTDIR}/_ext/1803043316/LED.o /Users/aborjigin/ece118-final-repo/ECE118/src/LED.c    -DXPRJ_default=$(CND_CONF)    $(COMPARISON_BUILD)  -mdfp="${DFP_DIR}"  
 	
-${OBJECTDIR}/_ext/1803043316/pwm.o: /Users/aborjigin/ece118-final-repo/ECE118/src/pwm.c  .generated_files/flags/default/3d13f99f9bd08dab20a034505e40333ba245531 .generated_files/flags/default/da39a3ee5e6b4b0d3255bfef95601890afd80709
+${OBJECTDIR}/_ext/1803043316/pwm.o: /Users/aborjigin/ece118-final-repo/ECE118/src/pwm.c  .generated_files/flags/default/6fd906fd66de4c7fabd858efb32a2be68905b4c4 .generated_files/flags/default/da39a3ee5e6b4b0d3255bfef95601890afd80709
 	@${MKDIR} "${OBJECTDIR}/_ext/1803043316" 
 	@${RM} ${OBJECTDIR}/_ext/1803043316/pwm.o.d 
 	@${RM} ${OBJECTDIR}/_ext/1803043316/pwm.o 
-	${MP_CC}  $(MP_EXTRA_CC_PRE) -g -D__DEBUG -D__MPLAB_DEBUGGER_SIMULATOR=1  -fframe-base-loclist  -x c -c -mprocessor=$(MP_PROCESSOR_OPTION)  -O0 -fno-common -MP -MMD -MF "${OBJECTDIR}/_ext/1803043316/pwm.o.d" -o ${OBJECTDIR}/_ext/1803043316/pwm.o /Users/aborjigin/ece118-final-repo/ECE118/src/pwm.c    -DXPRJ_default=$(CND_CONF)    $(COMPARISON_BUILD)  -mdfp="${DFP_DIR}"  
+	${MP_CC}  $(MP_EXTRA_CC_PRE) -g -D__DEBUG -D__MPLAB_DEBUGGER_SIMULATOR=1  -fframe-base-loclist  -x c -c -mprocessor=$(MP_PROCESSOR_OPTION)  -O0 -fno-common -I"../ECE118/include" -MP -MMD -MF "${OBJECTDIR}/_ext/1803043316/pwm.o.d" -o ${OBJECTDIR}/_ext/1803043316/pwm.o /Users/aborjigin/ece118-final-repo/ECE118/src/pwm.c    -DXPRJ_default=$(CND_CONF)    $(COMPARISON_BUILD)  -mdfp="${DFP_DIR}"  
 	
-${OBJECTDIR}/_ext/1803043316/RC_Servo.o: /Users/aborjigin/ece118-final-repo/ECE118/src/RC_Servo.c  .generated_files/flags/default/9e842cc7018c1cea74e6ebd66ae0656ea15a4dff .generated_files/flags/default/da39a3ee5e6b4b0d3255bfef95601890afd80709
+${OBJECTDIR}/_ext/1803043316/RC_Servo.o: /Users/aborjigin/ece118-final-repo/ECE118/src/RC_Servo.c  .generated_files/flags/default/27f18736d354dbb1fea732e40c1488939a82331e .generated_files/flags/default/da39a3ee5e6b4b0d3255bfef95601890afd80709
 	@${MKDIR} "${OBJECTDIR}/_ext/1803043316" 
 	@${RM} ${OBJECTDIR}/_ext/1803043316/RC_Servo.o.d 
 	@${RM} ${OBJECTDIR}/_ext/1803043316/RC_Servo.o 
-	${MP_CC}  $(MP_EXTRA_CC_PRE) -g -D__DEBUG -D__MPLAB_DEBUGGER_SIMULATOR=1  -fframe-base-loclist  -x c -c -mprocessor=$(MP_PROCESSOR_OPTION)  -O0 -fno-common -MP -MMD -MF "${OBJECTDIR}/_ext/1803043316/RC_Servo.o.d" -o ${OBJECTDIR}/_ext/1803043316/RC_Servo.o /Users/aborjigin/ece118-final-repo/ECE118/src/RC_Servo.c    -DXPRJ_default=$(CND_CONF)    $(COMPARISON_BUILD)  -mdfp="${DFP_DIR}"  
+	${MP_CC}  $(MP_EXTRA_CC_PRE) -g -D__DEBUG -D__MPLAB_DEBUGGER_SIMULATOR=1  -fframe-base-loclist  -x c -c -mprocessor=$(MP_PROCESSOR_OPTION)  -O0 -fno-common -I"../ECE118/include" -MP -MMD -MF "${OBJECTDIR}/_ext/1803043316/RC_Servo.o.d" -o ${OBJECTDIR}/_ext/1803043316/RC_Servo.o /Users/aborjigin/ece118-final-repo/ECE118/src/RC_Servo.c    -DXPRJ_default=$(CND_CONF)    $(COMPARISON_BUILD)  -mdfp="${DFP_DIR}"  
 	
-${OBJECTDIR}/_ext/1803043316/roach.o: /Users/aborjigin/ece118-final-repo/ECE118/src/roach.c  .generated_files/flags/default/cdb1f360ef2c51f9f1e302a3bb02eafa164fcb66 .generated_files/flags/default/da39a3ee5e6b4b0d3255bfef95601890afd80709
+${OBJECTDIR}/_ext/1803043316/roach.o: /Users/aborjigin/ece118-final-repo/ECE118/src/roach.c  .generated_files/flags/default/2da9c7c09236b53408e80e026a55442622b7fe24 .generated_files/flags/default/da39a3ee5e6b4b0d3255bfef95601890afd80709
 	@${MKDIR} "${OBJECTDIR}/_ext/1803043316" 
 	@${RM} ${OBJECTDIR}/_ext/1803043316/roach.o.d 
 	@${RM} ${OBJECTDIR}/_ext/1803043316/roach.o 
-	${MP_CC}  $(MP_EXTRA_CC_PRE) -g -D__DEBUG -D__MPLAB_DEBUGGER_SIMULATOR=1  -fframe-base-loclist  -x c -c -mprocessor=$(MP_PROCESSOR_OPTION)  -O0 -fno-common -MP -MMD -MF "${OBJECTDIR}/_ext/1803043316/roach.o.d" -o ${OBJECTDIR}/_ext/1803043316/roach.o /Users/aborjigin/ece118-final-repo/ECE118/src/roach.c    -DXPRJ_default=$(CND_CONF)    $(COMPARISON_BUILD)  -mdfp="${DFP_DIR}"  
+	${MP_CC}  $(MP_EXTRA_CC_PRE) -g -D__DEBUG -D__MPLAB_DEBUGGER_SIMULATOR=1  -fframe-base-loclist  -x c -c -mprocessor=$(MP_PROCESSOR_OPTION)  -O0 -fno-common -I"../ECE118/include" -MP -MMD -MF "${OBJECTDIR}/_ext/1803043316/roach.o.d" -o ${OBJECTDIR}/_ext/1803043316/roach.o /Users/aborjigin/ece118-final-repo/ECE118/src/roach.c    -DXPRJ_default=$(CND_CONF)    $(COMPARISON_BUILD)  -mdfp="${DFP_DIR}"  
 	
-${OBJECTDIR}/_ext/1803043316/serial.o: /Users/aborjigin/ece118-final-repo/ECE118/src/serial.c  .generated_files/flags/default/d983721971185488e01a084d11a4d0ed882b381 .generated_files/flags/default/da39a3ee5e6b4b0d3255bfef95601890afd80709
+${OBJECTDIR}/_ext/1803043316/serial.o: /Users/aborjigin/ece118-final-repo/ECE118/src/serial.c  .generated_files/flags/default/c21e838c8d7fc7956440d03bd25d9bb2ea9d7c77 .generated_files/flags/default/da39a3ee5e6b4b0d3255bfef95601890afd80709
 	@${MKDIR} "${OBJECTDIR}/_ext/1803043316" 
 	@${RM} ${OBJECTDIR}/_ext/1803043316/serial.o.d 
 	@${RM} ${OBJECTDIR}/_ext/1803043316/serial.o 
-	${MP_CC}  $(MP_EXTRA_CC_PRE) -g -D__DEBUG -D__MPLAB_DEBUGGER_SIMULATOR=1  -fframe-base-loclist  -x c -c -mprocessor=$(MP_PROCESSOR_OPTION)  -O0 -fno-common -MP -MMD -MF "${OBJECTDIR}/_ext/1803043316/serial.o.d" -o ${OBJECTDIR}/_ext/1803043316/serial.o /Users/aborjigin/ece118-final-repo/ECE118/src/serial.c    -DXPRJ_default=$(CND_CONF)    $(COMPARISON_BUILD)  -mdfp="${DFP_DIR}"  
+	${MP_CC}  $(MP_EXTRA_CC_PRE) -g -D__DEBUG -D__MPLAB_DEBUGGER_SIMULATOR=1  -fframe-base-loclist  -x c -c -mprocessor=$(MP_PROCESSOR_OPTION)  -O0 -fno-common -I"../ECE118/include" -MP -MMD -MF "${OBJECTDIR}/_ext/1803043316/serial.o.d" -o ${OBJECTDIR}/_ext/1803043316/serial.o /Users/aborjigin/ece118-final-repo/ECE118/src/serial.c    -DXPRJ_default=$(CND_CONF)    $(COMPARISON_BUILD)  -mdfp="${DFP_DIR}"  
 	
-${OBJECTDIR}/_ext/1803043316/timers.o: /Users/aborjigin/ece118-final-repo/ECE118/src/timers.c  .generated_files/flags/default/98e7fd1643556112695e47c64b15c1ee6dc16a73 .generated_files/flags/default/da39a3ee5e6b4b0d3255bfef95601890afd80709
+${OBJECTDIR}/_ext/1803043316/timers.o: /Users/aborjigin/ece118-final-repo/ECE118/src/timers.c  .generated_files/flags/default/2a52290c2e82862594df1d03614d6fa316770933 .generated_files/flags/default/da39a3ee5e6b4b0d3255bfef95601890afd80709
 	@${MKDIR} "${OBJECTDIR}/_ext/1803043316" 
 	@${RM} ${OBJECTDIR}/_ext/1803043316/timers.o.d 
 	@${RM} ${OBJECTDIR}/_ext/1803043316/timers.o 
-	${MP_CC}  $(MP_EXTRA_CC_PRE) -g -D__DEBUG -D__MPLAB_DEBUGGER_SIMULATOR=1  -fframe-base-loclist  -x c -c -mprocessor=$(MP_PROCESSOR_OPTION)  -O0 -fno-common -MP -MMD -MF "${OBJECTDIR}/_ext/1803043316/timers.o.d" -o ${OBJECTDIR}/_ext/1803043316/timers.o /Users/aborjigin/ece118-final-repo/ECE118/src/timers.c    -DXPRJ_default=$(CND_CONF)    $(COMPARISON_BUILD)  -mdfp="${DFP_DIR}"  
+	${MP_CC}  $(MP_EXTRA_CC_PRE) -g -D__DEBUG -D__MPLAB_DEBUGGER_SIMULATOR=1  -fframe-base-loclist  -x c -c -mprocessor=$(MP_PROCESSOR_OPTION)  -O0 -fno-common -I"../ECE118/include" -MP -MMD -MF "${OBJECTDIR}/_ext/1803043316/timers.o.d" -o ${OBJECTDIR}/_ext/1803043316/timers.o /Users/aborjigin/ece118-final-repo/ECE118/src/timers.c    -DXPRJ_default=$(CND_CONF)    $(COMPARISON_BUILD)  -mdfp="${DFP_DIR}"  
 	
-${OBJECTDIR}/_ext/1156796188/tape_sensor.o: /Users/aborjigin/ece118-final-repo/component_test.X/tape_sensor.c  .generated_files/flags/default/3bca7f8d374a30b0b65bcea87e763a6801bb52f3 .generated_files/flags/default/da39a3ee5e6b4b0d3255bfef95601890afd80709
+${OBJECTDIR}/_ext/1156796188/tape_sensor.o: /Users/aborjigin/ece118-final-repo/component_test.X/tape_sensor.c  .generated_files/flags/default/3fddb1fa630bafc06f89fdc3acd06039dc74c439 .generated_files/flags/default/da39a3ee5e6b4b0d3255bfef95601890afd80709
 	@${MKDIR} "${OBJECTDIR}/_ext/1156796188" 
 	@${RM} ${OBJECTDIR}/_ext/1156796188/tape_sensor.o.d 
 	@${RM} ${OBJECTDIR}/_ext/1156796188/tape_sensor.o 
-	${MP_CC}  $(MP_EXTRA_CC_PRE) -g -D__DEBUG -D__MPLAB_DEBUGGER_SIMULATOR=1  -fframe-base-loclist  -x c -c -mprocessor=$(MP_PROCESSOR_OPTION)  -O0 -fno-common -MP -MMD -MF "${OBJECTDIR}/_ext/1156796188/tape_sensor.o.d" -o ${OBJECTDIR}/_ext/1156796188/tape_sensor.o /Users/aborjigin/ece118-final-repo/component_test.X/tape_sensor.c    -DXPRJ_default=$(CND_CONF)    $(COMPARISON_BUILD)  -mdfp="${DFP_DIR}"  
+	${MP_CC}  $(MP_EXTRA_CC_PRE) -g -D__DEBUG -D__MPLAB_DEBUGGER_SIMULATOR=1  -fframe-base-loclist  -x c -c -mprocessor=$(MP_PROCESSOR_OPTION)  -O0 -fno-common -I"../ECE118/include" -MP -MMD -MF "${OBJECTDIR}/_ext/1156796188/tape_sensor.o.d" -o ${OBJECTDIR}/_ext/1156796188/tape_sensor.o /Users/aborjigin/ece118-final-repo/component_test.X/tape_sensor.c    -DXPRJ_default=$(CND_CONF)    $(COMPARISON_BUILD)  -mdfp="${DFP_DIR}"  
 	
-${OBJECTDIR}/_ext/1156796188/beacon_detector.o: /Users/aborjigin/ece118-final-repo/component_test.X/beacon_detector.c  .generated_files/flags/default/df7521a037602fb05c44eeff4453f36ebfe9bed2 .generated_files/flags/default/da39a3ee5e6b4b0d3255bfef95601890afd80709
+${OBJECTDIR}/_ext/1156796188/beacon_detector.o: /Users/aborjigin/ece118-final-repo/component_test.X/beacon_detector.c  .generated_files/flags/default/58449a707c79458584400eb41c1457889a043fa .generated_files/flags/default/da39a3ee5e6b4b0d3255bfef95601890afd80709
 	@${MKDIR} "${OBJECTDIR}/_ext/1156796188" 
 	@${RM} ${OBJECTDIR}/_ext/1156796188/beacon_detector.o.d 
 	@${RM} ${OBJECTDIR}/_ext/1156796188/beacon_detector.o 
-	${MP_CC}  $(MP_EXTRA_CC_PRE) -g -D__DEBUG -D__MPLAB_DEBUGGER_SIMULATOR=1  -fframe-base-loclist  -x c -c -mprocessor=$(MP_PROCESSOR_OPTION)  -O0 -fno-common -MP -MMD -MF "${OBJECTDIR}/_ext/1156796188/beacon_detector.o.d" -o ${OBJECTDIR}/_ext/1156796188/beacon_detector.o /Users/aborjigin/ece118-final-repo/component_test.X/beacon_detector.c    -DXPRJ_default=$(CND_CONF)    $(COMPARISON_BUILD)  -mdfp="${DFP_DIR}"  
+	${MP_CC}  $(MP_EXTRA_CC_PRE) -g -D__DEBUG -D__MPLAB_DEBUGGER_SIMULATOR=1  -fframe-base-loclist  -x c -c -mprocessor=$(MP_PROCESSOR_OPTION)  -O0 -fno-common -I"../ECE118/include" -MP -MMD -MF "${OBJECTDIR}/_ext/1156796188/beacon_detector.o.d" -o ${OBJECTDIR}/_ext/1156796188/beacon_detector.o /Users/aborjigin/ece118-final-repo/component_test.X/beacon_detector.c    -DXPRJ_default=$(CND_CONF)    $(COMPARISON_BUILD)  -mdfp="${DFP_DIR}"  
 	
-${OBJECTDIR}/_ext/1156796188/drive_motor.o: /Users/aborjigin/ece118-final-repo/component_test.X/drive_motor.c  .generated_files/flags/default/c829eca16084e971e31837d08bb7687fff7f0253 .generated_files/flags/default/da39a3ee5e6b4b0d3255bfef95601890afd80709
+${OBJECTDIR}/_ext/1156796188/drive_motor.o: /Users/aborjigin/ece118-final-repo/component_test.X/drive_motor.c  .generated_files/flags/default/65c0190450e005f34742360ed90282fc19f93ae6 .generated_files/flags/default/da39a3ee5e6b4b0d3255bfef95601890afd80709
 	@${MKDIR} "${OBJECTDIR}/_ext/1156796188" 
 	@${RM} ${OBJECTDIR}/_ext/1156796188/drive_motor.o.d 
 	@${RM} ${OBJECTDIR}/_ext/1156796188/drive_motor.o 
-	${MP_CC}  $(MP_EXTRA_CC_PRE) -g -D__DEBUG -D__MPLAB_DEBUGGER_SIMULATOR=1  -fframe-base-loclist  -x c -c -mprocessor=$(MP_PROCESSOR_OPTION)  -O0 -fno-common -MP -MMD -MF "${OBJECTDIR}/_ext/1156796188/drive_motor.o.d" -o ${OBJECTDIR}/_ext/1156796188/drive_motor.o /Users/aborjigin/ece118-final-repo/component_test.X/drive_motor.c    -DXPRJ_default=$(CND_CONF)    $(COMPARISON_BUILD)  -mdfp="${DFP_DIR}"  
+	${MP_CC}  $(MP_EXTRA_CC_PRE) -g -D__DEBUG -D__MPLAB_DEBUGGER_SIMULATOR=1  -fframe-base-loclist  -x c -c -mprocessor=$(MP_PROCESSOR_OPTION)  -O0 -fno-common -I"../ECE118/include" -MP -MMD -MF "${OBJECTDIR}/_ext/1156796188/drive_motor.o.d" -o ${OBJECTDIR}/_ext/1156796188/drive_motor.o /Users/aborjigin/ece118-final-repo/component_test.X/drive_motor.c    -DXPRJ_default=$(CND_CONF)    $(COMPARISON_BUILD)  -mdfp="${DFP_DIR}"  
 	
-${OBJECTDIR}/_ext/1156796188/gate_servo.o: /Users/aborjigin/ece118-final-repo/component_test.X/gate_servo.c  .generated_files/flags/default/c9c79f5d38475ea72bffc9bba44eabdd76a62b49 .generated_files/flags/default/da39a3ee5e6b4b0d3255bfef95601890afd80709
+${OBJECTDIR}/_ext/1156796188/gate_servo.o: /Users/aborjigin/ece118-final-repo/component_test.X/gate_servo.c  .generated_files/flags/default/bde0e60aa4ca09e699a47004b44f5152e9907a35 .generated_files/flags/default/da39a3ee5e6b4b0d3255bfef95601890afd80709
 	@${MKDIR} "${OBJECTDIR}/_ext/1156796188" 
 	@${RM} ${OBJECTDIR}/_ext/1156796188/gate_servo.o.d 
 	@${RM} ${OBJECTDIR}/_ext/1156796188/gate_servo.o 
-	${MP_CC}  $(MP_EXTRA_CC_PRE) -g -D__DEBUG -D__MPLAB_DEBUGGER_SIMULATOR=1  -fframe-base-loclist  -x c -c -mprocessor=$(MP_PROCESSOR_OPTION)  -O0 -fno-common -MP -MMD -MF "${OBJECTDIR}/_ext/1156796188/gate_servo.o.d" -o ${OBJECTDIR}/_ext/1156796188/gate_servo.o /Users/aborjigin/ece118-final-repo/component_test.X/gate_servo.c    -DXPRJ_default=$(CND_CONF)    $(COMPARISON_BUILD)  -mdfp="${DFP_DIR}"  
+	${MP_CC}  $(MP_EXTRA_CC_PRE) -g -D__DEBUG -D__MPLAB_DEBUGGER_SIMULATOR=1  -fframe-base-loclist  -x c -c -mprocessor=$(MP_PROCESSOR_OPTION)  -O0 -fno-common -I"../ECE118/include" -MP -MMD -MF "${OBJECTDIR}/_ext/1156796188/gate_servo.o.d" -o ${OBJECTDIR}/_ext/1156796188/gate_servo.o /Users/aborjigin/ece118-final-repo/component_test.X/gate_servo.c    -DXPRJ_default=$(CND_CONF)    $(COMPARISON_BUILD)  -mdfp="${DFP_DIR}"  
 	
-${OBJECTDIR}/_ext/1156796188/bumper_switches.o: /Users/aborjigin/ece118-final-repo/component_test.X/bumper_switches.c  .generated_files/flags/default/c3773a419177acebcf36a8fb38083fda03d3a733 .generated_files/flags/default/da39a3ee5e6b4b0d3255bfef95601890afd80709
+${OBJECTDIR}/_ext/1156796188/bumper_switches.o: /Users/aborjigin/ece118-final-repo/component_test.X/bumper_switches.c  .generated_files/flags/default/fa891c58bca9355eed0bcc205a6157adece8c59e .generated_files/flags/default/da39a3ee5e6b4b0d3255bfef95601890afd80709
 	@${MKDIR} "${OBJECTDIR}/_ext/1156796188" 
 	@${RM} ${OBJECTDIR}/_ext/1156796188/bumper_switches.o.d 
 	@${RM} ${OBJECTDIR}/_ext/1156796188/bumper_switches.o 
-	${MP_CC}  $(MP_EXTRA_CC_PRE) -g -D__DEBUG -D__MPLAB_DEBUGGER_SIMULATOR=1  -fframe-base-loclist  -x c -c -mprocessor=$(MP_PROCESSOR_OPTION)  -O0 -fno-common -MP -MMD -MF "${OBJECTDIR}/_ext/1156796188/bumper_switches.o.d" -o ${OBJECTDIR}/_ext/1156796188/bumper_switches.o /Users/aborjigin/ece118-final-repo/component_test.X/bumper_switches.c    -DXPRJ_default=$(CND_CONF)    $(COMPARISON_BUILD)  -mdfp="${DFP_DIR}"  
+	${MP_CC}  $(MP_EXTRA_CC_PRE) -g -D__DEBUG -D__MPLAB_DEBUGGER_SIMULATOR=1  -fframe-base-loclist  -x c -c -mprocessor=$(MP_PROCESSOR_OPTION)  -O0 -fno-common -I"../ECE118/include" -MP -MMD -MF "${OBJECTDIR}/_ext/1156796188/bumper_switches.o.d" -o ${OBJECTDIR}/_ext/1156796188/bumper_switches.o /Users/aborjigin/ece118-final-repo/component_test.X/bumper_switches.c    -DXPRJ_default=$(CND_CONF)    $(COMPARISON_BUILD)  -mdfp="${DFP_DIR}"  
+	
+${OBJECTDIR}/_ext/1156796188/flywheel.o: /Users/aborjigin/ece118-final-repo/component_test.X/flywheel.c  .generated_files/flags/default/dc7e7a5edaa574309a4cf3329d9f004c6feebe71 .generated_files/flags/default/da39a3ee5e6b4b0d3255bfef95601890afd80709
+	@${MKDIR} "${OBJECTDIR}/_ext/1156796188" 
+	@${RM} ${OBJECTDIR}/_ext/1156796188/flywheel.o.d 
+	@${RM} ${OBJECTDIR}/_ext/1156796188/flywheel.o 
+	${MP_CC}  $(MP_EXTRA_CC_PRE) -g -D__DEBUG -D__MPLAB_DEBUGGER_SIMULATOR=1  -fframe-base-loclist  -x c -c -mprocessor=$(MP_PROCESSOR_OPTION)  -O0 -fno-common -I"../ECE118/include" -MP -MMD -MF "${OBJECTDIR}/_ext/1156796188/flywheel.o.d" -o ${OBJECTDIR}/_ext/1156796188/flywheel.o /Users/aborjigin/ece118-final-repo/component_test.X/flywheel.c    -DXPRJ_default=$(CND_CONF)    $(COMPARISON_BUILD)  -mdfp="${DFP_DIR}"  
+	
+${OBJECTDIR}/_ext/1156796188/track_wire.o: /Users/aborjigin/ece118-final-repo/component_test.X/track_wire.c  .generated_files/flags/default/7dfb403f9c8ff7a001055b60d7b3cb7089308be8 .generated_files/flags/default/da39a3ee5e6b4b0d3255bfef95601890afd80709
+	@${MKDIR} "${OBJECTDIR}/_ext/1156796188" 
+	@${RM} ${OBJECTDIR}/_ext/1156796188/track_wire.o.d 
+	@${RM} ${OBJECTDIR}/_ext/1156796188/track_wire.o 
+	${MP_CC}  $(MP_EXTRA_CC_PRE) -g -D__DEBUG -D__MPLAB_DEBUGGER_SIMULATOR=1  -fframe-base-loclist  -x c -c -mprocessor=$(MP_PROCESSOR_OPTION)  -O0 -fno-common -I"../ECE118/include" -MP -MMD -MF "${OBJECTDIR}/_ext/1156796188/track_wire.o.d" -o ${OBJECTDIR}/_ext/1156796188/track_wire.o /Users/aborjigin/ece118-final-repo/component_test.X/track_wire.c    -DXPRJ_default=$(CND_CONF)    $(COMPARISON_BUILD)  -mdfp="${DFP_DIR}"  
 	
 else
-${OBJECTDIR}/_ext/1803043316/AD.o: /Users/aborjigin/ece118-final-repo/ECE118/src/AD.c  .generated_files/flags/default/c54ad8f8c4837f4788910d47238231daa886e575 .generated_files/flags/default/da39a3ee5e6b4b0d3255bfef95601890afd80709
+${OBJECTDIR}/_ext/1803043316/AD.o: /Users/aborjigin/ece118-final-repo/ECE118/src/AD.c  .generated_files/flags/default/8e169a8b9cce2732560031a66aee4778b38e3a70 .generated_files/flags/default/da39a3ee5e6b4b0d3255bfef95601890afd80709
 	@${MKDIR} "${OBJECTDIR}/_ext/1803043316" 
 	@${RM} ${OBJECTDIR}/_ext/1803043316/AD.o.d 
 	@${RM} ${OBJECTDIR}/_ext/1803043316/AD.o 
-	${MP_CC}  $(MP_EXTRA_CC_PRE)  -g -x c -c -mprocessor=$(MP_PROCESSOR_OPTION)  -O0 -fno-common -MP -MMD -MF "${OBJECTDIR}/_ext/1803043316/AD.o.d" -o ${OBJECTDIR}/_ext/1803043316/AD.o /Users/aborjigin/ece118-final-repo/ECE118/src/AD.c    -DXPRJ_default=$(CND_CONF)    $(COMPARISON_BUILD)  -mdfp="${DFP_DIR}"  
+	${MP_CC}  $(MP_EXTRA_CC_PRE)  -g -x c -c -mprocessor=$(MP_PROCESSOR_OPTION)  -O0 -fno-common -I"../ECE118/include" -MP -MMD -MF "${OBJECTDIR}/_ext/1803043316/AD.o.d" -o ${OBJECTDIR}/_ext/1803043316/AD.o /Users/aborjigin/ece118-final-repo/ECE118/src/AD.c    -DXPRJ_default=$(CND_CONF)    $(COMPARISON_BUILD)  -mdfp="${DFP_DIR}"  
 	
-${OBJECTDIR}/_ext/1803043316/BOARD.o: /Users/aborjigin/ece118-final-repo/ECE118/src/BOARD.c  .generated_files/flags/default/3f7ffef8af93e1275784b2f2142c201d46474e6e .generated_files/flags/default/da39a3ee5e6b4b0d3255bfef95601890afd80709
+${OBJECTDIR}/_ext/1803043316/BOARD.o: /Users/aborjigin/ece118-final-repo/ECE118/src/BOARD.c  .generated_files/flags/default/ad8c928afcc0023f3914de753038feafd38a29ac .generated_files/flags/default/da39a3ee5e6b4b0d3255bfef95601890afd80709
 	@${MKDIR} "${OBJECTDIR}/_ext/1803043316" 
 	@${RM} ${OBJECTDIR}/_ext/1803043316/BOARD.o.d 
 	@${RM} ${OBJECTDIR}/_ext/1803043316/BOARD.o 
-	${MP_CC}  $(MP_EXTRA_CC_PRE)  -g -x c -c -mprocessor=$(MP_PROCESSOR_OPTION)  -O0 -fno-common -MP -MMD -MF "${OBJECTDIR}/_ext/1803043316/BOARD.o.d" -o ${OBJECTDIR}/_ext/1803043316/BOARD.o /Users/aborjigin/ece118-final-repo/ECE118/src/BOARD.c    -DXPRJ_default=$(CND_CONF)    $(COMPARISON_BUILD)  -mdfp="${DFP_DIR}"  
+	${MP_CC}  $(MP_EXTRA_CC_PRE)  -g -x c -c -mprocessor=$(MP_PROCESSOR_OPTION)  -O0 -fno-common -I"../ECE118/include" -MP -MMD -MF "${OBJECTDIR}/_ext/1803043316/BOARD.o.d" -o ${OBJECTDIR}/_ext/1803043316/BOARD.o /Users/aborjigin/ece118-final-repo/ECE118/src/BOARD.c    -DXPRJ_default=$(CND_CONF)    $(COMPARISON_BUILD)  -mdfp="${DFP_DIR}"  
 	
-${OBJECTDIR}/_ext/1803043316/ES_CheckEvents.o: /Users/aborjigin/ece118-final-repo/ECE118/src/ES_CheckEvents.c  .generated_files/flags/default/8e3e6018fc3c51640a059ca57cc636b3d88bd855 .generated_files/flags/default/da39a3ee5e6b4b0d3255bfef95601890afd80709
-	@${MKDIR} "${OBJECTDIR}/_ext/1803043316" 
-	@${RM} ${OBJECTDIR}/_ext/1803043316/ES_CheckEvents.o.d 
-	@${RM} ${OBJECTDIR}/_ext/1803043316/ES_CheckEvents.o 
-	${MP_CC}  $(MP_EXTRA_CC_PRE)  -g -x c -c -mprocessor=$(MP_PROCESSOR_OPTION)  -O0 -fno-common -MP -MMD -MF "${OBJECTDIR}/_ext/1803043316/ES_CheckEvents.o.d" -o ${OBJECTDIR}/_ext/1803043316/ES_CheckEvents.o /Users/aborjigin/ece118-final-repo/ECE118/src/ES_CheckEvents.c    -DXPRJ_default=$(CND_CONF)    $(COMPARISON_BUILD)  -mdfp="${DFP_DIR}"  
-	
-${OBJECTDIR}/_ext/1803043316/ES_Framework.o: /Users/aborjigin/ece118-final-repo/ECE118/src/ES_Framework.c  .generated_files/flags/default/358628ed172f826a473fa8e2b879289c0afb3b83 .generated_files/flags/default/da39a3ee5e6b4b0d3255bfef95601890afd80709
-	@${MKDIR} "${OBJECTDIR}/_ext/1803043316" 
-	@${RM} ${OBJECTDIR}/_ext/1803043316/ES_Framework.o.d 
-	@${RM} ${OBJECTDIR}/_ext/1803043316/ES_Framework.o 
-	${MP_CC}  $(MP_EXTRA_CC_PRE)  -g -x c -c -mprocessor=$(MP_PROCESSOR_OPTION)  -O0 -fno-common -MP -MMD -MF "${OBJECTDIR}/_ext/1803043316/ES_Framework.o.d" -o ${OBJECTDIR}/_ext/1803043316/ES_Framework.o /Users/aborjigin/ece118-final-repo/ECE118/src/ES_Framework.c    -DXPRJ_default=$(CND_CONF)    $(COMPARISON_BUILD)  -mdfp="${DFP_DIR}"  
-	
-${OBJECTDIR}/_ext/1803043316/ES_KeyboardInput.o: /Users/aborjigin/ece118-final-repo/ECE118/src/ES_KeyboardInput.c  .generated_files/flags/default/46c84752a818fa5f0f23c7f92476cb3f799fccbd .generated_files/flags/default/da39a3ee5e6b4b0d3255bfef95601890afd80709
-	@${MKDIR} "${OBJECTDIR}/_ext/1803043316" 
-	@${RM} ${OBJECTDIR}/_ext/1803043316/ES_KeyboardInput.o.d 
-	@${RM} ${OBJECTDIR}/_ext/1803043316/ES_KeyboardInput.o 
-	${MP_CC}  $(MP_EXTRA_CC_PRE)  -g -x c -c -mprocessor=$(MP_PROCESSOR_OPTION)  -O0 -fno-common -MP -MMD -MF "${OBJECTDIR}/_ext/1803043316/ES_KeyboardInput.o.d" -o ${OBJECTDIR}/_ext/1803043316/ES_KeyboardInput.o /Users/aborjigin/ece118-final-repo/ECE118/src/ES_KeyboardInput.c    -DXPRJ_default=$(CND_CONF)    $(COMPARISON_BUILD)  -mdfp="${DFP_DIR}"  
-	
-${OBJECTDIR}/_ext/1803043316/ES_PostList.o: /Users/aborjigin/ece118-final-repo/ECE118/src/ES_PostList.c  .generated_files/flags/default/323b8ad04fa41cf94586dd4d4968a73e5168e91f .generated_files/flags/default/da39a3ee5e6b4b0d3255bfef95601890afd80709
-	@${MKDIR} "${OBJECTDIR}/_ext/1803043316" 
-	@${RM} ${OBJECTDIR}/_ext/1803043316/ES_PostList.o.d 
-	@${RM} ${OBJECTDIR}/_ext/1803043316/ES_PostList.o 
-	${MP_CC}  $(MP_EXTRA_CC_PRE)  -g -x c -c -mprocessor=$(MP_PROCESSOR_OPTION)  -O0 -fno-common -MP -MMD -MF "${OBJECTDIR}/_ext/1803043316/ES_PostList.o.d" -o ${OBJECTDIR}/_ext/1803043316/ES_PostList.o /Users/aborjigin/ece118-final-repo/ECE118/src/ES_PostList.c    -DXPRJ_default=$(CND_CONF)    $(COMPARISON_BUILD)  -mdfp="${DFP_DIR}"  
-	
-${OBJECTDIR}/_ext/1803043316/ES_Queue.o: /Users/aborjigin/ece118-final-repo/ECE118/src/ES_Queue.c  .generated_files/flags/default/de19dcc3c22a96b0315ba9d95d39a6d7fda3fda7 .generated_files/flags/default/da39a3ee5e6b4b0d3255bfef95601890afd80709
-	@${MKDIR} "${OBJECTDIR}/_ext/1803043316" 
-	@${RM} ${OBJECTDIR}/_ext/1803043316/ES_Queue.o.d 
-	@${RM} ${OBJECTDIR}/_ext/1803043316/ES_Queue.o 
-	${MP_CC}  $(MP_EXTRA_CC_PRE)  -g -x c -c -mprocessor=$(MP_PROCESSOR_OPTION)  -O0 -fno-common -MP -MMD -MF "${OBJECTDIR}/_ext/1803043316/ES_Queue.o.d" -o ${OBJECTDIR}/_ext/1803043316/ES_Queue.o /Users/aborjigin/ece118-final-repo/ECE118/src/ES_Queue.c    -DXPRJ_default=$(CND_CONF)    $(COMPARISON_BUILD)  -mdfp="${DFP_DIR}"  
-	
-${OBJECTDIR}/_ext/1803043316/ES_TattleTale.o: /Users/aborjigin/ece118-final-repo/ECE118/src/ES_TattleTale.c  .generated_files/flags/default/409fb628629a74f3543b1e2e48c39eb625d08f0e .generated_files/flags/default/da39a3ee5e6b4b0d3255bfef95601890afd80709
-	@${MKDIR} "${OBJECTDIR}/_ext/1803043316" 
-	@${RM} ${OBJECTDIR}/_ext/1803043316/ES_TattleTale.o.d 
-	@${RM} ${OBJECTDIR}/_ext/1803043316/ES_TattleTale.o 
-	${MP_CC}  $(MP_EXTRA_CC_PRE)  -g -x c -c -mprocessor=$(MP_PROCESSOR_OPTION)  -O0 -fno-common -MP -MMD -MF "${OBJECTDIR}/_ext/1803043316/ES_TattleTale.o.d" -o ${OBJECTDIR}/_ext/1803043316/ES_TattleTale.o /Users/aborjigin/ece118-final-repo/ECE118/src/ES_TattleTale.c    -DXPRJ_default=$(CND_CONF)    $(COMPARISON_BUILD)  -mdfp="${DFP_DIR}"  
-	
-${OBJECTDIR}/_ext/1803043316/ES_Timers.o: /Users/aborjigin/ece118-final-repo/ECE118/src/ES_Timers.c  .generated_files/flags/default/481c9d5e7dd0ff773c879f088a761f28a88b56ad .generated_files/flags/default/da39a3ee5e6b4b0d3255bfef95601890afd80709
-	@${MKDIR} "${OBJECTDIR}/_ext/1803043316" 
-	@${RM} ${OBJECTDIR}/_ext/1803043316/ES_Timers.o.d 
-	@${RM} ${OBJECTDIR}/_ext/1803043316/ES_Timers.o 
-	${MP_CC}  $(MP_EXTRA_CC_PRE)  -g -x c -c -mprocessor=$(MP_PROCESSOR_OPTION)  -O0 -fno-common -MP -MMD -MF "${OBJECTDIR}/_ext/1803043316/ES_Timers.o.d" -o ${OBJECTDIR}/_ext/1803043316/ES_Timers.o /Users/aborjigin/ece118-final-repo/ECE118/src/ES_Timers.c    -DXPRJ_default=$(CND_CONF)    $(COMPARISON_BUILD)  -mdfp="${DFP_DIR}"  
-	
-${OBJECTDIR}/_ext/1803043316/IO_Ports.o: /Users/aborjigin/ece118-final-repo/ECE118/src/IO_Ports.c  .generated_files/flags/default/f59133ba5a9b02b3b832f2b7c7e07125faeccce0 .generated_files/flags/default/da39a3ee5e6b4b0d3255bfef95601890afd80709
+${OBJECTDIR}/_ext/1803043316/IO_Ports.o: /Users/aborjigin/ece118-final-repo/ECE118/src/IO_Ports.c  .generated_files/flags/default/9716ab992f5f370ddc93e1cb2f065b94e994e08d .generated_files/flags/default/da39a3ee5e6b4b0d3255bfef95601890afd80709
 	@${MKDIR} "${OBJECTDIR}/_ext/1803043316" 
 	@${RM} ${OBJECTDIR}/_ext/1803043316/IO_Ports.o.d 
 	@${RM} ${OBJECTDIR}/_ext/1803043316/IO_Ports.o 
-	${MP_CC}  $(MP_EXTRA_CC_PRE)  -g -x c -c -mprocessor=$(MP_PROCESSOR_OPTION)  -O0 -fno-common -MP -MMD -MF "${OBJECTDIR}/_ext/1803043316/IO_Ports.o.d" -o ${OBJECTDIR}/_ext/1803043316/IO_Ports.o /Users/aborjigin/ece118-final-repo/ECE118/src/IO_Ports.c    -DXPRJ_default=$(CND_CONF)    $(COMPARISON_BUILD)  -mdfp="${DFP_DIR}"  
+	${MP_CC}  $(MP_EXTRA_CC_PRE)  -g -x c -c -mprocessor=$(MP_PROCESSOR_OPTION)  -O0 -fno-common -I"../ECE118/include" -MP -MMD -MF "${OBJECTDIR}/_ext/1803043316/IO_Ports.o.d" -o ${OBJECTDIR}/_ext/1803043316/IO_Ports.o /Users/aborjigin/ece118-final-repo/ECE118/src/IO_Ports.c    -DXPRJ_default=$(CND_CONF)    $(COMPARISON_BUILD)  -mdfp="${DFP_DIR}"  
 	
-${OBJECTDIR}/_ext/1803043316/LED.o: /Users/aborjigin/ece118-final-repo/ECE118/src/LED.c  .generated_files/flags/default/e101b0bb194acf72d7536e808c3817138e0ee09 .generated_files/flags/default/da39a3ee5e6b4b0d3255bfef95601890afd80709
+${OBJECTDIR}/_ext/1803043316/LED.o: /Users/aborjigin/ece118-final-repo/ECE118/src/LED.c  .generated_files/flags/default/94283d95db0ea6aea00ffec424a69fbccb96baf8 .generated_files/flags/default/da39a3ee5e6b4b0d3255bfef95601890afd80709
 	@${MKDIR} "${OBJECTDIR}/_ext/1803043316" 
 	@${RM} ${OBJECTDIR}/_ext/1803043316/LED.o.d 
 	@${RM} ${OBJECTDIR}/_ext/1803043316/LED.o 
-	${MP_CC}  $(MP_EXTRA_CC_PRE)  -g -x c -c -mprocessor=$(MP_PROCESSOR_OPTION)  -O0 -fno-common -MP -MMD -MF "${OBJECTDIR}/_ext/1803043316/LED.o.d" -o ${OBJECTDIR}/_ext/1803043316/LED.o /Users/aborjigin/ece118-final-repo/ECE118/src/LED.c    -DXPRJ_default=$(CND_CONF)    $(COMPARISON_BUILD)  -mdfp="${DFP_DIR}"  
+	${MP_CC}  $(MP_EXTRA_CC_PRE)  -g -x c -c -mprocessor=$(MP_PROCESSOR_OPTION)  -O0 -fno-common -I"../ECE118/include" -MP -MMD -MF "${OBJECTDIR}/_ext/1803043316/LED.o.d" -o ${OBJECTDIR}/_ext/1803043316/LED.o /Users/aborjigin/ece118-final-repo/ECE118/src/LED.c    -DXPRJ_default=$(CND_CONF)    $(COMPARISON_BUILD)  -mdfp="${DFP_DIR}"  
 	
-${OBJECTDIR}/_ext/1803043316/pwm.o: /Users/aborjigin/ece118-final-repo/ECE118/src/pwm.c  .generated_files/flags/default/b1f2f79687cc7a1540d8790077c18cf71129303e .generated_files/flags/default/da39a3ee5e6b4b0d3255bfef95601890afd80709
+${OBJECTDIR}/_ext/1803043316/pwm.o: /Users/aborjigin/ece118-final-repo/ECE118/src/pwm.c  .generated_files/flags/default/54ef08f068ccc37bc136ac26785606953d9e3fa3 .generated_files/flags/default/da39a3ee5e6b4b0d3255bfef95601890afd80709
 	@${MKDIR} "${OBJECTDIR}/_ext/1803043316" 
 	@${RM} ${OBJECTDIR}/_ext/1803043316/pwm.o.d 
 	@${RM} ${OBJECTDIR}/_ext/1803043316/pwm.o 
-	${MP_CC}  $(MP_EXTRA_CC_PRE)  -g -x c -c -mprocessor=$(MP_PROCESSOR_OPTION)  -O0 -fno-common -MP -MMD -MF "${OBJECTDIR}/_ext/1803043316/pwm.o.d" -o ${OBJECTDIR}/_ext/1803043316/pwm.o /Users/aborjigin/ece118-final-repo/ECE118/src/pwm.c    -DXPRJ_default=$(CND_CONF)    $(COMPARISON_BUILD)  -mdfp="${DFP_DIR}"  
+	${MP_CC}  $(MP_EXTRA_CC_PRE)  -g -x c -c -mprocessor=$(MP_PROCESSOR_OPTION)  -O0 -fno-common -I"../ECE118/include" -MP -MMD -MF "${OBJECTDIR}/_ext/1803043316/pwm.o.d" -o ${OBJECTDIR}/_ext/1803043316/pwm.o /Users/aborjigin/ece118-final-repo/ECE118/src/pwm.c    -DXPRJ_default=$(CND_CONF)    $(COMPARISON_BUILD)  -mdfp="${DFP_DIR}"  
 	
-${OBJECTDIR}/_ext/1803043316/RC_Servo.o: /Users/aborjigin/ece118-final-repo/ECE118/src/RC_Servo.c  .generated_files/flags/default/98ee3b35641489877445ffde71bad719d34c9818 .generated_files/flags/default/da39a3ee5e6b4b0d3255bfef95601890afd80709
+${OBJECTDIR}/_ext/1803043316/RC_Servo.o: /Users/aborjigin/ece118-final-repo/ECE118/src/RC_Servo.c  .generated_files/flags/default/68cd8bf415fcefa0b713f04e8af749fb525d0a9e .generated_files/flags/default/da39a3ee5e6b4b0d3255bfef95601890afd80709
 	@${MKDIR} "${OBJECTDIR}/_ext/1803043316" 
 	@${RM} ${OBJECTDIR}/_ext/1803043316/RC_Servo.o.d 
 	@${RM} ${OBJECTDIR}/_ext/1803043316/RC_Servo.o 
-	${MP_CC}  $(MP_EXTRA_CC_PRE)  -g -x c -c -mprocessor=$(MP_PROCESSOR_OPTION)  -O0 -fno-common -MP -MMD -MF "${OBJECTDIR}/_ext/1803043316/RC_Servo.o.d" -o ${OBJECTDIR}/_ext/1803043316/RC_Servo.o /Users/aborjigin/ece118-final-repo/ECE118/src/RC_Servo.c    -DXPRJ_default=$(CND_CONF)    $(COMPARISON_BUILD)  -mdfp="${DFP_DIR}"  
+	${MP_CC}  $(MP_EXTRA_CC_PRE)  -g -x c -c -mprocessor=$(MP_PROCESSOR_OPTION)  -O0 -fno-common -I"../ECE118/include" -MP -MMD -MF "${OBJECTDIR}/_ext/1803043316/RC_Servo.o.d" -o ${OBJECTDIR}/_ext/1803043316/RC_Servo.o /Users/aborjigin/ece118-final-repo/ECE118/src/RC_Servo.c    -DXPRJ_default=$(CND_CONF)    $(COMPARISON_BUILD)  -mdfp="${DFP_DIR}"  
 	
-${OBJECTDIR}/_ext/1803043316/roach.o: /Users/aborjigin/ece118-final-repo/ECE118/src/roach.c  .generated_files/flags/default/3ab879e47b12dba82e952aeaef2c61e4337fd5e3 .generated_files/flags/default/da39a3ee5e6b4b0d3255bfef95601890afd80709
+${OBJECTDIR}/_ext/1803043316/roach.o: /Users/aborjigin/ece118-final-repo/ECE118/src/roach.c  .generated_files/flags/default/4a8af0c25d1777bca5d264a9c649ef9d4b9b242f .generated_files/flags/default/da39a3ee5e6b4b0d3255bfef95601890afd80709
 	@${MKDIR} "${OBJECTDIR}/_ext/1803043316" 
 	@${RM} ${OBJECTDIR}/_ext/1803043316/roach.o.d 
 	@${RM} ${OBJECTDIR}/_ext/1803043316/roach.o 
-	${MP_CC}  $(MP_EXTRA_CC_PRE)  -g -x c -c -mprocessor=$(MP_PROCESSOR_OPTION)  -O0 -fno-common -MP -MMD -MF "${OBJECTDIR}/_ext/1803043316/roach.o.d" -o ${OBJECTDIR}/_ext/1803043316/roach.o /Users/aborjigin/ece118-final-repo/ECE118/src/roach.c    -DXPRJ_default=$(CND_CONF)    $(COMPARISON_BUILD)  -mdfp="${DFP_DIR}"  
+	${MP_CC}  $(MP_EXTRA_CC_PRE)  -g -x c -c -mprocessor=$(MP_PROCESSOR_OPTION)  -O0 -fno-common -I"../ECE118/include" -MP -MMD -MF "${OBJECTDIR}/_ext/1803043316/roach.o.d" -o ${OBJECTDIR}/_ext/1803043316/roach.o /Users/aborjigin/ece118-final-repo/ECE118/src/roach.c    -DXPRJ_default=$(CND_CONF)    $(COMPARISON_BUILD)  -mdfp="${DFP_DIR}"  
 	
-${OBJECTDIR}/_ext/1803043316/serial.o: /Users/aborjigin/ece118-final-repo/ECE118/src/serial.c  .generated_files/flags/default/daeae7e579549f96df47384c0a6ad3bb0cbd4987 .generated_files/flags/default/da39a3ee5e6b4b0d3255bfef95601890afd80709
+${OBJECTDIR}/_ext/1803043316/serial.o: /Users/aborjigin/ece118-final-repo/ECE118/src/serial.c  .generated_files/flags/default/de02bf4854cb54c793f3376e843da17a180820b1 .generated_files/flags/default/da39a3ee5e6b4b0d3255bfef95601890afd80709
 	@${MKDIR} "${OBJECTDIR}/_ext/1803043316" 
 	@${RM} ${OBJECTDIR}/_ext/1803043316/serial.o.d 
 	@${RM} ${OBJECTDIR}/_ext/1803043316/serial.o 
-	${MP_CC}  $(MP_EXTRA_CC_PRE)  -g -x c -c -mprocessor=$(MP_PROCESSOR_OPTION)  -O0 -fno-common -MP -MMD -MF "${OBJECTDIR}/_ext/1803043316/serial.o.d" -o ${OBJECTDIR}/_ext/1803043316/serial.o /Users/aborjigin/ece118-final-repo/ECE118/src/serial.c    -DXPRJ_default=$(CND_CONF)    $(COMPARISON_BUILD)  -mdfp="${DFP_DIR}"  
+	${MP_CC}  $(MP_EXTRA_CC_PRE)  -g -x c -c -mprocessor=$(MP_PROCESSOR_OPTION)  -O0 -fno-common -I"../ECE118/include" -MP -MMD -MF "${OBJECTDIR}/_ext/1803043316/serial.o.d" -o ${OBJECTDIR}/_ext/1803043316/serial.o /Users/aborjigin/ece118-final-repo/ECE118/src/serial.c    -DXPRJ_default=$(CND_CONF)    $(COMPARISON_BUILD)  -mdfp="${DFP_DIR}"  
 	
-${OBJECTDIR}/_ext/1803043316/timers.o: /Users/aborjigin/ece118-final-repo/ECE118/src/timers.c  .generated_files/flags/default/91deb1b2e48f52b3d27ea170a1fbde1e77c550e .generated_files/flags/default/da39a3ee5e6b4b0d3255bfef95601890afd80709
+${OBJECTDIR}/_ext/1803043316/timers.o: /Users/aborjigin/ece118-final-repo/ECE118/src/timers.c  .generated_files/flags/default/2bbec4a81f7b26dda155d0c763a87b4e3ad83183 .generated_files/flags/default/da39a3ee5e6b4b0d3255bfef95601890afd80709
 	@${MKDIR} "${OBJECTDIR}/_ext/1803043316" 
 	@${RM} ${OBJECTDIR}/_ext/1803043316/timers.o.d 
 	@${RM} ${OBJECTDIR}/_ext/1803043316/timers.o 
-	${MP_CC}  $(MP_EXTRA_CC_PRE)  -g -x c -c -mprocessor=$(MP_PROCESSOR_OPTION)  -O0 -fno-common -MP -MMD -MF "${OBJECTDIR}/_ext/1803043316/timers.o.d" -o ${OBJECTDIR}/_ext/1803043316/timers.o /Users/aborjigin/ece118-final-repo/ECE118/src/timers.c    -DXPRJ_default=$(CND_CONF)    $(COMPARISON_BUILD)  -mdfp="${DFP_DIR}"  
+	${MP_CC}  $(MP_EXTRA_CC_PRE)  -g -x c -c -mprocessor=$(MP_PROCESSOR_OPTION)  -O0 -fno-common -I"../ECE118/include" -MP -MMD -MF "${OBJECTDIR}/_ext/1803043316/timers.o.d" -o ${OBJECTDIR}/_ext/1803043316/timers.o /Users/aborjigin/ece118-final-repo/ECE118/src/timers.c    -DXPRJ_default=$(CND_CONF)    $(COMPARISON_BUILD)  -mdfp="${DFP_DIR}"  
 	
-${OBJECTDIR}/_ext/1156796188/tape_sensor.o: /Users/aborjigin/ece118-final-repo/component_test.X/tape_sensor.c  .generated_files/flags/default/807bd5dcfb9e96fd4d1e6cd155be1956284ce09b .generated_files/flags/default/da39a3ee5e6b4b0d3255bfef95601890afd80709
+${OBJECTDIR}/_ext/1156796188/tape_sensor.o: /Users/aborjigin/ece118-final-repo/component_test.X/tape_sensor.c  .generated_files/flags/default/27d9ea007b8498ff884a45e4e7247f30d6d08c27 .generated_files/flags/default/da39a3ee5e6b4b0d3255bfef95601890afd80709
 	@${MKDIR} "${OBJECTDIR}/_ext/1156796188" 
 	@${RM} ${OBJECTDIR}/_ext/1156796188/tape_sensor.o.d 
 	@${RM} ${OBJECTDIR}/_ext/1156796188/tape_sensor.o 
-	${MP_CC}  $(MP_EXTRA_CC_PRE)  -g -x c -c -mprocessor=$(MP_PROCESSOR_OPTION)  -O0 -fno-common -MP -MMD -MF "${OBJECTDIR}/_ext/1156796188/tape_sensor.o.d" -o ${OBJECTDIR}/_ext/1156796188/tape_sensor.o /Users/aborjigin/ece118-final-repo/component_test.X/tape_sensor.c    -DXPRJ_default=$(CND_CONF)    $(COMPARISON_BUILD)  -mdfp="${DFP_DIR}"  
+	${MP_CC}  $(MP_EXTRA_CC_PRE)  -g -x c -c -mprocessor=$(MP_PROCESSOR_OPTION)  -O0 -fno-common -I"../ECE118/include" -MP -MMD -MF "${OBJECTDIR}/_ext/1156796188/tape_sensor.o.d" -o ${OBJECTDIR}/_ext/1156796188/tape_sensor.o /Users/aborjigin/ece118-final-repo/component_test.X/tape_sensor.c    -DXPRJ_default=$(CND_CONF)    $(COMPARISON_BUILD)  -mdfp="${DFP_DIR}"  
 	
-${OBJECTDIR}/_ext/1156796188/beacon_detector.o: /Users/aborjigin/ece118-final-repo/component_test.X/beacon_detector.c  .generated_files/flags/default/5de6515ecea1e8a4035d8155084acfc6b7f80900 .generated_files/flags/default/da39a3ee5e6b4b0d3255bfef95601890afd80709
+${OBJECTDIR}/_ext/1156796188/beacon_detector.o: /Users/aborjigin/ece118-final-repo/component_test.X/beacon_detector.c  .generated_files/flags/default/6ed8aa70c6c9dad315c4e0aad8748a48399ad1e5 .generated_files/flags/default/da39a3ee5e6b4b0d3255bfef95601890afd80709
 	@${MKDIR} "${OBJECTDIR}/_ext/1156796188" 
 	@${RM} ${OBJECTDIR}/_ext/1156796188/beacon_detector.o.d 
 	@${RM} ${OBJECTDIR}/_ext/1156796188/beacon_detector.o 
-	${MP_CC}  $(MP_EXTRA_CC_PRE)  -g -x c -c -mprocessor=$(MP_PROCESSOR_OPTION)  -O0 -fno-common -MP -MMD -MF "${OBJECTDIR}/_ext/1156796188/beacon_detector.o.d" -o ${OBJECTDIR}/_ext/1156796188/beacon_detector.o /Users/aborjigin/ece118-final-repo/component_test.X/beacon_detector.c    -DXPRJ_default=$(CND_CONF)    $(COMPARISON_BUILD)  -mdfp="${DFP_DIR}"  
+	${MP_CC}  $(MP_EXTRA_CC_PRE)  -g -x c -c -mprocessor=$(MP_PROCESSOR_OPTION)  -O0 -fno-common -I"../ECE118/include" -MP -MMD -MF "${OBJECTDIR}/_ext/1156796188/beacon_detector.o.d" -o ${OBJECTDIR}/_ext/1156796188/beacon_detector.o /Users/aborjigin/ece118-final-repo/component_test.X/beacon_detector.c    -DXPRJ_default=$(CND_CONF)    $(COMPARISON_BUILD)  -mdfp="${DFP_DIR}"  
 	
-${OBJECTDIR}/_ext/1156796188/drive_motor.o: /Users/aborjigin/ece118-final-repo/component_test.X/drive_motor.c  .generated_files/flags/default/f2d497c49c1b49e4d862dc4f3fdbee0ed49b2a6c .generated_files/flags/default/da39a3ee5e6b4b0d3255bfef95601890afd80709
+${OBJECTDIR}/_ext/1156796188/drive_motor.o: /Users/aborjigin/ece118-final-repo/component_test.X/drive_motor.c  .generated_files/flags/default/3e0ba11f03e0d01f4489e059dad4c5eda3e7a33b .generated_files/flags/default/da39a3ee5e6b4b0d3255bfef95601890afd80709
 	@${MKDIR} "${OBJECTDIR}/_ext/1156796188" 
 	@${RM} ${OBJECTDIR}/_ext/1156796188/drive_motor.o.d 
 	@${RM} ${OBJECTDIR}/_ext/1156796188/drive_motor.o 
-	${MP_CC}  $(MP_EXTRA_CC_PRE)  -g -x c -c -mprocessor=$(MP_PROCESSOR_OPTION)  -O0 -fno-common -MP -MMD -MF "${OBJECTDIR}/_ext/1156796188/drive_motor.o.d" -o ${OBJECTDIR}/_ext/1156796188/drive_motor.o /Users/aborjigin/ece118-final-repo/component_test.X/drive_motor.c    -DXPRJ_default=$(CND_CONF)    $(COMPARISON_BUILD)  -mdfp="${DFP_DIR}"  
+	${MP_CC}  $(MP_EXTRA_CC_PRE)  -g -x c -c -mprocessor=$(MP_PROCESSOR_OPTION)  -O0 -fno-common -I"../ECE118/include" -MP -MMD -MF "${OBJECTDIR}/_ext/1156796188/drive_motor.o.d" -o ${OBJECTDIR}/_ext/1156796188/drive_motor.o /Users/aborjigin/ece118-final-repo/component_test.X/drive_motor.c    -DXPRJ_default=$(CND_CONF)    $(COMPARISON_BUILD)  -mdfp="${DFP_DIR}"  
 	
-${OBJECTDIR}/_ext/1156796188/gate_servo.o: /Users/aborjigin/ece118-final-repo/component_test.X/gate_servo.c  .generated_files/flags/default/1ac1045cb3dd75b1dff7b0322695ba8c2cbfe8a9 .generated_files/flags/default/da39a3ee5e6b4b0d3255bfef95601890afd80709
+${OBJECTDIR}/_ext/1156796188/gate_servo.o: /Users/aborjigin/ece118-final-repo/component_test.X/gate_servo.c  .generated_files/flags/default/1cb6e358fc592834796e63879c2b96324d2d263f .generated_files/flags/default/da39a3ee5e6b4b0d3255bfef95601890afd80709
 	@${MKDIR} "${OBJECTDIR}/_ext/1156796188" 
 	@${RM} ${OBJECTDIR}/_ext/1156796188/gate_servo.o.d 
 	@${RM} ${OBJECTDIR}/_ext/1156796188/gate_servo.o 
-	${MP_CC}  $(MP_EXTRA_CC_PRE)  -g -x c -c -mprocessor=$(MP_PROCESSOR_OPTION)  -O0 -fno-common -MP -MMD -MF "${OBJECTDIR}/_ext/1156796188/gate_servo.o.d" -o ${OBJECTDIR}/_ext/1156796188/gate_servo.o /Users/aborjigin/ece118-final-repo/component_test.X/gate_servo.c    -DXPRJ_default=$(CND_CONF)    $(COMPARISON_BUILD)  -mdfp="${DFP_DIR}"  
+	${MP_CC}  $(MP_EXTRA_CC_PRE)  -g -x c -c -mprocessor=$(MP_PROCESSOR_OPTION)  -O0 -fno-common -I"../ECE118/include" -MP -MMD -MF "${OBJECTDIR}/_ext/1156796188/gate_servo.o.d" -o ${OBJECTDIR}/_ext/1156796188/gate_servo.o /Users/aborjigin/ece118-final-repo/component_test.X/gate_servo.c    -DXPRJ_default=$(CND_CONF)    $(COMPARISON_BUILD)  -mdfp="${DFP_DIR}"  
 	
-${OBJECTDIR}/_ext/1156796188/bumper_switches.o: /Users/aborjigin/ece118-final-repo/component_test.X/bumper_switches.c  .generated_files/flags/default/81965361f5d3d8480eb20e6e2389cdc81c775a80 .generated_files/flags/default/da39a3ee5e6b4b0d3255bfef95601890afd80709
+${OBJECTDIR}/_ext/1156796188/bumper_switches.o: /Users/aborjigin/ece118-final-repo/component_test.X/bumper_switches.c  .generated_files/flags/default/ac8a93e9e1db5ba4aeedb683b18e8c3fbd1451f4 .generated_files/flags/default/da39a3ee5e6b4b0d3255bfef95601890afd80709
 	@${MKDIR} "${OBJECTDIR}/_ext/1156796188" 
 	@${RM} ${OBJECTDIR}/_ext/1156796188/bumper_switches.o.d 
 	@${RM} ${OBJECTDIR}/_ext/1156796188/bumper_switches.o 
-	${MP_CC}  $(MP_EXTRA_CC_PRE)  -g -x c -c -mprocessor=$(MP_PROCESSOR_OPTION)  -O0 -fno-common -MP -MMD -MF "${OBJECTDIR}/_ext/1156796188/bumper_switches.o.d" -o ${OBJECTDIR}/_ext/1156796188/bumper_switches.o /Users/aborjigin/ece118-final-repo/component_test.X/bumper_switches.c    -DXPRJ_default=$(CND_CONF)    $(COMPARISON_BUILD)  -mdfp="${DFP_DIR}"  
+	${MP_CC}  $(MP_EXTRA_CC_PRE)  -g -x c -c -mprocessor=$(MP_PROCESSOR_OPTION)  -O0 -fno-common -I"../ECE118/include" -MP -MMD -MF "${OBJECTDIR}/_ext/1156796188/bumper_switches.o.d" -o ${OBJECTDIR}/_ext/1156796188/bumper_switches.o /Users/aborjigin/ece118-final-repo/component_test.X/bumper_switches.c    -DXPRJ_default=$(CND_CONF)    $(COMPARISON_BUILD)  -mdfp="${DFP_DIR}"  
+	
+${OBJECTDIR}/_ext/1156796188/flywheel.o: /Users/aborjigin/ece118-final-repo/component_test.X/flywheel.c  .generated_files/flags/default/42ecc529776319ec349a7b39276afef1fb47b698 .generated_files/flags/default/da39a3ee5e6b4b0d3255bfef95601890afd80709
+	@${MKDIR} "${OBJECTDIR}/_ext/1156796188" 
+	@${RM} ${OBJECTDIR}/_ext/1156796188/flywheel.o.d 
+	@${RM} ${OBJECTDIR}/_ext/1156796188/flywheel.o 
+	${MP_CC}  $(MP_EXTRA_CC_PRE)  -g -x c -c -mprocessor=$(MP_PROCESSOR_OPTION)  -O0 -fno-common -I"../ECE118/include" -MP -MMD -MF "${OBJECTDIR}/_ext/1156796188/flywheel.o.d" -o ${OBJECTDIR}/_ext/1156796188/flywheel.o /Users/aborjigin/ece118-final-repo/component_test.X/flywheel.c    -DXPRJ_default=$(CND_CONF)    $(COMPARISON_BUILD)  -mdfp="${DFP_DIR}"  
+	
+${OBJECTDIR}/_ext/1156796188/track_wire.o: /Users/aborjigin/ece118-final-repo/component_test.X/track_wire.c  .generated_files/flags/default/f5a8bc72b1d9f9febde73ea80bf3511456f30039 .generated_files/flags/default/da39a3ee5e6b4b0d3255bfef95601890afd80709
+	@${MKDIR} "${OBJECTDIR}/_ext/1156796188" 
+	@${RM} ${OBJECTDIR}/_ext/1156796188/track_wire.o.d 
+	@${RM} ${OBJECTDIR}/_ext/1156796188/track_wire.o 
+	${MP_CC}  $(MP_EXTRA_CC_PRE)  -g -x c -c -mprocessor=$(MP_PROCESSOR_OPTION)  -O0 -fno-common -I"../ECE118/include" -MP -MMD -MF "${OBJECTDIR}/_ext/1156796188/track_wire.o.d" -o ${OBJECTDIR}/_ext/1156796188/track_wire.o /Users/aborjigin/ece118-final-repo/component_test.X/track_wire.c    -DXPRJ_default=$(CND_CONF)    $(COMPARISON_BUILD)  -mdfp="${DFP_DIR}"  
 	
 endif
 

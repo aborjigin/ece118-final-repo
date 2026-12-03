@@ -9,7 +9,7 @@
  *       (V-5/V-7/W-3/W-5), Dual Top Banner (V-4/V-8), Optional Track Wire
  *       (V-3), and Battery Voltage.
  *     - Logs every incoming sensor/bumper event immediately with timestamp.
- *     - Prints a 1.0 s dashboard (TEST_DASHBOARD_TIMER) over 115200 baud UART.
+ *     - The 1.0 s sensor dashboard is commented out so serial stays on events.
  *     - Polls UART every 50 ms (MOTOR_KEY_TIMER) for single-key actuator tests.
  *     - Mirrors live state ONLY on LED Bank 1 (Red = Bumpers) and Bank 3
  *       (Green = Floor Tape) — NEVER touches Bank 2 (shared with X-07..X-10)!
@@ -214,6 +214,8 @@ static void SetDriveCommand(int8_t newL, int8_t newR, const char *label)
 
 static void PrintDashboard(void)
 {
+    // Sensor dashboard silenced. Events still print from RunCumulativeTestService.
+    /*
     uint8_t  bumps   = Sluggy_ReadBumpersRaw();
     uint8_t  bcDig   = Sluggy_ReadBeaconDigitalRaw();
 
@@ -302,6 +304,7 @@ static void PrintDashboard(void)
             fanOn ? "ON" : "OFF");
     printf("MENU KEYS          : 1-8 Drive | 9/0/f Fly | [/]/r Trim | g/w/a/d Gate | +/- Spd | n Fan | p Pause | m Menu | x STOP\r\n");
     printf("================================================================================\r\n");
+    */
 }
 
 static void HandleMenuKey(char c)

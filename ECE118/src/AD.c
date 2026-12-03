@@ -395,7 +395,11 @@ void __ISR(_ADC_VECTOR, IPL1SOFT) ADCIntHandler(void)
         if ((CurFilt_BatVoltage <= BAT_VOLTAGE_LOCKOUT) && (PrevFilt_BatVoltage <= BAT_VOLTAGE_LOCKOUT) && (AD_ReadADPin(BAT_VOLTAGE_MONITOR) > BAT_VOLTAGE_NO_BAT)) {
             BOARD_End();
             while (1) {
-                printf("Battery is undervoltage with reading %d, Going to sleep\r\n", AD_ReadADPin(BAT_VOLTAGE_MONITOR));
+                // 10-bit count, 3.3 V reference, 10:1 divider: 1023 counts = 33 V at the pack.
+                unsigned int raw = AD_ReadADPin(BAT_VOLTAGE_MONITOR);
+                unsigned int millivolts = (raw * 33000U) / 1023U;
+                printf("Battery is undervoltage at %u.%02u V, Going to sleep\r\n",
+                        millivolts / 1000U, (millivolts % 1000U) / 10U);
                 while (!IsTransmitEmpty());
             }
         }

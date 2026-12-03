@@ -11,6 +11,9 @@
 #include "ES_Configure.h"
 #include "ES_Framework.h"
 #include "SluggyHardware.h"
+#ifdef BENCH_TEST_BANNER_ADC
+#include "BannerAdcTest.c"
+#endif
 
 void main(void)
 {
@@ -22,6 +25,10 @@ void main(void)
     printf("  Sluggy Potter & the Philosopher's Slime\r\n");
     printf("  ECE-118 ES_Framework Starter\r\n");
     printf("========================================\r\n");
+
+#ifdef BENCH_TEST_BANNER_ADC
+    BannerAdcTest_Run();
+#endif
 
     // Initialize robot sensors, motors, servos, and diagnostic LEDs
     Sluggy_Init();

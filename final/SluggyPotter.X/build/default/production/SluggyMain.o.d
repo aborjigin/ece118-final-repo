@@ -9,7 +9,8 @@ build/default/production/SluggyMain.o: SluggyMain.c \
  ../../ECE118/include/ES_Queue.h ../../ECE118/include/ES_ServiceHeaders.h \
  ES_Configure.h SensorService.h ES_Configure.h \
  ../../ECE118/include/ES_Events.h CumulativeTestService.h \
- ../../ECE118/include/ES_TattleTale.h SluggyHardware.h
+ ../../ECE118/include/ES_TattleTale.h SluggyHardware.h BannerAdcTest.c \
+ ../../ECE118/include/AD.h BannerAdcTest.h
 ../../ECE118/include/BOARD.h:
 ES_Configure.h:
 ../../ECE118/include/ES_Framework.h:
@@ -31,3 +32,6 @@ ES_Configure.h:
 CumulativeTestService.h:
 ../../ECE118/include/ES_TattleTale.h:
 SluggyHardware.h:
+BannerAdcTest.c:
+../../ECE118/include/AD.h:
+BannerAdcTest.h:

@@ -6,7 +6,10 @@
             <file>file:/Users/aborjigin/ece118-final-repo/component_test.X/bumper_switches.c</file>
             <file>file:/Users/aborjigin/ece118-final-repo/component_test.X/drive_motor.c</file>
             <file>file:/Users/aborjigin/ece118-final-repo/component_test.X/gate_servo.c</file>
+            <file>file:/Users/aborjigin/ece118-final-repo/ECE118/bootloader320.ld</file>
             <file>file:/Users/aborjigin/ece118-final-repo/component_test.X/beacon_detector.c</file>
+            <file>file:/Users/aborjigin/ece118-final-repo/ECE118/src/IO_Ports.c</file>
+            <file>file:/Users/aborjigin/ece118-final-repo/ECE118/src/ES_Queue.c</file>
             <file>file:/Users/aborjigin/ece118-final-repo/component_test.X/tape_sensor.c</file>
         </group>
     </open-files>

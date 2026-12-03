@@ -49,6 +49,13 @@ CP=cp
 CCADMIN=CCadmin
 RANLIB=ranlib
 
+# XC32 5.10 requires -mdfp. This path exists on the Mac toolchain only.
+DFP_DIR=/Applications/microchip/mplabx/v6.35/packs/Microchip/PIC32MX_DFP/1.7.380
+ifeq ($(wildcard $(DFP_DIR)),$(DFP_DIR))
+MP_EXTRA_CC_PRE=-mdfp="$(DFP_DIR)"
+MP_EXTRA_LD_PRE=-mdfp="$(DFP_DIR)"
+endif
+
 
 # build
 build: .build-post
