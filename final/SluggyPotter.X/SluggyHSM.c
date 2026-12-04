@@ -164,7 +164,6 @@ ES_Event RunSluggyHSM(ES_Event ThisEvent)
                 towerVolleys      = 0;
                 ballsRemaining    = MAX_AMMO_BALLS;
                 avoidFromOpponent = FALSE;
-                SubPerimeter_ResetMatch();
 #ifndef BENCH_TEST_LANE_TOWER
                 opponentScanRetried = FALSE;
 #endif
@@ -379,7 +378,6 @@ ES_Event RunSluggyHSM(ES_Event ThisEvent)
                     printf("[%lu ms] TEST VOLLEY_COMPLETE (towers=%u) -> PerimeterSearchState\r\n",
                             (unsigned long)ES_Timer_GetTime(),
                             (unsigned int)towerVolleys);
-                    SubPerimeter_NotifyFromWall(SubTower_IsFrontOutside());
                     nextState = PerimeterSearchState;
 #else
                     if (ballsRemaining == 0) {
@@ -387,7 +385,6 @@ ES_Event RunSluggyHSM(ES_Event ThisEvent)
                     } else if (opponentVolleys == 0) {
                         nextState = OpponentStrikeState;
                     } else {
-                        SubPerimeter_NotifyFromWall(SubTower_IsFrontOutside());
                         nextState = PerimeterSearchState;
                     }
 #endif
@@ -397,7 +394,6 @@ ES_Event RunSluggyHSM(ES_Event ThisEvent)
 
                 case ES_TIMEOUT:
                     if (ThisEvent.EventParam == NAV_TIMER) {
-                        SubPerimeter_NotifyFromWall(SubTower_IsFrontOutside());
                         nextState = PerimeterSearchState;
                         makeTransition = TRUE;
                         ThisEvent.EventType = ES_NO_EVENT;

@@ -58,18 +58,18 @@
 #define HAS_BANNER_RIGHT        0
 
 // Enable only populated floor tape sensors so floating pins never fire events.
-// Currently 2 Front (V-5, V-7) + 2 Rear (W-3, W-5) are wired.
+// Three front sensors (V-5/6/7) and one rear-center sensor (W-4).
 #define TAPE_FL_MASK            (1 << 0)    /* V05: Front-Left   */
-#define TAPE_FC_MASK            (1 << 1)    /* V06: Front-Center (spare) */
+#define TAPE_FC_MASK            (1 << 1)    /* V06: Front-Center */
 #define TAPE_FR_MASK            (1 << 2)    /* V07: Front-Right  */
 #define TAPE_RL_MASK            (1 << 3)    /* W03: Rear-Left    */
-#define TAPE_RC_MASK            (1 << 4)    /* W04: Rear-Center  (spare) */
+#define TAPE_RC_MASK            (1 << 4)    /* W04: Rear-Center */
 #define TAPE_RR_MASK            (1 << 5)    /* W05: Rear-Right   */
 #define TAPE_FRONT_MASK         (TAPE_FL_MASK | TAPE_FC_MASK | TAPE_FR_MASK)
-#define TAPE_REAR_MASK          (TAPE_RL_MASK | TAPE_RC_MASK | TAPE_RR_MASK)
+#define TAPE_REAR_MASK          TAPE_RC_MASK
 #define NUM_TAPE_SENSORS        6
 
-#define TAPE_ENABLED_MASK       (TAPE_FL_MASK | TAPE_FR_MASK | TAPE_RL_MASK | TAPE_RR_MASK)
+#define TAPE_ENABLED_MASK       (TAPE_FRONT_MASK | TAPE_REAR_MASK)
 
 /*******************************************************************************
  * PIN ASSIGNMENTS (Matched to Nov 24 Wiring Diagram)                         *
@@ -142,7 +142,7 @@
 #define TRACK_WIRE_AD_PIN       AD_PORTV3   /* Optional spare (HAS_TRACK_WIRE) */
 #define BANNER_LEFT_AD_PIN      AD_PORTV4   /* Left of shooter center (Leading CW, near servo) */
 #define TAPE_FL_AD_PIN          AD_PORTV5
-#define TAPE_FC_AD_PIN          AD_PORTV6   /* Spare center */
+#define TAPE_FC_AD_PIN          AD_PORTV6   /* Centerline */
 #define TAPE_FR_AD_PIN          AD_PORTV7
 #define BANNER_RIGHT_AD_PIN     AD_PORTV8   /* Right of shooter center (Trailing CW) */
 
@@ -152,7 +152,7 @@
 #define BANNER_SWAP_LR          0           /* Set to 1 to swap Leading/Trailing direction */
 
 #define TAPE_RL_AD_PIN          AD_PORTW3
-#define TAPE_RC_AD_PIN          AD_PORTW4   /* Spare center */
+#define TAPE_RC_AD_PIN          AD_PORTW4   /* Centerline */
 #define TAPE_RR_AD_PIN          AD_PORTW5
 
 /*******************************************************************************

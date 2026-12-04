@@ -1,10 +1,9 @@
 /****************************************************************************
  * File:   SubPerimeterHSM.h
  * Description:
- *   Sub-HSM for 4-sensor Clockwise (CW) perimeter tape following and center
- *   '+' cross rejection. Keeps the left-facing shooter & V-8 banner sensor
- *   aimed squarely outward toward the Slime Towers while preventing out-of-
- *   bounds disqualification via the FL=White / FR=Black overhang guard.
+ *   Sub-HSM for four-sensor Clockwise (CW) perimeter tape following and center
+ *   '+' cross recovery. FC and RC track the tape centerline, keeping the
+ *   left-facing shooter toward the towers during clockwise travel.
  ****************************************************************************/
 
 #ifndef SUB_PERIMETER_HSM_H
@@ -14,6 +13,8 @@
 #include "ES_Configure.h"
 #include "ES_Events.h"
 
+/* Drives along the centerline. Returns TRUE when the front spans a corner. */
+uint8_t SubPerimeter_Steer(uint8_t tapeMask, int8_t speed);
 uint8_t InitSubPerimeterHSM(void);
 ES_Event RunSubPerimeterHSM(ES_Event ThisEvent);
 
@@ -23,18 +24,5 @@ ES_Event RunSubPerimeterHSM(ES_Event ThisEvent);
  *        still turning onto the boundary).
  */
 uint8_t SubPerimeter_IsWallStable(void);
-
-/**
- * @brief Hints to the next InitSubPerimeterHSM() that control is returning from
- *        wall-adjacent SubTowerHSM (not from the open arena interior), and whether
- *        FL was already outside the perimeter tape.
- */
-void SubPerimeter_NotifyFromWall(uint8_t wasOutsideTape);
-
-/**
- * @brief Resets persistent outer-perimeter confirmation state at the start
- *        of a match (preserved across EngageTower / Avoidance re-entries).
- */
-void SubPerimeter_ResetMatch(void);
 
 #endif /* SUB_PERIMETER_HSM_H */
