@@ -8,14 +8,15 @@
  *     1. OpponentStrikeState (SubOpponentHSM):
  *        Immediately off the center start, spin-locks the 2 kHz beacon
  *        (Z-07), holds that aim, spins the flywheels, and fires a 2-ball
- *        burst in place.
+ *        burst in place. Then searches the perimeter for a banner. Every
+ *        finished banner volley comes back here for another opponent attempt.
  *     2. PerimeterSearchState (SubPerimeterHSM):
  *        Drives to the 80" x 80" outer boundary (escaping the 36" center '+'
  *        cross automatically) and follows Clockwise (CW) so the left-facing
  *        shooter + V-8 banner sensor squarely sweep past every Slime Tower.
  *     3. EngageTowerState (SubTowerHSM):
- *        While searching the perimeter, TOWER_BODY_SEEN or BANNER_FOUND on V-4
- *        starts the shot immediately. Pose on the tape is not required.
+ *        While following the perimeter tape, TOWER_BODY_SEEN or BANNER_FOUND
+ *        on V-4 starts the shot. Detections off the tape are ignored.
  *        TRACK_WIRE_FOUND does the same when HAS_TRACK_WIRE. Fires 2 balls.
  *     4. AvoidanceState (SubAvoidanceHSM):
  *        Breaks contact from any bumper collision within COLLISION_WATCHDOG_MS
@@ -42,8 +43,6 @@
 #define STARTUP_SETTLE_MS           300     /* Switch-flip hand-clear delay before scan */
 #define COLLISION_WATCHDOG_MS       3000    /* Well inside 5-second rule */
 #define MAX_AMMO_BALLS              10      /* Serpentine magazine capacity */
-#define MIN_OPPONENT_VOLLEYS        1       /* At least 1 opponent burst (2 balls) */
-#define MIN_TOWER_VOLLEYS           2       /* At least 2 distinct slime towers */
 
 typedef enum {
     InitPState,
@@ -72,11 +71,11 @@ static const char *StateNames[] = {
 static SluggyHSMState_t CurrentState = InitPState;
 static uint8_t MyPriority;
 
-static uint8_t opponentVolleys = 0;
-static uint8_t towerVolleys    = 0;
 static uint8_t ballsRemaining  = MAX_AMMO_BALLS;
 static uint8_t avoidFromOpponent = FALSE;
-#ifndef BENCH_TEST_LANE_TOWER
+#ifdef BENCH_TEST_LANE_TOWER
+static uint8_t towerVolleys    = 0;
+#else
 static uint8_t opponentScanRetried = FALSE;
 #endif
 
@@ -84,21 +83,12 @@ static uint8_t opponentScanRetried = FALSE;
  * PRIVATE HELPER FUNCTIONS                                                    *
  ******************************************************************************/
 
-#ifndef BENCH_TEST_LANE_TOWER
-static uint8_t BothTasksAttempted(void)
-{
-    return (opponentVolleys >= MIN_OPPONENT_VOLLEYS) &&
-           (towerVolleys >= MIN_TOWER_VOLLEYS);
-}
-#endif
-
 static uint8_t TowerEngageAllowed(void)
 {
 #ifdef BENCH_TEST_LANE_TOWER
     return TRUE;
 #else
-    return (ballsRemaining > 0) &&
-           ((towerVolleys < MIN_TOWER_VOLLEYS) || BothTasksAttempted());
+    return (ballsRemaining > 0);
 #endif
 }
 
@@ -168,8 +158,6 @@ ES_Event RunSluggyHSM(ES_Event ThisEvent)
         switch (CurrentState) {
         case InitPState:
             if (ThisEvent.EventType == ES_INIT) {
-                opponentVolleys   = 0;
-                towerVolleys      = 0;
                 ballsRemaining    = MAX_AMMO_BALLS;
                 avoidFromOpponent = FALSE;
                 SubPerimeter_ResetMatch();
@@ -178,6 +166,7 @@ ES_Event RunSluggyHSM(ES_Event ThisEvent)
 #endif
 
 #ifdef BENCH_TEST_LANE_TOWER
+                towerVolleys = 0;
                 // Lane-Keep + Tower test mode skips OpponentStrikeState and runs continuously
                 nextState = PerimeterSearchState;
 #else
@@ -223,6 +212,7 @@ ES_Event RunSluggyHSM(ES_Event ThisEvent)
         case OpponentStrikeState:
             if (ThisEvent.EventType == ES_ENTRY) {
                 avoidFromOpponent = FALSE;
+                Sluggy_SetFan(0);
                 Sluggy_SetLEDs(LED_BANK3, 0x01);
                 InitSubOpponentHSM();
             } else {
@@ -249,7 +239,6 @@ ES_Event RunSluggyHSM(ES_Event ThisEvent)
                     break;
 
                 case VOLLEY_COMPLETE:
-                    opponentVolleys++;
                     nextState = (ballsRemaining == 0) ? DoneState : PerimeterSearchState;
                     makeTransition = TRUE;
                     ThisEvent.EventType = ES_NO_EVENT;
@@ -280,6 +269,7 @@ ES_Event RunSluggyHSM(ES_Event ThisEvent)
 
         case PerimeterSearchState:
             if (ThisEvent.EventType == ES_ENTRY) {
+                Sluggy_SetFan(1);
                 Sluggy_SetLEDs(LED_BANK3, 0x02);
                 InitSubPerimeterHSM();
             } else {
@@ -297,9 +287,8 @@ ES_Event RunSluggyHSM(ES_Event ThisEvent)
 #if !HAS_TRACK_WIRE
                 case TOWER_BODY_SEEN:
                 case BANNER_FOUND:
-                    // Any perimeter sub-state. A turn used to hold the pose gate
-                    // closed and drive past the tower.
-                    if (TowerEngageAllowed()) {
+                    // Only while a tape sensor is on the perimeter line.
+                    if (TowerEngageAllowed() && SubPerimeter_IsOnPerimeterTape()) {
                         SubTower_NotifyFromCorner(TRUE);
                         nextState = EngageTowerState;
                         makeTransition = TRUE;
@@ -318,8 +307,7 @@ ES_Event RunSluggyHSM(ES_Event ThisEvent)
                     nextState = EngageTowerState;
                     makeTransition = TRUE;
 #else
-                    if ((ballsRemaining > 0) &&
-                        ((towerVolleys < MIN_TOWER_VOLLEYS) || BothTasksAttempted())) {
+                    if (ballsRemaining > 0) {
                         nextState = EngageTowerState;
                         makeTransition = TRUE;
                     }
@@ -342,6 +330,7 @@ ES_Event RunSluggyHSM(ES_Event ThisEvent)
 
         case EngageTowerState:
             if (ThisEvent.EventType == ES_ENTRY) {
+                Sluggy_SetFan(0);
                 Sluggy_SetLEDs(LED_BANK3, 0x04);
                 InitSubTowerHSM();
             } else {
@@ -375,8 +364,8 @@ ES_Event RunSluggyHSM(ES_Event ThisEvent)
                     break;
 
                 case VOLLEY_COMPLETE:
-                    towerVolleys++;
 #ifdef BENCH_TEST_LANE_TOWER
+                    towerVolleys++;
                     printf("[%lu ms] TEST VOLLEY_COMPLETE (towers=%u) -> PerimeterSearchState\r\n",
                             (unsigned long)ES_Timer_GetTime(),
                             (unsigned int)towerVolleys);
@@ -385,11 +374,10 @@ ES_Event RunSluggyHSM(ES_Event ThisEvent)
 #else
                     if (ballsRemaining == 0) {
                         nextState = DoneState;
-                    } else if (opponentVolleys == 0) {
-                        nextState = OpponentStrikeState;
                     } else {
-                        SubPerimeter_NotifyFromWall(SubTower_IsFrontOutside());
-                        nextState = PerimeterSearchState;
+                        // Every finished banner volley gets another opponent attempt.
+                        opponentScanRetried = FALSE;
+                        nextState = OpponentStrikeState;
                     }
 #endif
                     makeTransition = TRUE;
@@ -422,6 +410,7 @@ ES_Event RunSluggyHSM(ES_Event ThisEvent)
 
         case AvoidanceState:
             if (ThisEvent.EventType == ES_ENTRY) {
+                Sluggy_SetFan(0);
                 Sluggy_SetLEDs(LED_BANK3, 0x08);
                 ES_Timer_InitTimer(COLLISION_TIMER, COLLISION_WATCHDOG_MS);
                 InitSubAvoidanceHSM();
@@ -442,8 +431,8 @@ ES_Event RunSluggyHSM(ES_Event ThisEvent)
                     if ((ThisEvent.EventParam == NAV_TIMER) ||
                         (ThisEvent.EventParam == COLLISION_TIMER)) {
 #ifndef BENCH_TEST_LANE_TOWER
-                        if (avoidFromOpponent && (opponentVolleys == 0) &&
-                            !opponentScanRetried && (ballsRemaining > 0)) {
+                        if (avoidFromOpponent && !opponentScanRetried &&
+                            (ballsRemaining > 0)) {
                             opponentScanRetried = TRUE;
                             nextState = OpponentStrikeState;
                         } else {
@@ -482,6 +471,7 @@ ES_Event RunSluggyHSM(ES_Event ThisEvent)
         case DoneState:
             switch (ThisEvent.EventType) {
             case ES_ENTRY:
+                Sluggy_SetFan(0);
                 Sluggy_StopMotors();
                 Sluggy_SetLauncherPower(0);
                 Sluggy_SetFeederServo(GATE_HOLD_US);

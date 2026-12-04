@@ -3,7 +3,7 @@
  * Description:
  *   Opponent Engagement Sub-HSM (Left-Facing Coaxial Beacon Z-07, Digital Only):
  *     1. Opp_SpinScan:       360-deg slow CW tank spin searching for 2 kHz beacon.
- *     2. Opp_AdvanceAimCW:   Continues CW for 500 ms from the detected edge
+ *     2. Opp_AdvanceAimCW:   Continues CW for 450 ms from the detected edge
  *                            so the wide lobe is centered, then checks Z-07.
  *     3. Opp_SpinUp + Burst: Stops in place, spins the flywheels for 1.65 s,
  *                            then fires 2 balls. No drive toward the opponent.
@@ -22,9 +22,9 @@
  ******************************************************************************/
 #define OPP_SCAN_SPEED          62      /* CW spin speed (%) — breaks tank static friction */
 
-#define OPP_SCAN_TIMEOUT_MS     3400    /* Max 360-deg search time before leaving */
+#define OPP_SCAN_TIMEOUT_MS     5000    /* Max search spin before leaving for the perimeter */
 #define OPP_CLEAR_LOBE_MAX_MS   650     /* Max CCW back-out if starting inside wide beacon lobe */
-#define OPP_AIM_ADVANCE_MS      500     /* Extra CW after the leading edge to center the wide lobe */
+#define OPP_AIM_ADVANCE_MS      450     /* Extra CW after the leading edge to center the wide lobe */
 
 #define OPP_SPINUP_MS           1650    /* 650 ms settle plus 1 s before the gate opens */
 #define OPP_GATE_FEED_MS        310     /* Full-speed push (~120 ms) + open dwell */
