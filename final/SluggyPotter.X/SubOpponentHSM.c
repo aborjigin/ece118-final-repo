@@ -6,7 +6,7 @@
  *     2. Opp_AdvanceAimCW:   Continues CW for 500 ms from the detected edge
  *                            so the wide lobe is centered, then checks Z-07.
  *     3. Opp_SpinUp + Burst: Stops in place, spins the flywheels for 1.65 s,
- *                            then fires 3 balls. No drive toward the opponent.
+ *                            then fires 2 balls. No drive toward the opponent.
  ****************************************************************************/
 
 #include "ES_Configure.h"
@@ -32,8 +32,7 @@
 #define OPP_RELOAD_WAIT_MS      400     /* Pause before the next spin-up */
 #define OPP_ARC_SPEED           60      /* Small left/right aim spread pivot speed (%) */
 #define OPP_ARC_LEFT_MS         130      /* Shot 2: small Left (CCW) arc from center */
-#define OPP_ARC_RIGHT_MS        130     /* Shot 3: small Right (CW) arc across center */
-#define OPP_SHOTS_PER_VOLLEY    3       /* 2 required + 1 spare insurance */
+#define OPP_SHOTS_PER_VOLLEY    2
 
 typedef enum {
     InitPSubState,
@@ -279,10 +278,6 @@ ES_Event RunSubOpponentHSM(ES_Event ThisEvent)
                 // Small Left (CCW) arc before Shot 2
                 Sluggy_Drive(-OPP_ARC_SPEED, OPP_ARC_SPEED);
                 ES_Timer_InitTimer(NAV_TIMER, OPP_ARC_LEFT_MS);
-            } else if (shotsInVolley == 2U) {
-                // Small Right (CW) arc across center before Shot 3
-                Sluggy_Drive(OPP_ARC_SPEED, -OPP_ARC_SPEED);
-                ES_Timer_InitTimer(NAV_TIMER, OPP_ARC_RIGHT_MS);
             }
             break;
 

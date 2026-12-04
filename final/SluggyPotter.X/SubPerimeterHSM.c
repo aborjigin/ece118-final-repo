@@ -27,7 +27,7 @@
  ******************************************************************************/
 #define PERIM_DRIVE_SPEED       56      /* Calm interior drive-to-wall speed (%) */
 #define ESCAPE_CROSS_SPEED      58      /* Straight outward drive off '+' cross tip (%) */
-#define FOLLOW_SPEED            54      /* Controlled tape-follow groove speed (%) */
+#define FOLLOW_SPEED            40      /* Follow groove is ~75% of the old 54 so V-4 dwells longer */
 #define PERIM_PIVOT_SPEED       58      /* CW alignment pivot speed (%) */
 #define MERGE_LEFT_SPEED        58      /* Forward CW arc after front-right finds the tape */
 #define MERGE_RIGHT_SPEED       52
@@ -44,10 +44,10 @@
 #define OUTER_DROP_MIN_TURN_MS  85      /* Min CW turn when probing '+' cross tip */
 #define CORNER_SEEK_CROSS_MS    85      /* Extra CW probe when !onOuterPerimeter */
 #define CORNER_SEEK_OUTER_MS    160     /* Extra seek on the outer perimeter */
-#define CORNER_BOTH_MS          300     /* Allows smooth FL=1,FR=1 feathering without bouncing */
-#define OUTER_DROP_CORNER_MS    160     /* Smooth pull-in window before declaring corner/tip */
-#define FRONT_CROSS_WINDOW_MS   450U    /* Catches skewed 11 -> 10 -> 00 and 11 -> 01 -> 00 */
-#define OUTER_WALL_CONFIRM_MS   1850U   /* >22" continuous wall (>17" '+' cross arm) => Outer! */
+#define CORNER_BOTH_MS          400     /* Same tape distance as the old 300 ms, at the slower follow */
+#define OUTER_DROP_CORNER_MS    210     /* Same pull-in distance as the old 160 ms */
+#define FRONT_CROSS_WINDOW_MS   600U    /* Same 11 -> 00 catch window, stretched with the slower follow */
+#define OUTER_WALL_CONFIRM_MS   2470U   /* Still >22" of wall at the slower follow (>17" '+' arm) */
 #define ESCAPE_CROSS_MIN_MS     450U    /* Min open-floor travel to confirm outer perimeter hit */
 #define TAPE_LOST_ESCAPE_MS     420     /* All-white escape timer when !onOuterPerimeter */
 #define OUTER_REACQUIRE_MS      950     /* Long interior reacquire timer when onOuterPerimeter */
@@ -190,32 +190,32 @@ static uint8_t ApplyFollowTapeCW(uint8_t tapeMask)
         SetTapeLostTimer(FALSE);
         SetCornerTimer(CORNER_TIMER_NONE, 0);
 
-        if (frontBothRecent && ((nowMs - lastFrontBothMs) <= 150U)) {
-            Sluggy_Drive(44, 44);
+        if (frontBothRecent && ((nowMs - lastFrontBothMs) <= 200U)) {
+            Sluggy_Drive(33, 33);
         } else if (!rl && rr) {
-            Sluggy_Drive(55, 52);   // All 4 in groove: subtle 3% inward hold bias
+            Sluggy_Drive(41, 39);   // All 4 in groove: subtle inward hold bias
         } else if (rl) {
-            Sluggy_Drive(58, 42);   // Rear slightly inward -> smooth right straighten
+            Sluggy_Drive(44, 32);   // Rear slightly inward -> smooth right straighten
         } else if (rearSideLatch == SIDE_OUTSIDE) {
-            Sluggy_Drive(48, 56);   // Gentle left so RR slides onto tape
+            Sluggy_Drive(36, 42);   // Gentle left so RR slides onto tape
         } else {
-            Sluggy_Drive(56, 44);   // Mild forward right arc to roll rear onto tape
+            Sluggy_Drive(42, 33);   // Mild forward right arc to roll rear onto tape
         }
     } else if (fl && !fr) {
         // Case 2: FL=1, FR=0 - drifted inward or merging smoothly from interior
         SetTapeLostTimer(FALSE);
         if (frontBothRecent) {
-            Sluggy_Drive(42, 42);
+            Sluggy_Drive(32, 32);
             SetCornerTimer(CORNER_TIMER_BOTH, CORNER_BOTH_MS);
         } else {
             frontSideLatch = SIDE_INSIDE;
             SetCornerTimer(CORNER_TIMER_NONE, 0);
             if ((!rl && rr) || (rearSideLatch == SIDE_OUTSIDE)) {
-                Sluggy_Drive(44, 58);
+                Sluggy_Drive(33, 44);
             } else if (rl) {
-                Sluggy_Drive(47, 56);
+                Sluggy_Drive(35, 42);
             } else {
-                Sluggy_Drive(54, 44);   // Mild forward-right merge onto groove
+                Sluggy_Drive(41, 33);   // Mild forward-right merge onto groove
             }
         }
     } else if (fl && fr) {
@@ -223,23 +223,23 @@ static uint8_t ApplyFollowTapeCW(uint8_t tapeMask)
         frontBothRecent = TRUE;
         lastFrontBothMs = nowMs;
         SetTapeLostTimer(FALSE);
-        Sluggy_Drive(48, 55);
+        Sluggy_Drive(36, 41);
         SetCornerTimer(CORNER_TIMER_BOTH, CORNER_BOTH_MS);
     } else {
         // Case 4: FL=0, FR=0 - off front tape
         if ((rl || rr) && (frontSideLatch == SIDE_OUTSIDE)) {
             SetTapeLostTimer(FALSE);
-            Sluggy_Drive(52, 36);   // CW pull-in back onto FR=1
+            Sluggy_Drive(39, 27);   // CW pull-in back onto FR=1
             SetCornerTimer(CORNER_TIMER_OUTER_DROP, OUTER_DROP_CORNER_MS);
         } else if (rl || rr) {
             SetCornerTimer(CORNER_TIMER_NONE, 0);
-            Sluggy_Drive(47, 56);
+            Sluggy_Drive(35, 42);
             SetTapeLostTimer(TRUE);
         } else {
             // Open white: equal wheels. The lost-tape timer leaves this state.
             frontSideLatch = SIDE_INSIDE;
             SetCornerTimer(CORNER_TIMER_NONE, 0);
-            Sluggy_Drive(PERIM_DRIVE_SPEED, PERIM_DRIVE_SPEED);
+            Sluggy_Drive(FOLLOW_SPEED, FOLLOW_SPEED);
             SetTapeLostTimer(TRUE);
         }
     }

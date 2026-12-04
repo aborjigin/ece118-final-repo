@@ -7,7 +7,7 @@
  *   Autonomous Game Loop:
  *     1. OpponentStrikeState (SubOpponentHSM):
  *        Immediately off the center start, spin-locks the 2 kHz beacon
- *        (Z-07), holds that aim, spins the flywheels, and fires a 3-ball
+ *        (Z-07), holds that aim, spins the flywheels, and fires a 2-ball
  *        burst in place.
  *     2. PerimeterSearchState (SubPerimeterHSM):
  *        Drives to the 80" x 80" outer boundary (escaping the 36" center '+'
@@ -42,7 +42,7 @@
 #define STARTUP_SETTLE_MS           300     /* Switch-flip hand-clear delay before scan */
 #define COLLISION_WATCHDOG_MS       3000    /* Well inside 5-second rule */
 #define MAX_AMMO_BALLS              10      /* Serpentine magazine capacity */
-#define MIN_OPPONENT_VOLLEYS        1       /* At least 1 opponent burst (3 balls) */
+#define MIN_OPPONENT_VOLLEYS        1       /* At least 1 opponent burst (2 balls) */
 #define MIN_TOWER_VOLLEYS           2       /* At least 2 distinct slime towers */
 
 typedef enum {
