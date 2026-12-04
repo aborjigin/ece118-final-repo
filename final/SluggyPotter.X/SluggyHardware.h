@@ -16,7 +16,7 @@
  *         Z11: Optional Fan MOSFET Gate (Digital Out, initialized LOW)
  *         (Z10 & Z12 reserved for FTDI Serial UART!)
  *     - PORT Y (Drive Left + Flywheel A PWM + Gate Servo):
- *         Y07: MG90S Top Gate Servo (RC_PORTY07, +5V PDB rail, 45-deg clamped)
+ *         Y07: MG90S Top Gate Servo (RC_PORTY07, +5V PDB rail, start=2000, open=1400 us)
  *         Y09: Drive Left IN3 (L298N #1)
  *         Y10: Flywheel A ENA PWM (L298N #2, IN1-IN4 hard-wired opposite spin)
  *         Y11: Drive Left IN4 (L298N #1)
@@ -50,8 +50,12 @@
  * FEATURE TOGGLES                                                             *
  ******************************************************************************/
 // Set to 1 if you add the 24-26 kHz Track Wire detector circuit on PORT V-3;
-// set to 0 for track-wire-free optical tower/banner notch detection on V-8.
+// set to 0 for track-wire-free optical tower/banner notch detection.
 #define HAS_TRACK_WIRE          0
+
+// Set to 1 only if a second (Right / V-8) top banner sensor is wired.
+// Currently only the single Left banner sensor (V-4, BANNER_LEFT_AD_PIN) is populated.
+#define HAS_BANNER_RIGHT        0
 
 // Enable only populated floor tape sensors so floating pins never fire events.
 // Currently 2 Front (V-5, V-7) + 2 Rear (W-3, W-5) are wired.
@@ -88,17 +92,18 @@
 #define SHOOTER_LEFT_PWM        PWM_PORTY10
 #define SHOOTER_RIGHT_PWM       PWM_PORTX11
 
-// --- MG90S Top Gate Servo (Y-07) — STRICT 45-DEGREE TRAVEL LIMIT ---
-// Over-rotating beyond 45 deg stalls against the 3D-printed ball chute.
-// Across [1000..2000 us] (~90-100 deg total), 45 deg = ~450 us delta.
+// --- MG90S Top Gate Servo (Y-07) — CALIBRATED START=2000 us -> OPEN=1400 us ---
+// Closed/hold position = 2000 us; Open/feed position = 1400 us (-600 us stroke).
 // All calls to Sluggy_SetFeederServo() are hard-clamped to [GATE_MIN_SAFE_US..GATE_MAX_SAFE_US].
 #define FEEDER_SERVO_PIN        RC_PORTY07
-#define GATE_HOLD_US            1500    /* Closed / holding ball stack */
-#define GATE_MAX_DELTA_US       450     /* Strict 45-degree max stroke */
-#define GATE_FEED_US            (GATE_HOLD_US + GATE_MAX_DELTA_US)  /* 1950 us = 45 deg open */
-#define GATE_WIGGLE_US          (GATE_HOLD_US + 50)                 /* 1550 us (~5 deg) anti-jam */
-#define GATE_MIN_SAFE_US        GATE_HOLD_US
-#define GATE_MAX_SAFE_US        GATE_FEED_US
+#define GATE_HOLD_US            2000    /* Start / closed (holding ball stack) */
+#define GATE_MAX_DELTA_US       600     /* Calibrated stroke: 2000 -> 1400 us */
+#define GATE_FEED_US            (GATE_HOLD_US - GATE_MAX_DELTA_US)  /* 1400 us = open */
+#define GATE_WIGGLE_US          (GATE_HOLD_US - 50)                 /* 1950 us anti-jam */
+#define GATE_MIN_SAFE_US        GATE_FEED_US                        /* 1400 us */
+#define GATE_MAX_SAFE_US        GATE_HOLD_US                        /* 2000 us */
+#define GATE_OPEN_STEP_US_10MS  150     /* Fast soft-start push: 150 us / 10 ms (~40 ms, limits servo surge) */
+#define GATE_CLOSE_STEP_US_10MS 5       /* Backstroke speed: 5 us / 10 ms (~1200 ms slow close) */
 
 // Aliases for compatibility across HSMs and test services
 #define FEEDER_HOLD_PULSE       GATE_HOLD_US
@@ -217,10 +222,33 @@ uint8_t Sluggy_GetLeftShooterTrim(void);
 uint8_t Sluggy_GetRightShooterTrim(void);
 
 /**
- * @brief Commands MG90S gate servo on Y-07, strictly clamped to 45-degree span
- *        [GATE_MIN_SAFE_US..GATE_MAX_SAFE_US].
+ * @brief Sets MG90S gate servo target on Y-07 (ramped cleanly by Sluggy_ServiceFeederServo),
+ *        strictly clamped to [GATE_MIN_SAFE_US..GATE_MAX_SAFE_US].
  */
 void Sluggy_SetFeederServo(uint16_t pulseUs);
+
+/**
+ * @brief Sets MG90S gate servo target for bench calibration, clamped to hardware
+ *        [MINPULSE..MAXPULSE] rather than competition gate limits.
+ */
+void Sluggy_SetFeederServoTargetRaw(uint16_t pulseUs);
+
+/**
+ * @brief Advances the MG90S feeder servo software ramp by one 10 ms tick.
+ */
+void Sluggy_ServiceFeederServo(void);
+
+/**
+ * @brief Sets MG90S open and backstroke ramp speeds (us per 10 ms tick).
+ */
+void Sluggy_SetFeederServoSpeeds(uint16_t openStepUs10ms, uint16_t closeStepUs10ms);
+
+/**
+ * @brief Returns current MG90S open/close step speeds and instantaneous command (us).
+ */
+uint16_t Sluggy_GetFeederOpenStep(void);
+uint16_t Sluggy_GetFeederCloseStep(void);
+uint16_t Sluggy_GetFeederServoCurrentUs(void);
 
 /**
  * @brief Optional fan MOSFET control on Z-11 (1 = ON, 0 = OFF).

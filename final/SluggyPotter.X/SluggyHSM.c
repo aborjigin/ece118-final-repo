@@ -6,17 +6,17 @@
  *
  *   Autonomous Game Loop:
  *     1. OpponentStrikeState (SubOpponentHSM):
- *        Immediately off the center start, performs a 360-deg peak-bisect
- *        lock on the 2 kHz beacon (Z-07 + V-4 ADC) and fires a 3-ball burst.
+ *        Immediately off the center start, spin-locks the 2 kHz beacon
+ *        (Z-07), holds that aim, spins the flywheels, and fires a 3-ball
+ *        burst in place.
  *     2. PerimeterSearchState (SubPerimeterHSM):
  *        Drives to the 80" x 80" outer boundary (escaping the 36" center '+'
  *        cross automatically) and follows Clockwise (CW) so the left-facing
  *        shooter + V-8 banner sensor squarely sweep past every Slime Tower.
  *     3. EngageTowerState (SubTowerHSM):
- *        Triggered by TOWER_BODY_SEEN (when wall-stable & !HAS_TRACK_WIRE) or
- *        TRACK_WIRE_FOUND (when HAS_TRACK_WIRE). Backs up, crawls slowly onto
- *        the dark vertical banner notch, brakes, fires 2 balls, and drives ~18"
- *        past the tower to score at least 2 distinct Slime Towers.
+ *        While searching the perimeter, TOWER_BODY_SEEN or BANNER_FOUND on V-4
+ *        starts the shot immediately. Pose on the tape is not required.
+ *        TRACK_WIRE_FOUND does the same when HAS_TRACK_WIRE. Fires 2 balls.
  *     4. AvoidanceState (SubAvoidanceHSM):
  *        Breaks contact from any bumper collision within COLLISION_WATCHDOG_MS
  *        (3.0 s < 5.0 s rule) via inward-arc bypass.
@@ -39,6 +39,7 @@
  * MODULE #DEFINES                                                             *
  ******************************************************************************/
 #define MATCH_DURATION_MS           120000  /* 2-minute competition round */
+#define STARTUP_SETTLE_MS           300     /* Switch-flip hand-clear delay before scan */
 #define COLLISION_WATCHDOG_MS       3000    /* Well inside 5-second rule */
 #define MAX_AMMO_BALLS              10      /* Serpentine magazine capacity */
 #define MIN_OPPONENT_VOLLEYS        1       /* At least 1 opponent burst (3 balls) */
@@ -46,6 +47,7 @@
 
 typedef enum {
     InitPState,
+    StartupSettleState,
     OpponentStrikeState,
     PerimeterSearchState,
     EngageTowerState,
@@ -55,6 +57,7 @@ typedef enum {
 
 static const char *StateNames[] = {
 	"InitPState",
+	"StartupSettleState",
 	"OpponentStrikeState",
 	"PerimeterSearchState",
 	"EngageTowerState",
@@ -72,6 +75,10 @@ static uint8_t MyPriority;
 static uint8_t opponentVolleys = 0;
 static uint8_t towerVolleys    = 0;
 static uint8_t ballsRemaining  = MAX_AMMO_BALLS;
+static uint8_t avoidFromOpponent = FALSE;
+#ifndef BENCH_TEST_LANE_TOWER
+static uint8_t opponentScanRetried = FALSE;
+#endif
 
 /*******************************************************************************
  * PRIVATE HELPER FUNCTIONS                                                    *
@@ -84,6 +91,16 @@ static uint8_t BothTasksAttempted(void)
            (towerVolleys >= MIN_TOWER_VOLLEYS);
 }
 #endif
+
+static uint8_t TowerEngageAllowed(void)
+{
+#ifdef BENCH_TEST_LANE_TOWER
+    return TRUE;
+#else
+    return (ballsRemaining > 0) &&
+           ((towerVolleys < MIN_TOWER_VOLLEYS) || BothTasksAttempted());
+#endif
+}
 
 static uint8_t HandleBumpInActiveState(uint16_t bumpMask)
 {
@@ -151,9 +168,14 @@ ES_Event RunSluggyHSM(ES_Event ThisEvent)
         switch (CurrentState) {
         case InitPState:
             if (ThisEvent.EventType == ES_INIT) {
-                opponentVolleys = 0;
-                towerVolleys    = 0;
-                ballsRemaining  = MAX_AMMO_BALLS;
+                opponentVolleys   = 0;
+                towerVolleys      = 0;
+                ballsRemaining    = MAX_AMMO_BALLS;
+                avoidFromOpponent = FALSE;
+                SubPerimeter_ResetMatch();
+#ifndef BENCH_TEST_LANE_TOWER
+                opponentScanRetried = FALSE;
+#endif
 
 #ifdef BENCH_TEST_LANE_TOWER
                 // Lane-Keep + Tower test mode skips OpponentStrikeState and runs continuously
@@ -161,16 +183,46 @@ ES_Event RunSluggyHSM(ES_Event ThisEvent)
 #else
                 ES_Timer_InitTimer(MATCH_TIMER, MATCH_DURATION_MS);
 
-                // Start in center with unobstructed 360-deg opponent lock
-                nextState = OpponentStrikeState;
+                // Brief hand-clear delay after power-on before spinning for opponent lock
+                nextState = StartupSettleState;
 #endif
                 makeTransition = TRUE;
                 ThisEvent.EventType = ES_NO_EVENT;
             }
             break;
 
+        case StartupSettleState:
+            switch (ThisEvent.EventType) {
+            case ES_ENTRY:
+                Sluggy_StopMotors();
+                ES_Timer_InitTimer(NAV_TIMER, STARTUP_SETTLE_MS);
+                break;
+
+            case BUMP_PRESSED:
+                // Ignore accidental switch-flip finger bumps while settling
+                ThisEvent.EventType = ES_NO_EVENT;
+                break;
+
+            case ES_TIMEOUT:
+                if (ThisEvent.EventParam == NAV_TIMER) {
+                    nextState = OpponentStrikeState;
+                    makeTransition = TRUE;
+                    ThisEvent.EventType = ES_NO_EVENT;
+                }
+                break;
+
+            case ES_EXIT:
+                ES_Timer_StopTimer(NAV_TIMER);
+                break;
+
+            default:
+                break;
+            }
+            break;
+
         case OpponentStrikeState:
             if (ThisEvent.EventType == ES_ENTRY) {
+                avoidFromOpponent = FALSE;
                 Sluggy_SetLEDs(LED_BANK3, 0x01);
                 InitSubOpponentHSM();
             } else {
@@ -178,6 +230,7 @@ ES_Event RunSluggyHSM(ES_Event ThisEvent)
 
                 switch (ThisEvent.EventType) {
                 case BUMP_PRESSED:
+                    avoidFromOpponent = TRUE;
                     SubAvoidance_SetTrigger(AVOID_REASON_BUMP, ThisEvent.EventParam);
                     nextState = AvoidanceState;
                     makeTransition = TRUE;
@@ -212,6 +265,8 @@ ES_Event RunSluggyHSM(ES_Event ThisEvent)
                     break;
 
                 case ES_EXIT:
+                    ES_Timer_StopTimer(NAV_TIMER);
+                    ES_Timer_StopTimer(LAUNCHER_TIMER);
                     Sluggy_SetLauncherPower(0);
                     Sluggy_SetFeederServo(GATE_HOLD_US);
                     Sluggy_StopMotors();
@@ -242,18 +297,19 @@ ES_Event RunSluggyHSM(ES_Event ThisEvent)
 #if !HAS_TRACK_WIRE
                 case TOWER_BODY_SEEN:
                 case BANNER_FOUND:
-#ifdef BENCH_TEST_LANE_TOWER
-                    if (SubPerimeter_IsWallStable()) {
+                    // Any perimeter sub-state. A turn used to hold the pose gate
+                    // closed and drive past the tower.
+                    if (TowerEngageAllowed()) {
+                        SubTower_NotifyFromCorner(TRUE);
                         nextState = EngageTowerState;
                         makeTransition = TRUE;
+                    } else if (ThisEvent.EventType == TOWER_BODY_SEEN) {
+                        BannerChecker_ResetTowerLatch();
                     }
-#else
-                    if (SubPerimeter_IsWallStable() && (ballsRemaining > 0) &&
-                        ((towerVolleys < MIN_TOWER_VOLLEYS) || BothTasksAttempted())) {
-                        nextState = EngageTowerState;
-                        makeTransition = TRUE;
-                    }
-#endif
+                    ThisEvent.EventType = ES_NO_EVENT;
+                    break;
+
+                case BANNER_LOST:
                     ThisEvent.EventType = ES_NO_EVENT;
                     break;
 #else
@@ -273,6 +329,8 @@ ES_Event RunSluggyHSM(ES_Event ThisEvent)
 #endif
 
                 case ES_EXIT:
+                    ES_Timer_StopTimer(NAV_TIMER);
+                    ES_Timer_StopTimer(TAPE_LOST_TIMER);
                     Sluggy_StopMotors();
                     break;
 
@@ -322,6 +380,7 @@ ES_Event RunSluggyHSM(ES_Event ThisEvent)
                     printf("[%lu ms] TEST VOLLEY_COMPLETE (towers=%u) -> PerimeterSearchState\r\n",
                             (unsigned long)ES_Timer_GetTime(),
                             (unsigned int)towerVolleys);
+                    SubPerimeter_NotifyFromWall(SubTower_IsFrontOutside());
                     nextState = PerimeterSearchState;
 #else
                     if (ballsRemaining == 0) {
@@ -329,6 +388,7 @@ ES_Event RunSluggyHSM(ES_Event ThisEvent)
                     } else if (opponentVolleys == 0) {
                         nextState = OpponentStrikeState;
                     } else {
+                        SubPerimeter_NotifyFromWall(SubTower_IsFrontOutside());
                         nextState = PerimeterSearchState;
                     }
 #endif
@@ -338,6 +398,7 @@ ES_Event RunSluggyHSM(ES_Event ThisEvent)
 
                 case ES_TIMEOUT:
                     if (ThisEvent.EventParam == NAV_TIMER) {
+                        SubPerimeter_NotifyFromWall(SubTower_IsFrontOutside());
                         nextState = PerimeterSearchState;
                         makeTransition = TRUE;
                         ThisEvent.EventType = ES_NO_EVENT;
@@ -345,6 +406,9 @@ ES_Event RunSluggyHSM(ES_Event ThisEvent)
                     break;
 
                 case ES_EXIT:
+                    ES_Timer_StopTimer(NAV_TIMER);
+                    ES_Timer_StopTimer(LAUNCHER_TIMER);
+                    ES_Timer_StopTimer(TOWER_COOLDOWN_TIMER);
                     Sluggy_SetLauncherPower(0);
                     Sluggy_SetFeederServo(GATE_HOLD_US);
                     Sluggy_StopMotors();
@@ -377,7 +441,19 @@ ES_Event RunSluggyHSM(ES_Event ThisEvent)
                 case ES_TIMEOUT:
                     if ((ThisEvent.EventParam == NAV_TIMER) ||
                         (ThisEvent.EventParam == COLLISION_TIMER)) {
+#ifndef BENCH_TEST_LANE_TOWER
+                        if (avoidFromOpponent && (opponentVolleys == 0) &&
+                            !opponentScanRetried && (ballsRemaining > 0)) {
+                            opponentScanRetried = TRUE;
+                            nextState = OpponentStrikeState;
+                        } else {
+                            nextState = PerimeterSearchState;
+                        }
+                        avoidFromOpponent = FALSE;
+#else
+                        avoidFromOpponent = FALSE;
                         nextState = PerimeterSearchState;
+#endif
                         makeTransition = TRUE;
                         ThisEvent.EventType = ES_NO_EVENT;
                     }
@@ -385,12 +461,14 @@ ES_Event RunSluggyHSM(ES_Event ThisEvent)
 
                 case TAPE_DETECTED:
                     // Bubbled up from Avoid_ArcBypass when front hits perimeter tape
+                    avoidFromOpponent = FALSE;
                     nextState = PerimeterSearchState;
                     makeTransition = TRUE;
                     ThisEvent.EventType = ES_NO_EVENT;
                     break;
 
                 case ES_EXIT:
+                    ES_Timer_StopTimer(NAV_TIMER);
                     ES_Timer_StopTimer(COLLISION_TIMER);
                     Sluggy_StopMotors();
                     break;

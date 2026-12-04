@@ -10,10 +10,24 @@
 #ifndef SUB_TOWER_HSM_H
 #define SUB_TOWER_HSM_H
 
+#include <stdint.h>
 #include "ES_Configure.h"
 #include "ES_Events.h"
 
 uint8_t InitSubTowerHSM(void);
 ES_Event RunSubTowerHSM(ES_Event ThisEvent);
+
+/**
+ * @brief Returns TRUE if the front-left floor sensor was outside the perimeter
+ *        tape when SubTowerHSM finished or aborted.
+ */
+uint8_t SubTower_IsFrontOutside(void);
+
+/**
+ * @brief Next InitSubTowerHSM() was requested during a perimeter corner turn.
+ *        fireNow starts at the shot; otherwise the crawl begins without treating
+ *        the mid-turn tape sample as an immediate abort.
+ */
+void SubTower_NotifyFromCorner(uint8_t fireNow);
 
 #endif /* SUB_TOWER_HSM_H */

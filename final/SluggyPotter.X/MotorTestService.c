@@ -20,7 +20,7 @@
  * MODULE #DEFINES                                                             *
  ******************************************************************************/
 #define KEY_POLL_PERIOD_MS      50      /* Check serial input every 50 ms */
-#define SERVO_SWEEP_PERIOD_MS   800     /* Toggle servo every 800 ms in sweep */
+#define SERVO_SWEEP_PERIOD_MS   2200    /* Toggle servo every 2.2 s (600 ms open + 1200 ms slow backstroke + dwell) */
 #define SERVO_NUDGE_US          50      /* Safe 50 us (~5 deg) calibration step */
 
 typedef struct {
@@ -210,17 +210,23 @@ ES_Event RunMotorTestService(ES_Event ThisEvent)
                         printf("\r\n>>> 's': STOPPED Drive & Flywheel motors.\r\n");
                     }
                 } else if ((c == 'r') || (c == 'R')) {
+                    uint16_t distHold;
+                    uint16_t distFeed;
                     uint16_t nextPulse;
                     servoSweeping = FALSE;
                     ES_Timer_StopTimer(SERVO_SWEEP_TIMER);
-                    nextPulse = (servoPulseUs < ((GATE_HOLD_US + GATE_FEED_US) / 2U))
-                                ? GATE_FEED_US : GATE_HOLD_US;
-                    CommandServo(nextPulse, "toggle 'r' 45-deg");
+                    distHold = (servoPulseUs >= GATE_HOLD_US)
+                               ? (servoPulseUs - GATE_HOLD_US) : (GATE_HOLD_US - servoPulseUs);
+                    distFeed = (servoPulseUs >= GATE_FEED_US)
+                               ? (servoPulseUs - GATE_FEED_US) : (GATE_FEED_US - servoPulseUs);
+                    nextPulse = (distHold <= distFeed) ? GATE_FEED_US : GATE_HOLD_US;
+                    CommandServo(nextPulse, "toggle 'r'");
                 } else if ((c == 'w') || (c == 'W')) {
                     if (!servoSweeping) {
                         servoSweeping = TRUE;
-                        printf("\r\n>>> 'w': STARTING MG90S 45-deg sweep (%u <-> %u us)...\r\n",
-                                (unsigned int)GATE_HOLD_US, (unsigned int)GATE_FEED_US);
+                        printf("\r\n>>> 'w': STARTING MG90S sweep (%u <-> %u us every %u ms)...\r\n",
+                                (unsigned int)GATE_HOLD_US, (unsigned int)GATE_FEED_US,
+                                (unsigned int)SERVO_SWEEP_PERIOD_MS);
                         CommandServo(GATE_FEED_US, "sweep");
                         ES_Timer_InitTimer(SERVO_SWEEP_TIMER, SERVO_SWEEP_PERIOD_MS);
                     } else {
@@ -246,6 +252,12 @@ ES_Event RunMotorTestService(ES_Event ThisEvent)
                             (unsigned int)GATE_HOLD_US);
                 }
             }
+            {
+                uint8_t stepTick;
+                for (stepTick = 0U; stepTick < 5U; stepTick++) {
+                    Sluggy_ServiceFeederServo();
+                }
+            }
             ES_Timer_InitTimer(MOTOR_KEY_TIMER, KEY_POLL_PERIOD_MS);
         } else if (ThisEvent.EventParam == MOTOR_STEP_TIMER) {
             if (isRunning) {
@@ -254,8 +266,11 @@ ES_Event RunMotorTestService(ES_Event ThisEvent)
             }
         } else if (ThisEvent.EventParam == SERVO_SWEEP_TIMER) {
             if (servoSweeping) {
-                uint16_t nextPulse = (servoPulseUs < ((GATE_HOLD_US + GATE_FEED_US) / 2U))
-                                     ? GATE_FEED_US : GATE_HOLD_US;
+                uint16_t distHold = (servoPulseUs >= GATE_HOLD_US)
+                                    ? (servoPulseUs - GATE_HOLD_US) : (GATE_HOLD_US - servoPulseUs);
+                uint16_t distFeed = (servoPulseUs >= GATE_FEED_US)
+                                    ? (servoPulseUs - GATE_FEED_US) : (GATE_FEED_US - servoPulseUs);
+                uint16_t nextPulse = (distHold <= distFeed) ? GATE_FEED_US : GATE_HOLD_US;
                 CommandServo(nextPulse, "sweep");
                 ES_Timer_InitTimer(SERVO_SWEEP_TIMER, SERVO_SWEEP_PERIOD_MS);
             }

@@ -20,14 +20,14 @@
 /*******************************************************************************
  * MODULE #DEFINES                                                             *
  ******************************************************************************/
-#define AVOID_DRIVE_SPEED       60      /* Back/forward breakaway speed (%) */
-#define AVOID_PIVOT_SPEED       55      /* Inward Right pivot speed (%) */
-#define AVOID_ARC_SPEED         55      /* Forward bypass speed (%) */
+#define AVOID_DRIVE_SPEED       76      /* Back/forward breakaway speed (%) */
+#define AVOID_PIVOT_SPEED       70      /* Inward Right pivot speed (%) */
+#define AVOID_ARC_SPEED         64      /* Forward bypass speed (%) */
 
-#define AVOID_FRONT_BACK_MS     400     /* Reverse duration after front bump */
-#define AVOID_REAR_FWD_MS       350     /* Forward duration after rear bump */
-#define AVOID_PIVOT_INWARD_MS   380     /* Pivot inward toward arena center */
-#define AVOID_ARC_BYPASS_MS     600     /* Clear obstacle before rejoining wall */
+#define AVOID_FRONT_BACK_MS     300     /* Reverse duration after front bump */
+#define AVOID_REAR_FWD_MS       280     /* Forward duration after rear bump */
+#define AVOID_PIVOT_INWARD_MS   290     /* Pivot inward toward arena center */
+#define AVOID_ARC_BYPASS_MS     480     /* Clear obstacle before rejoining wall */
 
 typedef enum {
     InitPSubState,

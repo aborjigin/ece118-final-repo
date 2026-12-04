@@ -20,7 +20,7 @@
  ******************************************************************************/
 #define SENSOR_POLL_PERIOD_MS       10  /* 100 Hz polling rate */
 #define BUMP_DEBOUNCE_SAMPLES       3   /* 30 ms stable window for bumpers */
-#define BEACON_DEBOUNCE_SAMPLES     2   /* 20 ms stable window for Z-07 beacon */
+#define BEACON_DEBOUNCE_SAMPLES     4   /* 40 ms stable window for Z-07 beacon */
 
 /*******************************************************************************
  * PRIVATE MODULE VARIABLES                                                    *
@@ -136,6 +136,9 @@ ES_Event RunSensorService(ES_Event ThisEvent)
                 lastRawBeacon = rawBeacon;
                 beaconStableCount = 0;
             }
+
+            // 3. Step MG90S feeder servo software ramp every 10 ms tick
+            Sluggy_ServiceFeederServo();
 
             // Restart periodic 10 ms sensor timer
             ES_Timer_InitTimer(SENSOR_POLL_TIMER, SENSOR_POLL_PERIOD_MS);

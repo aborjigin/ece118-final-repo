@@ -4,11 +4,11 @@
  *   Atomic, hysteresis-protected event checkers for Sluggy Potter:
  *     - CheckTapeSensors()   : Evaluates populated floor tape sensors
  *                              (TAPE_ENABLED_MASK = FL, FR, RL, RR) on V/W.
- *     - CheckBannerAndTower(): Dual-contrast V-4 (Left) + V-8 (Right) detector
- *                              distinguishing empty open air from reflective
+ *     - CheckBannerAndTower(): Dual-contrast Left top banner sensor (V-4, BANNER_LEFT_AD_PIN)
+ *                              only — distinguishes empty open air from reflective
  *                              Slime Tower body (TOWER_BODY_SEEN) and the dark
  *                              vertical banner notch (BANNER_FOUND / BANNER_LOST
- *                              with 2-bit bitmask param: bit0=V4, bit1=V8).
+ *                              with EventParam = BANNER_LEFT_MASK or 0).
  *     - CheckTrackWire()     : Optional V-3 track wire detector (HAS_TRACK_WIRE).
  *
  *   Note: 4x Bumpers (X-07..X-10) and Z-07 Digital Beacon are debounced in
@@ -17,6 +17,7 @@
 
 #include "ES_Configure.h"
 #include "ES_Events.h"
+#include "ES_Timers.h"
 #include "BOARD.h"
 #include "AD.h"
 #include "serial.h"
@@ -52,9 +53,17 @@ static const TapeChannelDesc_t TapeChannels[] = {
     { TAPE_RR_MASK, TAPE_RR_AD_PIN },
 };
 
-static uint8_t cachedTapeMask   = 0x00;
-static uint8_t cachedBannerMask = 0x00;
-static uint8_t inTowerSurface   = FALSE;
+#define TOWER_BRIGHT_MIN_MS     35U
+#define BANNER_DARK_MIN_MS      20U
+
+static uint8_t  cachedTapeMask   = 0x00;
+static uint8_t  cachedBannerMask = 0x00;
+static uint8_t  inTowerSurface   = FALSE;
+static uint8_t  sawBrightOnTower = FALSE;
+static uint8_t  brightTiming     = FALSE;
+static uint32_t brightStartMs    = 0;
+static uint8_t  darkTiming       = FALSE;
+static uint32_t darkStartMs      = 0;
 
 /*******************************************************************************
  * PRIVATE HELPER FUNCTIONS                                                    *
@@ -87,6 +96,15 @@ static uint8_t IsTowerBright(uint16_t val)
 #endif
 }
 
+static uint8_t IsTowerBrightStay(uint16_t val)
+{
+#if BANNER_DARK_IS_HIGH
+    return (val <= TOWER_BRIGHT_EXIT_THRESH);
+#else
+    return (val >= TOWER_BRIGHT_EXIT_THRESH);
+#endif
+}
+
 static uint8_t IsBannerDarkEnter(uint16_t val)
 {
 #if BANNER_DARK_IS_HIGH
@@ -105,16 +123,6 @@ static uint8_t IsBannerDarkExit(uint16_t val)
 #endif
 }
 
-static uint8_t UpdateBannerBit(uint16_t val, uint8_t wasDark)
-{
-    if (!wasDark && IsBannerDarkEnter(val)) {
-        return 1;
-    } else if (wasDark && IsBannerDarkExit(val)) {
-        return 0;
-    }
-    return wasDark;
-}
-
 /*******************************************************************************
  * PUBLIC EVENT CHECKERS                                                       *
  ******************************************************************************/
@@ -127,6 +135,9 @@ uint8_t Sluggy_GetCachedTapeMask(void)
 void BannerChecker_ResetTowerLatch(void)
 {
     inTowerSurface   = FALSE;
+    sawBrightOnTower = FALSE;
+    brightTiming     = FALSE;
+    darkTiming       = FALSE;
     cachedBannerMask = 0x00;
 }
 
@@ -143,18 +154,13 @@ uint8_t Sluggy_IsBannerActive(void)
 void BannerChecker_EnableEdgeScanMode(uint8_t enable)
 {
     if (enable != 0) {
-        uint16_t leftVal  = Sluggy_ReadBannerLeft();
-        uint16_t rightVal = Sluggy_ReadBannerRight();
-        uint8_t  newMask  = 0x00;
+        uint16_t leftVal = Sluggy_ReadBannerLeft();
 
-        inTowerSurface = TRUE;
-        if (UpdateBannerBit(leftVal, (cachedBannerMask & BANNER_LEFT_MASK) != 0)) {
-            newMask |= BANNER_LEFT_MASK;
-        }
-        if (UpdateBannerBit(rightVal, (cachedBannerMask & BANNER_RIGHT_MASK) != 0)) {
-            newMask |= BANNER_RIGHT_MASK;
-        }
-        cachedBannerMask = newMask;
+        inTowerSurface   = TRUE;
+        brightTiming     = FALSE;
+        darkTiming       = FALSE;
+        cachedBannerMask = 0x00;
+        sawBrightOnTower = IsTowerBrightStay(leftVal) ? TRUE : FALSE;
     } else {
         BannerChecker_ResetTowerLatch();
     }
@@ -195,33 +201,60 @@ uint8_t CheckTapeSensors(void)
 uint8_t CheckBannerAndTower(void)
 {
     ES_Event thisEvent;
-    uint8_t returnVal  = FALSE;
+    uint8_t  returnVal = FALSE;
     uint16_t leftVal   = Sluggy_ReadBannerLeft();
-    uint16_t rightVal  = Sluggy_ReadBannerRight();
+    uint32_t nowMs     = ES_Timer_GetTime();
 
     if (!inTowerSurface) {
-        // Waiting for either top sensor (V-4 or V-8) to enter reflective tower face
-        if (IsTowerBright(leftVal) || IsTowerBright(rightVal)) {
-            inTowerSurface   = TRUE;
-            cachedBannerMask = 0x00;
-            thisEvent.EventType  = TOWER_BODY_SEEN;
-            thisEvent.EventParam = (leftVal <= rightVal) ? leftVal : rightVal;
-            returnVal = TRUE;
+        // Wait for Left top banner sensor (V-4) to hold reflective tower face
+        if (IsTowerBright(leftVal)) {
+            if (!brightTiming) {
+                brightTiming  = TRUE;
+                brightStartMs = nowMs;
+            } else if ((nowMs - brightStartMs) >= TOWER_BRIGHT_MIN_MS) {
+                inTowerSurface       = TRUE;
+                sawBrightOnTower     = TRUE;
+                brightTiming         = FALSE;
+                darkTiming           = FALSE;
+                cachedBannerMask     = 0x00;
+                thisEvent.EventType  = TOWER_BODY_SEEN;
+                thisEvent.EventParam = leftVal;
+                returnVal = TRUE;
+            }
+        } else if (!IsTowerBrightStay(leftVal)) {
+            brightTiming = FALSE;
         }
     } else {
-        uint8_t newMask = 0x00;
-        if (UpdateBannerBit(leftVal, (cachedBannerMask & BANNER_LEFT_MASK) != 0)) {
-            newMask |= BANNER_LEFT_MASK;
-        }
-        if (UpdateBannerBit(rightVal, (cachedBannerMask & BANNER_RIGHT_MASK) != 0)) {
-            newMask |= BANNER_RIGHT_MASK;
-        }
-
-        if (newMask != cachedBannerMask) {
-            cachedBannerMask     = newMask;
-            thisEvent.EventType  = (newMask != 0) ? BANNER_FOUND : BANNER_LOST;
-            thisEvent.EventParam = newMask;
-            returnVal = TRUE;
+        if (IsTowerBrightStay(leftVal)) {
+            sawBrightOnTower = TRUE;
+            darkTiming       = FALSE;
+            if ((cachedBannerMask != 0) && IsBannerDarkExit(leftVal)) {
+                cachedBannerMask     = 0x00;
+                thisEvent.EventType  = BANNER_LOST;
+                thisEvent.EventParam = 0;
+                returnVal = TRUE;
+            }
+        } else if (sawBrightOnTower && IsBannerDarkEnter(leftVal)) {
+            if (cachedBannerMask == 0) {
+                if (!darkTiming) {
+                    darkTiming  = TRUE;
+                    darkStartMs = nowMs;
+                } else if ((nowMs - darkStartMs) >= BANNER_DARK_MIN_MS) {
+                    darkTiming           = FALSE;
+                    cachedBannerMask     = BANNER_LEFT_MASK;
+                    thisEvent.EventType  = BANNER_FOUND;
+                    thisEvent.EventParam = BANNER_LEFT_MASK;
+                    returnVal = TRUE;
+                }
+            }
+        } else {
+            darkTiming = FALSE;
+            if ((cachedBannerMask != 0) && IsBannerDarkExit(leftVal)) {
+                cachedBannerMask     = 0x00;
+                thisEvent.EventType  = BANNER_LOST;
+                thisEvent.EventParam = 0;
+                returnVal = TRUE;
+            }
         }
     }
 
@@ -289,6 +322,7 @@ void main(void)
 {
     int i;
     BOARD_Init();
+    ES_Timer_Init();
     Sluggy_Init();
 
     printf("\r\nSluggy EventChecker Test Harness (%s)\r\n", __FILE__);

@@ -27,7 +27,11 @@ static void WaitMs(unsigned int ms)
 
 void BannerAdcTest_Run(void)
 {
+#if HAS_BANNER_RIGHT
     AD_AddPins(BANNER_LEFT_AD_PIN | BANNER_RIGHT_AD_PIN);
+#else
+    AD_AddPins(BANNER_LEFT_AD_PIN);
+#endif
 
     printf("\r\nBanner ADC test. V-4 left, V-8 right. Low count = bright, high count = dark.\r\n");
     printf("Record open air, white tower face, and black stripe, each at the real distance.\r\n");
@@ -40,7 +44,12 @@ void BannerAdcTest_Run(void)
     for (;;) {
         printf("V4=%4u  V8=%4u\r\n",
                 (unsigned int)AD_ReadADPin(BANNER_LEFT_AD_PIN),
-                (unsigned int)AD_ReadADPin(BANNER_RIGHT_AD_PIN));
+#if HAS_BANNER_RIGHT
+                (unsigned int)AD_ReadADPin(BANNER_RIGHT_AD_PIN)
+#else
+                0U
+#endif
+                );
         WaitMs(BANNER_PRINT_MS);
     }
 }

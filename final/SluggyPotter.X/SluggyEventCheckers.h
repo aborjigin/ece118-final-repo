@@ -4,7 +4,7 @@
  *   Public prototypes for the atomic, hysteresis-protected Event Checkers
  *   polled by the ES_Framework main loop:
  *     - Floor Black-Tape Sensors (TAPE_ENABLED_MASK on PORT_V & PORT_W)
- *     - Dual Top Banner Optical Sensors (V-4 Left + V-8 Right)
+ *     - Single Top Left Banner Optical Sensor (V-4)
  *     - Optional 24-26 kHz Track Wire Detector (V-3 when HAS_TRACK_WIRE = 1)
  ****************************************************************************/
 
@@ -25,31 +25,31 @@ uint8_t CheckTapeSensors(void);
 uint8_t Sluggy_GetCachedTapeMask(void);
 
 /**
- * @brief Two-stage optical hysteresis detector on V-4 (Left) & V-8 (Right):
+ * @brief Two-stage optical hysteresis + persistence detector on Left sensor V-4:
  *        - Detects reflective Slime Tower surface -> TOWER_BODY_SEEN
  *        - Detects dark vertical banner notch on tower -> BANNER_FOUND / BANNER_LOST
- *          with EventParam = 2-bit mask (bit0=V4 Left, bit1=V8 Right).
+ *          with EventParam = BANNER_LEFT_MASK (bit0=V4 Left) or 0.
  */
 uint8_t CheckBannerAndTower(void);
 
 /**
- * @brief Resets the V-4/V-8 tower/banner surface latch between passes or towers.
+ * @brief Resets the V-4 tower/banner surface latch between passes or towers.
  */
 void BannerChecker_ResetTowerLatch(void);
 
 /**
- * @brief Returns latest 2-bit dark-banner mask (bit0=V4 Left, bit1=V8 Right).
+ * @brief Returns latest banner mask (bit0=V4 Left).
  */
 uint8_t Sluggy_GetCachedBannerMask(void);
 
 /**
- * @brief Returns TRUE if either V-4 or V-8 is inside the dark banner notch latch.
+ * @brief Returns TRUE if V-4 is inside the dark banner notch latch.
  */
 uint8_t Sluggy_IsBannerActive(void);
 
 /**
- * @brief Enables/disables edge-scan mode on V-4/V-8 so CheckBannerAndTower() keeps
- *        inTowerSurface latched TRUE across forward & reverse centering passes.
+ * @brief Enables/disables edge-scan mode on V-4 so CheckBannerAndTower() keeps
+ *        inTowerSurface latched TRUE while crawling onto the tower banner.
  */
 void BannerChecker_EnableEdgeScanMode(uint8_t enable);
 
