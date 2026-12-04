@@ -263,12 +263,6 @@ void SubPerimeter_ResetMatch(void)
     enterWasOutside  = FALSE;
 }
 
-uint8_t SubPerimeter_IsOnPerimeterTape(void)
-{
-    return (CurrentState == Perim_FollowTapeCW) &&
-           ((Sluggy_GetCachedTapeMask() & TAPE_ENABLED_MASK) != 0);
-}
-
 uint8_t InitSubPerimeterHSM(void)
 {
     ES_Event returnEvent;

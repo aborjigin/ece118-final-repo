@@ -18,12 +18,6 @@ uint8_t InitSubPerimeterHSM(void);
 ES_Event RunSubPerimeterHSM(ES_Event ThisEvent);
 
 /**
- * @brief TRUE while following the perimeter and at least one tape sensor is
- *        on the black tape. Open-floor driving does not count.
- */
-uint8_t SubPerimeter_IsOnPerimeterTape(void);
-
-/**
  * @brief Hints to the next InitSubPerimeterHSM() that control is returning from
  *        wall-adjacent SubTowerHSM (not from the open arena interior), and whether
  *        FL was already outside the perimeter tape.

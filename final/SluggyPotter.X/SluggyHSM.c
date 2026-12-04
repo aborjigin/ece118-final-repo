@@ -15,8 +15,8 @@
  *        cross automatically) and follows Clockwise (CW) so the left-facing
  *        shooter + V-8 banner sensor squarely sweep past every Slime Tower.
  *     3. EngageTowerState (SubTowerHSM):
- *        While following the perimeter tape, TOWER_BODY_SEEN or BANNER_FOUND
- *        on V-4 starts the shot. Detections off the tape are ignored.
+ *        While searching the perimeter, TOWER_BODY_SEEN or BANNER_FOUND on V-4
+ *        starts the shot from any of those states, on or off the tape.
  *        TRACK_WIRE_FOUND does the same when HAS_TRACK_WIRE. Fires 2 balls.
  *     4. AvoidanceState (SubAvoidanceHSM):
  *        Breaks contact from any bumper collision within COLLISION_WATCHDOG_MS
@@ -287,8 +287,8 @@ ES_Event RunSluggyHSM(ES_Event ThisEvent)
 #if !HAS_TRACK_WIRE
                 case TOWER_BODY_SEEN:
                 case BANNER_FOUND:
-                    // Only while a tape sensor is on the perimeter line.
-                    if (TowerEngageAllowed() && SubPerimeter_IsOnPerimeterTape()) {
+                    // Any perimeter state, including off the tape.
+                    if (TowerEngageAllowed()) {
                         SubTower_NotifyFromCorner(TRUE);
                         nextState = EngageTowerState;
                         makeTransition = TRUE;
