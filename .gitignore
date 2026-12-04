@@ -1,1 +1,3 @@
 .DS_Store
+/component_test.X/dist/
+/component_test.X/build/
