@@ -24,4 +24,17 @@ ES_Event RunSubPerimeterHSM(ES_Event ThisEvent);
  */
 uint8_t SubPerimeter_IsWallStable(void);
 
+/**
+ * @brief Hints to the next InitSubPerimeterHSM() that control is returning from
+ *        wall-adjacent SubTowerHSM (not from the open arena interior), and whether
+ *        FL was already outside the perimeter tape.
+ */
+void SubPerimeter_NotifyFromWall(uint8_t wasOutsideTape);
+
+/**
+ * @brief Resets persistent outer-perimeter confirmation state at the start
+ *        of a match (preserved across EngageTower / Avoidance re-entries).
+ */
+void SubPerimeter_ResetMatch(void);
+
 #endif /* SUB_PERIMETER_HSM_H */

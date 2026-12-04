@@ -20,7 +20,7 @@
  ******************************************************************************/
 #define SENSOR_POLL_PERIOD_MS       10  /* 100 Hz polling rate */
 #define BUMP_DEBOUNCE_SAMPLES       3   /* 30 ms stable window for bumpers */
-#define BEACON_DEBOUNCE_SAMPLES     2   /* 20 ms stable window for Z-07 beacon */
+#define BEACON_DEBOUNCE_SAMPLES     4   /* 40 ms stable window for Z-07 beacon */
 
 /*******************************************************************************
  * PRIVATE MODULE VARIABLES                                                    *

@@ -59,7 +59,10 @@ static uint16_t PercentToScaledDuty(uint8_t percent, uint8_t scalePct)
 
 void Sluggy_Init(void)
 {
-    unsigned int adPins = BANNER_LEFT_AD_PIN | BANNER_RIGHT_AD_PIN;
+    unsigned int adPins = BANNER_LEFT_AD_PIN;
+#if HAS_BANNER_RIGHT
+    adPins |= BANNER_RIGHT_AD_PIN;
+#endif
 
 #if (TAPE_ENABLED_MASK & TAPE_FL_MASK)
     adPins |= TAPE_FL_AD_PIN;
@@ -343,7 +346,11 @@ uint16_t Sluggy_ReadBannerLeft(void)
 
 uint16_t Sluggy_ReadBannerRight(void)
 {
+#if HAS_BANNER_RIGHT
     return (uint16_t)AD_ReadADPin(BANNER_RIGHT_AD_PIN);
+#else
+    return 0;
+#endif
 }
 
 uint16_t Sluggy_ReadTrackWire(void)

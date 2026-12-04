@@ -10,10 +10,17 @@
 #ifndef SUB_TOWER_HSM_H
 #define SUB_TOWER_HSM_H
 
+#include <stdint.h>
 #include "ES_Configure.h"
 #include "ES_Events.h"
 
 uint8_t InitSubTowerHSM(void);
 ES_Event RunSubTowerHSM(ES_Event ThisEvent);
+
+/**
+ * @brief Returns TRUE if the front-left floor sensor was outside the perimeter
+ *        tape when SubTowerHSM finished or aborted.
+ */
+uint8_t SubTower_IsFrontOutside(void);
 
 #endif /* SUB_TOWER_HSM_H */

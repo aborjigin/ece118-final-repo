@@ -50,8 +50,12 @@
  * FEATURE TOGGLES                                                             *
  ******************************************************************************/
 // Set to 1 if you add the 24-26 kHz Track Wire detector circuit on PORT V-3;
-// set to 0 for track-wire-free optical tower/banner notch detection on V-8.
+// set to 0 for track-wire-free optical tower/banner notch detection.
 #define HAS_TRACK_WIRE          0
+
+// Set to 1 only if a second (Right / V-8) top banner sensor is wired.
+// Currently only the single Left banner sensor (V-4, BANNER_LEFT_AD_PIN) is populated.
+#define HAS_BANNER_RIGHT        0
 
 // Enable only populated floor tape sensors so floating pins never fire events.
 // Currently 2 Front (V-5, V-7) + 2 Rear (W-3, W-5) are wired.
@@ -98,7 +102,7 @@
 #define GATE_WIGGLE_US          (GATE_HOLD_US - 50)                 /* 1950 us anti-jam */
 #define GATE_MIN_SAFE_US        GATE_FEED_US                        /* 1400 us */
 #define GATE_MAX_SAFE_US        GATE_HOLD_US                        /* 2000 us */
-#define GATE_OPEN_STEP_US_10MS  1000    /* Open speed: 1000 us / 10 ms (full MG90S speed, ~120 ms) */
+#define GATE_OPEN_STEP_US_10MS  150     /* Fast soft-start push: 150 us / 10 ms (~40 ms, limits servo surge) */
 #define GATE_CLOSE_STEP_US_10MS 5       /* Backstroke speed: 5 us / 10 ms (~1200 ms slow close) */
 
 // Aliases for compatibility across HSMs and test services
