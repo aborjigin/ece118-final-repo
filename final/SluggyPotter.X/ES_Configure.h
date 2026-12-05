@@ -173,7 +173,7 @@ static const char *EventNames[] = {
 #define TIMER2_RESP_FUNC  PostSluggyHSM
 #define TIMER3_RESP_FUNC  PostSluggyHSM
 #define TIMER4_RESP_FUNC  PostSluggyHSM
-#define TIMER5_RESP_FUNC  PostSluggyHSM
+#define TIMER5_RESP_FUNC  TIMER_UNUSED
 #define TIMER6_RESP_FUNC  PostSluggyHSM
 #define TIMER7_RESP_FUNC  PostSluggyHSM
 #define TIMER8_RESP_FUNC  TIMER_UNUSED
@@ -197,14 +197,13 @@ static const char *EventNames[] = {
 #define LAUNCHER_TIMER        2  /* Flywheel spin-up & 45-deg gate timing */
 #define COLLISION_TIMER       3  /* Watchdog to ensure contact broken < 5 s */
 #define MATCH_TIMER           4  /* 2-minute (120,000 ms) competition round timer */
-#define TAPE_LOST_TIMER       5  /* Perimeter tape reacquisition timeout */
 #define BEACON_SAMPLE_TIMER   6  /* Spare/unused (Z-07 digital-only beacon mode) */
 #define TOWER_COOLDOWN_TIMER  7  /* Leave-zone timer to avoid re-shooting same tower */
 #define TEST_DASHBOARD_TIMER  7  /* Periodic 1000 ms dashboard when COMPETITION_MODE is off */
 #define MOTOR_KEY_TIMER       8  /* Periodic 50 ms serial key poll for MotorTestService */
 #define MOTOR_STEP_TIMER      9  /* Step duration timer for MotorTestService */
 #define SERVO_SWEEP_TIMER    10  /* Auto-sweep timer for MG90S servo test */
-#define PERIM_STEER_TIMER    11  /* Periodic perimeter steering update */
+#define PERIM_STEER_TIMER    11  /* Periodic perimeter navigation update */
 
 /****************************************************************************/
 // Maximum and active number of services (up to 8 supported)

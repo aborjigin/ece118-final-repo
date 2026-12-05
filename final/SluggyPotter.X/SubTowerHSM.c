@@ -1,10 +1,10 @@
 /****************************************************************************
  * File:   SubTowerHSM.c
  * Description:
- *   Single-Sensor (R = V-8) Slime Tower Engagement Sub-HSM:
+ *   Single-Sensor (V-4) Slime Tower Engagement Sub-HSM:
  *     1. Tower_CrawlFindBanner: Pre-spins flywheels (TOWER_SHOOTER_PWM) and
  *                               crawls CW at 35% holding max left overhang
- *                               until R top banner sensor (V-8) sees the dark
+ *                               until the left banner sensor sees the dark
  *                               vertical stripe (BANNER_FOUND).
  *     2. Tower_SpinUp:          Stops motors and settles dual flywheels for
  *                               550 ms before opening the feeder gate.
@@ -121,7 +121,8 @@ ES_Event RunSubTowerHSM(ES_Event ThisEvent)
             uint8_t initMask  = Sluggy_GetCachedTapeMask();
             shotsInVolley     = 0;
             towerFrontOutside = ((initMask & TAPE_FL_MASK) == 0);
-            nextState         = Tower_CrawlFindBanner;
+            // The perimeter may already have received the stripe event.
+            nextState = Sluggy_GetCachedBannerMask() ? Tower_SpinUp : Tower_CrawlFindBanner;
             makeTransition    = TRUE;
             ThisEvent.EventType = ES_NO_EVENT;
         }
@@ -132,7 +133,10 @@ ES_Event RunSubTowerHSM(ES_Event ThisEvent)
         case ES_ENTRY:
             // Keep flywheels OFF while driving to conserve pack voltage, hold max overhang
             Sluggy_SetLauncherPower(0);
+#if HAS_TRACK_WIRE
+            // Track-wire entry may precede optical tower-face detection.
             BannerChecker_EnableEdgeScanMode(TRUE);
+#endif
             if (ApplyGuidedDriveCW(Sluggy_GetCachedTapeMask(), TOWER_CRAWL_SPEED)) {
                 ES_Event abortEv = {ES_TIMEOUT, NAV_TIMER};
                 BannerChecker_ResetTowerLatch();

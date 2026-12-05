@@ -13,15 +13,14 @@
 #include "ES_Configure.h"
 #include "ES_Events.h"
 
-/* Drives along the centerline. Returns TRUE when the front spans a corner. */
+/* Drives along the centerline. Stops and returns TRUE for lost tape or a corner. */
 uint8_t SubPerimeter_Steer(uint8_t tapeMask, int8_t speed);
-uint8_t InitSubPerimeterHSM(void);
+/* Allow a robot already traveling along the line to resume using its front row. */
+uint8_t InitSubPerimeterHSM(uint8_t resumeFollowing);
 ES_Event RunSubPerimeterHSM(ES_Event ThisEvent);
 
 /**
- * @brief Returns TRUE once Perim_FollowTapeCW has stably tracked perimeter
- *        tape for at least WALL_STABLE_MS (suppresses spurious triggers while
- *        still turning onto the boundary).
+ * @brief Returns TRUE after a sustained lock on both center sensors.
  */
 uint8_t SubPerimeter_IsWallStable(void);
 

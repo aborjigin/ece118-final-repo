@@ -13,12 +13,11 @@
  *     2. PerimeterSearchState (SubPerimeterHSM):
  *        Drives to the 80" x 80" outer boundary (escaping the 36" center '+'
  *        cross automatically) and follows Clockwise (CW) so the left-facing
- *        shooter + V-8 banner sensor squarely sweep past every Slime Tower.
+ *        shooter and V-4 banner sensor sweep past the Slime Towers.
  *     3. EngageTowerState (SubTowerHSM):
- *        Triggered by TOWER_BODY_SEEN (when wall-stable & !HAS_TRACK_WIRE) or
- *        TRACK_WIRE_FOUND (when HAS_TRACK_WIRE). Backs up, crawls slowly onto
- *        the dark vertical banner notch, brakes, fires 2 balls, and drives ~18"
- *        past the tower to score at least 2 distinct Slime Towers.
+ *        Crawls toward the stripe after body detection or a track wire hit.
+ *        A confirmed banner stops the drive and starts the shooter. After the
+ *        volley, the robot advances past the tower.
  *     4. AvoidanceState (SubAvoidanceHSM):
  *        Breaks contact from any bumper collision within COLLISION_WATCHDOG_MS
  *        (3.0 s < 5.0 s rule) via inward-arc bypass.
@@ -78,6 +77,7 @@ static uint8_t opponentVolleys = 0;
 static uint8_t towerVolleys    = 0;
 static uint8_t ballsRemaining  = MAX_AMMO_BALLS;
 static uint8_t avoidFromOpponent = FALSE;
+static uint8_t resumePerimeterAfterTower = FALSE;
 #ifndef BENCH_TEST_LANE_TOWER
 static uint8_t opponentScanRetried = FALSE;
 #endif
@@ -164,6 +164,7 @@ ES_Event RunSluggyHSM(ES_Event ThisEvent)
                 towerVolleys      = 0;
                 ballsRemaining    = MAX_AMMO_BALLS;
                 avoidFromOpponent = FALSE;
+                resumePerimeterAfterTower = FALSE;
 #ifndef BENCH_TEST_LANE_TOWER
                 opponentScanRetried = FALSE;
 #endif
@@ -272,7 +273,8 @@ ES_Event RunSluggyHSM(ES_Event ThisEvent)
         case PerimeterSearchState:
             if (ThisEvent.EventType == ES_ENTRY) {
                 Sluggy_SetLEDs(LED_BANK3, 0x02);
-                InitSubPerimeterHSM();
+                InitSubPerimeterHSM(resumePerimeterAfterTower);
+                resumePerimeterAfterTower = FALSE;
             } else {
                 ThisEvent = RunSubPerimeterHSM(ThisEvent);
 
@@ -285,28 +287,38 @@ ES_Event RunSluggyHSM(ES_Event ThisEvent)
                     ThisEvent.EventType = ES_NO_EVENT;
                     break;
 
+#ifndef BENCH_TEST_LANE_TOWER
+                case BEACON_FOUND:
+                    if (towerVolleys >= MIN_TOWER_VOLLEYS && opponentVolleys == 0 &&
+                        !opponentScanRetried && ballsRemaining > 0) {
+                        opponentScanRetried = TRUE;
+                        nextState = OpponentStrikeState;
+                        makeTransition = TRUE;
+                    }
+                    ThisEvent.EventType = ES_NO_EVENT;
+                    break;
+#endif
+
 #if !HAS_TRACK_WIRE
                 case TOWER_BODY_SEEN:
+                case BANNER_FOUND:
+                    // A confirmed stripe can arrive before both tape centers lock.
 #ifdef BENCH_TEST_LANE_TOWER
-                    if (SubPerimeter_IsWallStable()) {
+                    if (ThisEvent.EventType == BANNER_FOUND || SubPerimeter_IsWallStable()) {
                         nextState = EngageTowerState;
                         makeTransition = TRUE;
-                    } else {
-                        BannerChecker_ResetTowerLatch();
                     }
 #else
-                    if (SubPerimeter_IsWallStable() && (ballsRemaining > 0) &&
+                    if ((ThisEvent.EventType == BANNER_FOUND || SubPerimeter_IsWallStable()) &&
+                        (ballsRemaining > 0) &&
                         ((towerVolleys < MIN_TOWER_VOLLEYS) || BothTasksAttempted())) {
                         nextState = EngageTowerState;
                         makeTransition = TRUE;
-                    } else {
-                        BannerChecker_ResetTowerLatch();
                     }
 #endif
                     ThisEvent.EventType = ES_NO_EVENT;
                     break;
 
-                case BANNER_FOUND:
                 case BANNER_LOST:
                     ThisEvent.EventType = ES_NO_EVENT;
                     break;
@@ -327,8 +339,6 @@ ES_Event RunSluggyHSM(ES_Event ThisEvent)
 #endif
 
                 case ES_EXIT:
-                    ES_Timer_StopTimer(NAV_TIMER);
-                    ES_Timer_StopTimer(TAPE_LOST_TIMER);
                     Sluggy_StopMotors();
                     break;
 
@@ -382,12 +392,11 @@ ES_Event RunSluggyHSM(ES_Event ThisEvent)
 #else
                     if (ballsRemaining == 0) {
                         nextState = DoneState;
-                    } else if (opponentVolleys == 0) {
-                        nextState = OpponentStrikeState;
                     } else {
                         nextState = PerimeterSearchState;
                     }
 #endif
+                    resumePerimeterAfterTower = (nextState == PerimeterSearchState);
                     makeTransition = TRUE;
                     ThisEvent.EventType = ES_NO_EVENT;
                     break;
