@@ -513,9 +513,7 @@ static void PrintDashboard(void)
     uint16_t tFL     = (TAPE_ENABLED_MASK & TAPE_FL_MASK) ? Sluggy_ReadTapeSensor(TAPE_FL_AD_PIN) : 0;
     uint16_t tFC     = (TAPE_ENABLED_MASK & TAPE_FC_MASK) ? Sluggy_ReadTapeSensor(TAPE_FC_AD_PIN) : 0;
     uint16_t tFR     = (TAPE_ENABLED_MASK & TAPE_FR_MASK) ? Sluggy_ReadTapeSensor(TAPE_FR_AD_PIN) : 0;
-    uint16_t tRL     = (TAPE_ENABLED_MASK & TAPE_RL_MASK) ? Sluggy_ReadTapeSensor(TAPE_RL_AD_PIN) : 0;
     uint16_t tRC     = (TAPE_ENABLED_MASK & TAPE_RC_MASK) ? Sluggy_ReadTapeSensor(TAPE_RC_AD_PIN) : 0;
-    uint16_t tRR     = (TAPE_ENABLED_MASK & TAPE_RR_MASK) ? Sluggy_ReadTapeSensor(TAPE_RR_AD_PIN) : 0;
     uint16_t batAdc  = Sluggy_ReadBatteryRaw();
 
     int8_t   cmdL    = (int8_t)(leftDir  * (int8_t)testSpeed);
@@ -549,12 +547,7 @@ static void PrintDashboard(void)
     }
     printf("\r\n");
 
-    printf("FLOOR TAPE REAR    : RL(W3)=%4u(%u)  RR(W5)=%4u(%u)",
-            tRL, (cachedTapeMask & TAPE_RL_MASK) ? 1 : 0,
-            tRR, (cachedTapeMask & TAPE_RR_MASK) ? 1 : 0);
-    if (TAPE_ENABLED_MASK & TAPE_RC_MASK) {
-        printf("  RC(W4)=%4u(%u)", tRC, (cachedTapeMask & TAPE_RC_MASK) ? 1 : 0);
-    }
+    printf("FLOOR TAPE REAR    : RC(W4)=%4u(%u)", tRC, (cachedTapeMask & TAPE_RC_MASK) ? 1 : 0);
     printf("  (mask=0x%02X)\r\n", cachedTapeMask);
 
     printf("TOP BANNER (V4/V8) : L(V4)=%4u(%u)  R(V8)=%4u(%u) | mask=0x%X | State=%s\r\n",
@@ -1104,7 +1097,7 @@ uint8_t InitCumulativeTestService(uint8_t Priority)
     printf("Pull JP7 for Banks 2 & 3! Motors/Flywheels/Gate start IDLE SAFE.\r\n");
     printf("  Bumpers  : FR=X06, FL=X08, RR=X05, RL=X10 (10k pull-ups to 3.3V)\r\n");
     printf("  Beacon   : Z07 (digital detect, active=%s)\r\n", BEACON_ACTIVE_LOW ? "LOW" : "HIGH");
-    printf("  Floor    : FL=V05, FR=V07, RL=W03, RR=W05 (enabled=0x%02X)\r\n", TAPE_ENABLED_MASK);
+    printf("  Floor    : FL=V05, FC=V06, FR=V07, RC=W04 (enabled=0x%02X)\r\n", TAPE_ENABLED_MASK);
     printf("  Top Ban. : L=V04, R=V08 | TrackWire(V03): %s\r\n", HAS_TRACK_WIRE ? "ENABLED" : "OFF");
     printf("  Drive L  : ENB=Y12 (IN3=Y09, IN4=Y11) | Drive R: ENA=Z06 (IN1=Z03, IN2=Z05)\r\n");
     printf("  Flywheels: A=Y10(1.8ohm trim=%u%%), B=X11(2.3ohm trim=%u%%) | Gate: Y07 (START=%u OPEN=%u us)\r\n",
@@ -1214,14 +1207,14 @@ ES_Event RunCumulativeTestService(ES_Event ThisEvent)
         totalEvents++;
         cachedTapeMask = (uint8_t)ThisEvent.EventParam;
         RefreshLEDs();
-        printf("[%lu ms] EVENT: %-16s | mask=0x%02X [FL:%u FR:%u RL:%u RR:%u]\r\n",
+        printf("[%lu ms] EVENT: %-16s | mask=0x%02X [FL:%u FC:%u FR:%u RC:%u]\r\n",
                 (unsigned long)ES_Timer_GetTime(),
                 EventNames[ThisEvent.EventType],
                 cachedTapeMask,
                 (cachedTapeMask & TAPE_FL_MASK) ? 1 : 0,
+                (cachedTapeMask & TAPE_FC_MASK) ? 1 : 0,
                 (cachedTapeMask & TAPE_FR_MASK) ? 1 : 0,
-                (cachedTapeMask & TAPE_RL_MASK) ? 1 : 0,
-                (cachedTapeMask & TAPE_RR_MASK) ? 1 : 0);
+                (cachedTapeMask & TAPE_RC_MASK) ? 1 : 0);
         break;
 
     case TOWER_BODY_SEEN:

@@ -3,7 +3,7 @@
  * Description:
  *   Atomic, hysteresis-protected event checkers for Sluggy Potter:
  *     - CheckTapeSensors()   : Evaluates populated floor tape sensors
- *                              (TAPE_ENABLED_MASK = FL, FR, RL, RR) on V/W.
+ *                              (front left/center/right and rear center).
  *     - CheckBannerAndTower(): Dual-contrast Left top banner sensor (V-4, BANNER_LEFT_AD_PIN)
  *                              only — distinguishes empty open air from reflective
  *                              Slime Tower body (TOWER_BODY_SEEN) and the dark

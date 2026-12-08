@@ -1,23 +1,27 @@
 /****************************************************************************
  * File:   SubPerimeterHSM.c
  * Description:
- *   4-Sensor Max-Overhang Clockwise (CW) Perimeter Follower Sub-HSM.
- *   Uses FL (V-5), FR (V-7), RL (W-3), RR (W-5) floor tape sensors (~2" spacing):
- *     - Target CW align:   FL=0, RL=0 fully outside 2" tape in outer white border;
- *                          FR=1, RR=1 riding 2" black tape as hard outer boundary
- *                          to push the left-facing detector close to the tower.
- *     - Drifted inward:    FL=1, FR=0 -> push left toward outer boundary.
- *     - Centered/Corner:   FL=1, FR=1 -> push left across tape; if >=280 ms,
- *                          turn 90 deg CW corner.
- *     - Outer drop/Corner: FL=0, FR=0 after SIDE_OUTSIDE -> sharp CW right pull-in;
- *                          if >=280 ms, turn 90 deg CW corner.
- *     - Center '+' cross:  All sensors White > 700 ms (TAPE_LOST_TIMER) ->
- *                          drops back to Perim_DriveToWall to hit real boundary.
+ *   Event-driven ES_Framework Sub-HSM for clockwise perimeter tape capture
+ *   and following using 3 front tape sensors (FL=V05, FC=V06, FR=V07) and
+ *   1 rear-center tape sensor (RC=W04).
+ *
+ *   Design highlights:
+ *     - Responds instantaneously to TAPE_DETECTED / TAPE_CLEARED events.
+ *     - Uses dedicated timers PERIM_STATE_TIMER (12) and PERIM_STEER_TIMER (11)
+ *       with stale-timeout timestamp guards (never touches NAV_TIMER).
+ *     - Distinguishes shallow CW (FL), moderate CW (FC/FL+FC), and steep or
+ *       obtuse anti-CW (FR/wide) perimeter entries so the robot never crosses
+ *       out of bounds or follows the perimeter backwards (CCW).
+ *     - Handles 90-deg CW outer corners (front off tape into white margin)
+ *       and escapes 36" center '+' cross intersections and dead-end tips.
  ****************************************************************************/
+
+#include <stdint.h>
 
 #include "ES_Configure.h"
 #include "ES_Framework.h"
 #include "BOARD.h"
+#include "AD.h"
 #include "SluggyHardware.h"
 #include "SluggyEventCheckers.h"
 #include "SubPerimeterHSM.h"
@@ -25,259 +29,345 @@
 /*******************************************************************************
  * MODULE #DEFINES                                                             *
  ******************************************************************************/
-#define PERIM_DRIVE_SPEED       56      /* Calm interior drive-to-wall speed (%) */
-#define ESCAPE_CROSS_SPEED      58      /* Straight outward drive off '+' cross tip (%) */
-#define FOLLOW_SPEED            40      /* Follow groove is ~75% of the old 54 so V-4 dwells longer */
-#define PERIM_PIVOT_SPEED       58      /* CW alignment pivot speed (%) */
-#define MERGE_LEFT_SPEED        58      /* Forward CW arc after front-right finds the tape */
-#define MERGE_RIGHT_SPEED       52
-#define PERIM_CORNER_BACK_SPEED -64     /* Reverse speed at corner (%) */
-#define PERIM_CORNER_TURN_SPEED 62      /* 90-deg CW corner pivot speed (%) */
-#define PERIM_TURN_INNER_SPEED  -62     /* Symmetric CW spin in place at corners */
+/* Timings (ms) */
+#define SEEK_WATCHDOG_MS        5500U   /* Exceeds full 113" arena diagonal */
+#define ENTRY_ADVANCE_MS         145U   /* FL-only shallow hit advance to FC */
+#define ENTRY_BACKOFF_MS         185U   /* Reverse clearance for steep/FC/obtuse hit */
+#define CORNER_BACKOFF_MS        100U   /* Reverse clearance before CW corner (85% rear axle) */
+#define ENTRY_TURN_MIN_MS        195U   /* ~55 deg CW bite after backoff */
+#define ENTRY_TURN_MAX_MS        620U   /* Max entry turn before stepping in */
+#define ENTRY_PIVOT_MIN_MS        45U   /* Min CW pivot when FL+FC hit without FR */
+#define ENTRY_PIVOT_MAX_MS       480U   /* Max CW pivot safety timeout */
+#define ENTRY_NIBBLE_CW_MS        50U   /* Post-step-in CW straighten-out nibble */
+#define CLEAR_DWELL_MS            20U   /* Stable off-tape confirmation window */
+#define ENTRY_STEP_MAX_MS        520U   /* Max rejoin arc back onto wall */
+#define STEP_FL_HANDOFF_MS       105U   /* FL-only hold before handing to Follow */
+#define BRIDGE_GAP_MS             35U   /* Brief seam gap bridge before corner */
+#define BRIDGE_GAP_RC_MS          75U   /* Extended fan-gap bridge while RC tracks tape */
+#define FOLLOW_TRIM_MS            25U   /* 40 Hz analog trim refresh in Follow */
+#define FLANK_STUCK_MAX_MS       800U   /* Safety escape if stuck off-center */
+#define WALL_LOCK_MS             210U   /* Sustained FC+RC lock for tower entry */
+#define CORNER_BLANK_MS           30U   /* Initial turn blanking before latching corner leg */
+#define CORNER_TURN_MIN_MS       205U   /* Min CW turn at corner before Follow */
+#define CORNER_DEADEND_MS        300U   /* Pure-white 90 deg CW -> '+' tip escape */
+#define CORNER_TURN_MAX_MS       600U   /* Max corner CW turn before StepIn */
 
-#define APPROACH_BACK_MS        110     /* Short brake-reverse when first touching a wall */
-#define CORNER_BACK_MS          190     /* Full ~2.3" pull-back at 90-deg corners */
-#define ALIGN_MIN_TURN_MS       70      /* Min CW align before locking !FL && FR */
-#define ALIGN_SEEK_TURN_MS      160     /* Remaining CW align lock window */
-#define MERGE_TIMEOUT_MS        330     /* Time for the rear-right sensor to settle onto tape */
-#define CORNER_MIN_TURN_MS      130     /* Mandatory ~38-deg CW turn after CornerBack */
-#define OUTER_DROP_MIN_TURN_MS  85      /* Min CW turn when probing '+' cross tip */
-#define CORNER_SEEK_CROSS_MS    85      /* Extra CW probe when !onOuterPerimeter */
-#define CORNER_SEEK_OUTER_MS    160     /* Extra seek on the outer perimeter */
-#define CORNER_BOTH_MS          400     /* Same tape distance as the old 300 ms, at the slower follow */
-#define OUTER_DROP_CORNER_MS    210     /* Same pull-in distance as the old 160 ms */
-#define FRONT_CROSS_WINDOW_MS   600U    /* Same 11 -> 00 catch window, stretched with the slower follow */
-#define OUTER_WALL_CONFIRM_MS   2470U   /* Still >22" of wall at the slower follow (>17" '+' arm) */
-#define ESCAPE_CROSS_MIN_MS     450U    /* Min open-floor travel to confirm outer perimeter hit */
-#define TAPE_LOST_ESCAPE_MS     420     /* All-white escape timer when !onOuterPerimeter */
-#define OUTER_REACQUIRE_MS      950     /* Long interior reacquire timer when onOuterPerimeter */
+/* Drive speeds (%) and proportional steering gains */
+#define SEEK_SPEED                74
+#define ENTRY_SPEED               58
+#define FOLLOW_SPEED              70
+#define BACKOFF_SPEED            -68
+#define TURN_SPEED                70
+#define PIVOT_LEFT_SPEED          66
+#define PIVOT_RIGHT_SPEED        -70
+#define NIBBLE_SPEED              68
+#define STEP_LEFT_SPEED           48
+#define STEP_RIGHT_SPEED          68
+#define STEP_FL_LEFT_SPEED        54
+#define STEP_FL_RIGHT_SPEED       60
+#define GAP_FAST_SPEED            74
+#define GAP_SLOW_SPEED            42
+
+#define CENTER_OFF_MIN_SPEED      38
+#define CENTER_OFF_SLOWDOWN       14
+#define FLANK_CORRECTION          16
+#define CENTER_OFF_CORRECTION     30
+#define FINE_TRIM_LIMIT            6
+#define ADC_DEADBAND              30
+#define ADC_PER_TRIM_STEP         26
+#define GAP_ADC_DIFF_THRESH       35
+
+#define FRONT_FLANKS         (TAPE_FL_MASK | TAPE_FR_MASK)
+#define FRONT_CENTER_RIGHT   (TAPE_FC_MASK | TAPE_FR_MASK)
+
 typedef enum {
     InitPSubState,
-    Perim_DriveToWall,
-    Perim_EscapeCross,
-    Perim_AlignCW,
-    Perim_MergeCW,
-    Perim_FollowTapeCW,
-    Perim_CornerBack,
+    Perim_Seek,
+    Perim_EntryAdvance,
+    Perim_BackOff,
+    Perim_EntryTurnCW,
+    Perim_EntryPivotCW,
+    Perim_EntryStep,
+    Perim_Follow,
     Perim_CornerTurnCW,
 } SubPerimeterHSMState_t;
 
 static const char *StateNames[] = {
 	"InitPSubState",
-	"Perim_DriveToWall",
-	"Perim_EscapeCross",
-	"Perim_AlignCW",
-	"Perim_MergeCW",
-	"Perim_FollowTapeCW",
-	"Perim_CornerBack",
+	"Perim_Seek",
+	"Perim_EntryAdvance",
+	"Perim_BackOff",
+	"Perim_EntryTurnCW",
+	"Perim_EntryPivotCW",
+	"Perim_EntryStep",
+	"Perim_Follow",
 	"Perim_CornerTurnCW",
 };
 
 
 /*******************************************************************************
- * PRIVATE TYPES & MODULE VARIABLES                                            *
+ * PRIVATE MODULE VARIABLES                                                    *
  ******************************************************************************/
-typedef enum {
-    SIDE_INSIDE = 0,
-    SIDE_OUTSIDE = 1
-} TapeSide_t;
-
-typedef enum {
-    CORNER_TIMER_NONE = 0,
-    CORNER_TIMER_BOTH = 1,
-    CORNER_TIMER_OUTER_DROP = 2
-} CornerTimerMode_t;
-
 static SubPerimeterHSMState_t CurrentState = InitPSubState;
-static uint32_t stateEnterMs = 0;
-static uint8_t tapeLostTimerActive = FALSE;
-static TapeSide_t frontSideLatch = SIDE_INSIDE;
-static TapeSide_t rearSideLatch  = SIDE_INSIDE;
-static CornerTimerMode_t cornerTimerMode = CORNER_TIMER_NONE;
-static uint8_t  frontBothRecent        = FALSE; /* Saw FL&&FR within FRONT_CROSS_WINDOW_MS */
-static uint32_t lastFrontBothMs        = 0;
-static uint8_t  turnMinDone            = FALSE; /* Mandatory min CW turn phase completed */
-static uint8_t  cornerTurnFromDrop     = FALSE; /* CornerTurn entered directly from outer drop */
-static uint8_t  onOuterPerimeter       = FALSE; /* Confirmed 80" outer boundary (not 36" '+' cross) */
-static uint8_t  approachBackOnly       = FALSE; /* TRUE: brief brake-back -> AlignCW */
-static uint8_t  enterFromWall          = FALSE; /* Next init returns from wall-adjacent SubTower */
-static uint8_t  enterWasOutside        = FALSE; /* Front-left was outside tape on SubTower exit */
+
+static uint8_t  resumeMode        = FALSE;
+static uint8_t  fromCorner        = FALSE;
+static uint8_t  rearWasOnTape     = FALSE;
+static uint8_t  phaseDone         = FALSE;
+static uint8_t  nibbleOnly        = FALSE;
+static uint8_t  stepSawFL         = FALSE;
+static uint8_t  bridgingGap       = FALSE;
+static uint8_t  wallAligned       = FALSE;
+static uint8_t  sawCornerLeg      = FALSE;
+static uint8_t  cornerPhase       = 0;
+static uint8_t  lastFlank         = 0;
+
+static uint32_t wallAlignedSince  = 0;
+static uint32_t lastCenterSeenMs  = 0;
+
+/* Stale-timeout guard state for PERIM_STATE_TIMER & PERIM_STEER_TIMER */
+static uint8_t  stateTimerArmed   = FALSE;
+static uint32_t stateTimerStartMs = 0;
+static uint32_t stateTimerDelayMs = 0;
+
+static uint8_t  steerTimerArmed   = FALSE;
+static uint32_t steerTimerStartMs = 0;
+static uint32_t steerTimerDelayMs = 0;
 
 /*******************************************************************************
  * PRIVATE HELPER FUNCTIONS                                                    *
  ******************************************************************************/
 
-static uint8_t FrontOnRightTape(uint8_t tapeMask)
+static int8_t ClampSpeed(int16_t speed)
 {
-    return (tapeMask & TAPE_FRONT_MASK) == TAPE_FR_MASK;
+    if (speed > 100) {
+        return 100;
+    }
+    if (speed < -100) {
+        return -100;
+    }
+    return (int8_t)speed;
 }
 
-static uint8_t RearOnRightTape(uint8_t tapeMask)
+static uint8_t IsWideFront(uint8_t front)
 {
-    return (tapeMask & TAPE_REAR_MASK) == TAPE_RR_MASK;
+    return (uint8_t)((front & FRONT_FLANKS) == FRONT_FLANKS);
 }
 
-static void SetTapeLostTimer(uint8_t shouldRun)
+static uint8_t IsWallAlignedMask(uint8_t mask)
 {
-    if (shouldRun && !tapeLostTimerActive) {
-        ES_Timer_InitTimer(TAPE_LOST_TIMER,
-                onOuterPerimeter ? OUTER_REACQUIRE_MS : TAPE_LOST_ESCAPE_MS);
-        tapeLostTimerActive = TRUE;
-    } else if (!shouldRun && tapeLostTimerActive) {
-        ES_Timer_StopTimer(TAPE_LOST_TIMER);
-        tapeLostTimerActive = FALSE;
+    uint8_t front = mask & TAPE_FRONT_MASK;
+    return (uint8_t)(((front & TAPE_FC_MASK) != 0) &&
+                     !IsWideFront(front) &&
+                     ((mask & TAPE_RC_MASK) != 0));
+}
+
+static void ArmStateTimer(uint32_t delayMs)
+{
+    stateTimerStartMs = ES_Timer_GetTime();
+    stateTimerDelayMs = delayMs;
+    stateTimerArmed   = TRUE;
+    ES_Timer_InitTimer(PERIM_STATE_TIMER, delayMs);
+}
+
+static void StopStateTimer(void)
+{
+    if (stateTimerArmed) {
+        stateTimerArmed = FALSE;
+        ES_Timer_StopTimer(PERIM_STATE_TIMER);
     }
 }
 
-static void SetCornerTimer(CornerTimerMode_t mode, uint16_t durationMs)
+static uint8_t TakeValidStateTimeout(void)
 {
-    if (mode == CORNER_TIMER_NONE) {
-        if (cornerTimerMode != CORNER_TIMER_NONE) {
-            ES_Timer_StopTimer(NAV_TIMER);
-            cornerTimerMode = CORNER_TIMER_NONE;
-        }
-    } else if (cornerTimerMode != mode) {
-        ES_Timer_InitTimer(NAV_TIMER, durationMs);
-        cornerTimerMode = mode;
+    uint32_t now = ES_Timer_GetTime();
+    if (!stateTimerArmed || ((uint32_t)(now - stateTimerStartMs) < stateTimerDelayMs)) {
+        return FALSE;
+    }
+    stateTimerArmed = FALSE;
+    return TRUE;
+}
+
+static void ArmSteerTimer(uint32_t delayMs)
+{
+    steerTimerStartMs = ES_Timer_GetTime();
+    steerTimerDelayMs = delayMs;
+    steerTimerArmed   = TRUE;
+    ES_Timer_InitTimer(PERIM_STEER_TIMER, delayMs);
+}
+
+static void StopSteerTimer(void)
+{
+    if (steerTimerArmed) {
+        steerTimerArmed = FALSE;
+        ES_Timer_StopTimer(PERIM_STEER_TIMER);
     }
 }
 
-/*
- * Applies the 4-sensor max-overhang CW steering law:
- * FL=0, RL=0 pushed outside the 2" boundary tape; FR=1, RR=1 riding the tape.
- *
- * Returns TRUE when the front pair went 11 -> 00 (both front sensors crossed a
- * tape line head-on). That only happens at a corner (perpendicular tape ahead)
- * or when the robot drove straight across the boundary, so the nose is already
- * past the edge. The caller must back up and turn CW immediately.
- */
-static uint8_t ApplyFollowTapeCW(uint8_t tapeMask)
+static uint8_t TakeValidSteerTimeout(void)
 {
-    uint8_t  fl = (tapeMask & TAPE_FL_MASK) != 0;
-    uint8_t  fr = (tapeMask & TAPE_FR_MASK) != 0;
-    uint8_t  rl = (tapeMask & TAPE_RL_MASK) != 0;
-    uint8_t  rr = (tapeMask & TAPE_RR_MASK) != 0;
-    uint32_t nowMs = ES_Timer_GetTime();
-
-    if (!onOuterPerimeter && (fl || fr) && ((nowMs - stateEnterMs) >= OUTER_WALL_CONFIRM_MS)) {
-        onOuterPerimeter = TRUE;
+    uint32_t now = ES_Timer_GetTime();
+    if (!steerTimerArmed || ((uint32_t)(now - steerTimerStartMs) < steerTimerDelayMs)) {
+        return FALSE;
     }
+    steerTimerArmed = FALSE;
+    return TRUE;
+}
 
-    if (frontBothRecent && ((nowMs - lastFrontBothMs) > FRONT_CROSS_WINDOW_MS)) {
-        frontBothRecent = FALSE;
+static int8_t FineTrim(void)
+{
+    int16_t left  = (int16_t)Sluggy_ReadTapeSensor(TAPE_FL_AD_PIN);
+    int16_t right = (int16_t)Sluggy_ReadTapeSensor(TAPE_FR_AD_PIN);
+#if TAPE_DARK_IS_HIGH
+    int16_t difference = right - left;
+#else
+    int16_t difference = left - right;
+#endif
+    int16_t trim;
+
+    if ((difference >= -ADC_DEADBAND) && (difference <= ADC_DEADBAND)) {
+        return 0;
     }
-
-    if (!rl && rr) {
-        rearSideLatch = SIDE_OUTSIDE;
-    } else if (rl && !rr) {
-        rearSideLatch = SIDE_INSIDE;
+    trim = difference / ADC_PER_TRIM_STEP;
+    if (trim > FINE_TRIM_LIMIT) {
+        return FINE_TRIM_LIMIT;
     }
-
-    if (!fl && !fr && frontBothRecent) {
-        // Crossed tape head-on (11->00 / 11->10->00 / 11->01->00): stop and pull back.
-        frontBothRecent = FALSE;
-        frontSideLatch  = SIDE_OUTSIDE;
-        SetTapeLostTimer(FALSE);
-        SetCornerTimer(CORNER_TIMER_NONE, 0);
-        Sluggy_StopMotors();
-        return TRUE;
+    if (trim < -FINE_TRIM_LIMIT) {
+        return -FINE_TRIM_LIMIT;
     }
+    return (int8_t)trim;
+}
 
-    if (!fl && fr) {
-        // Case 1: FL=0, FR=1 — TARGET max overhang! Keep frontBothRecent until it expires
-        // so skewed 11 -> 01 -> 00 crossings are still caught.
-        frontSideLatch = SIDE_OUTSIDE;
-        SetTapeLostTimer(FALSE);
-        SetCornerTimer(CORNER_TIMER_NONE, 0);
+static void UpdateLastFlank(uint8_t front)
+{
+    uint8_t flank = front & FRONT_FLANKS;
 
-        if (frontBothRecent && ((nowMs - lastFrontBothMs) <= 200U)) {
-            Sluggy_Drive(33, 33);
-        } else if (!rl && rr) {
-            Sluggy_Drive(41, 39);   // All 4 in groove: subtle inward hold bias
-        } else if (rl) {
-            Sluggy_Drive(44, 32);   // Rear slightly inward -> smooth right straighten
-        } else if (rearSideLatch == SIDE_OUTSIDE) {
-            Sluggy_Drive(36, 42);   // Gentle left so RR slides onto tape
-        } else {
-            Sluggy_Drive(42, 33);   // Mild forward right arc to roll rear onto tape
-        }
-    } else if (fl && !fr) {
-        // Case 2: FL=1, FR=0 - drifted inward or merging smoothly from interior
-        SetTapeLostTimer(FALSE);
-        if (frontBothRecent) {
-            Sluggy_Drive(32, 32);
-            SetCornerTimer(CORNER_TIMER_BOTH, CORNER_BOTH_MS);
-        } else {
-            frontSideLatch = SIDE_INSIDE;
-            SetCornerTimer(CORNER_TIMER_NONE, 0);
-            if ((!rl && rr) || (rearSideLatch == SIDE_OUTSIDE)) {
-                Sluggy_Drive(33, 44);
-            } else if (rl) {
-                Sluggy_Drive(35, 42);
-            } else {
-                Sluggy_Drive(41, 33);   // Mild forward-right merge onto groove
-            }
-        }
-    } else if (fl && fr) {
-        // Case 3: FL=1, FR=1 - feathering outer edge OR perpendicular 90-deg corner.
-        frontBothRecent = TRUE;
-        lastFrontBothMs = nowMs;
-        SetTapeLostTimer(FALSE);
-        Sluggy_Drive(36, 41);
-        SetCornerTimer(CORNER_TIMER_BOTH, CORNER_BOTH_MS);
+    if ((flank == TAPE_FL_MASK) || (flank == TAPE_FR_MASK)) {
+        lastFlank = flank;
+    }
+}
+
+static void DriveGapBridge(void)
+{
+    int16_t left  = (int16_t)Sluggy_ReadTapeSensor(TAPE_FL_AD_PIN);
+    int16_t right = (int16_t)Sluggy_ReadTapeSensor(TAPE_FR_AD_PIN);
+#if TAPE_DARK_IS_HIGH
+    int16_t diff = right - left;
+#else
+    int16_t diff = left - right;
+#endif
+
+    if (diff > GAP_ADC_DIFF_THRESH) {
+        Sluggy_Drive(GAP_FAST_SPEED, GAP_SLOW_SPEED);
+    } else if (diff < -GAP_ADC_DIFF_THRESH) {
+        Sluggy_Drive(GAP_SLOW_SPEED, GAP_FAST_SPEED);
+    } else if (lastFlank == TAPE_FR_MASK) {
+        Sluggy_Drive(GAP_FAST_SPEED, GAP_SLOW_SPEED);
+    } else if (lastFlank == TAPE_FL_MASK) {
+        Sluggy_Drive(GAP_SLOW_SPEED, GAP_FAST_SPEED);
     } else {
-        // Case 4: FL=0, FR=0 - off front tape
-        if ((rl || rr) && (frontSideLatch == SIDE_OUTSIDE)) {
-            SetTapeLostTimer(FALSE);
-            Sluggy_Drive(39, 27);   // CW pull-in back onto FR=1
-            SetCornerTimer(CORNER_TIMER_OUTER_DROP, OUTER_DROP_CORNER_MS);
-        } else if (rl || rr) {
-            SetCornerTimer(CORNER_TIMER_NONE, 0);
-            Sluggy_Drive(35, 42);
-            SetTapeLostTimer(TRUE);
-        } else {
-            // Open white: equal wheels. The lost-tape timer leaves this state.
-            frontSideLatch = SIDE_INSIDE;
-            SetCornerTimer(CORNER_TIMER_NONE, 0);
-            Sluggy_Drive(FOLLOW_SPEED, FOLLOW_SPEED);
-            SetTapeLostTimer(TRUE);
-        }
+        Sluggy_Drive(STEP_FL_LEFT_SPEED, STEP_FL_RIGHT_SPEED);
     }
-    return FALSE;
+}
+
+static void UpdateWallAlignment(uint8_t mask, uint32_t now)
+{
+    uint8_t front = mask & TAPE_FRONT_MASK;
+
+    UpdateLastFlank(front);
+    if (IsWallAlignedMask(mask)) {
+        if (!wallAligned) {
+            wallAligned      = TRUE;
+            wallAlignedSince = now;
+        }
+    } else if ((front == 0) || IsWideFront(front) || ((mask & TAPE_RC_MASK) == 0)) {
+        wallAligned = FALSE;
+    }
+
+    if ((front & TAPE_FC_MASK) != 0) {
+        lastCenterSeenMs = now;
+    }
 }
 
 /*******************************************************************************
  * PUBLIC FUNCTIONS                                                            *
  ******************************************************************************/
 
-void SubPerimeter_NotifyFromWall(uint8_t wasOutsideTape)
+uint8_t SubPerimeter_Steer(uint8_t tapeMask, int8_t speed)
 {
-    enterFromWall   = TRUE;
-    enterWasOutside = (wasOutsideTape != 0);
+    uint8_t front = tapeMask & TAPE_FRONT_MASK;
+    uint8_t flank = front & FRONT_FLANKS;
+    int16_t baseSpeed = speed;
+    int8_t  trim;
+
+    UpdateLastFlank(front);
+    if (!front || (flank == FRONT_FLANKS)) {
+        Sluggy_StopMotors();
+        return TRUE;
+    }
+
+    if (!flank) {
+        trim = FineTrim();
+    } else {
+        trim = FLANK_CORRECTION;
+        if (!(front & TAPE_FC_MASK)) {
+            baseSpeed -= CENTER_OFF_SLOWDOWN;
+            if ((speed > 0) && (baseSpeed < CENTER_OFF_MIN_SPEED)) {
+                baseSpeed = CENTER_OFF_MIN_SPEED;
+            }
+            trim = CENTER_OFF_CORRECTION;
+        }
+        if (flank == TAPE_FL_MASK) {
+            trim = (int8_t)(-trim);
+        }
+    }
+
+    Sluggy_Drive(ClampSpeed(baseSpeed + trim), ClampSpeed(baseSpeed - trim));
+    return FALSE;
 }
 
-void SubPerimeter_ResetMatch(void)
+uint8_t SubPerimeter_IsWallStable(void)
 {
-    onOuterPerimeter = FALSE;
-    enterFromWall    = FALSE;
-    enterWasOutside  = FALSE;
+    if ((CurrentState != Perim_Follow) || bridgingGap || !wallAligned) {
+        return FALSE;
+    }
+    if (!IsWallAlignedMask(Sluggy_GetCachedTapeMask())) {
+        return FALSE;
+    }
+    return (uint8_t)((uint32_t)(ES_Timer_GetTime() - wallAlignedSince) >= WALL_LOCK_MS);
 }
 
-uint8_t InitSubPerimeterHSM(void)
+uint8_t SubPerimeter_CanEngageBanner(void)
+{
+    uint8_t front;
+
+    if ((CurrentState != Perim_Follow) || bridgingGap) {
+        return FALSE;
+    }
+    front = Sluggy_GetCachedTapeMask() & TAPE_FRONT_MASK;
+    return (uint8_t)(((front & TAPE_FC_MASK) != 0) && !IsWideFront(front));
+}
+
+uint8_t InitSubPerimeterHSM(uint8_t resumeFollowing)
 {
     ES_Event returnEvent;
 
-    tapeLostTimerActive = FALSE;
-    frontSideLatch      = SIDE_INSIDE;
-    rearSideLatch       = SIDE_INSIDE;
-    cornerTimerMode     = CORNER_TIMER_NONE;
-    frontBothRecent     = FALSE;
-    lastFrontBothMs     = 0;
-    turnMinDone         = FALSE;
-    cornerTurnFromDrop  = FALSE;
-    approachBackOnly    = FALSE;
-    CurrentState        = InitPSubState;
-    returnEvent = RunSubPerimeterHSM(INIT_EVENT);
+    resumeMode      = (resumeFollowing != 0) ? TRUE : FALSE;
+    fromCorner      = FALSE;
+    rearWasOnTape   = FALSE;
+    phaseDone       = FALSE;
+    nibbleOnly      = FALSE;
+    stepSawFL       = FALSE;
+    bridgingGap     = FALSE;
+    wallAligned     = FALSE;
+    sawCornerLeg    = FALSE;
+    cornerPhase     = 0;
+    lastFlank       = 0;
+    stateTimerArmed = FALSE;
+    steerTimerArmed = FALSE;
+
+    CurrentState = InitPSubState;
+    returnEvent  = RunSubPerimeterHSM(INIT_EVENT);
     if (returnEvent.EventType == ES_NO_EVENT) {
         return TRUE;
     }
@@ -294,178 +384,91 @@ ES_Event RunSubPerimeterHSM(ES_Event ThisEvent)
     switch (CurrentState) {
     case InitPSubState:
         if (ThisEvent.EventType == ES_INIT) {
-            uint8_t tapeMask   = Sluggy_GetCachedTapeMask();
-            uint8_t fromWall   = enterFromWall;
-            uint8_t wasOutside = enterWasOutside;
-            enterFromWall      = FALSE;
-            enterWasOutside    = FALSE;
-            BannerChecker_ResetTowerLatch();
+            uint8_t mask  = Sluggy_GetCachedTapeMask();
+            uint8_t front = mask & TAPE_FRONT_MASK;
+            uint8_t wide  = IsWideFront(front);
+            uint8_t rc    = (mask & TAPE_RC_MASK) != 0;
 
-            if (FrontOnRightTape(tapeMask)) {
-                nextState = RearOnRightTape(tapeMask) ? Perim_FollowTapeCW : Perim_MergeCW;
-            } else if (fromWall) {
-                if ((tapeMask & (TAPE_FL_MASK | TAPE_FR_MASK)) != 0) {
-                    nextState = Perim_FollowTapeCW;
-                } else if (wasOutside || ((tapeMask & (TAPE_RL_MASK | TAPE_RR_MASK)) != 0)) {
-                    approachBackOnly = FALSE;
-                    nextState = Perim_CornerBack;
+            wallAligned = FALSE;
+            fromCorner  = FALSE;
+
+            if (resumeMode) {
+                if (wide) {
+                    fromCorner = FALSE;
+                    nextState  = Perim_BackOff;
                 } else {
-                    nextState = Perim_FollowTapeCW;
+                    nextState  = Perim_Follow;
                 }
-            } else if ((tapeMask & TAPE_FRONT_MASK) != 0) {
-                approachBackOnly = TRUE;
-                nextState = Perim_CornerBack;
             } else {
-                nextState = Perim_DriveToWall;
+                if (((front & TAPE_FC_MASK) != 0) && !(front & TAPE_FR_MASK) && rc) {
+                    nextState = Perim_Follow;
+                } else if ((front & TAPE_FR_MASK) || wide || (front == TAPE_FC_MASK)) {
+                    fromCorner = FALSE;
+                    nextState  = Perim_BackOff;
+                } else if (front == (TAPE_FL_MASK | TAPE_FC_MASK)) {
+                    nibbleOnly = FALSE;
+                    nextState  = Perim_EntryPivotCW;
+                } else if (front == TAPE_FL_MASK) {
+                    nextState = Perim_EntryAdvance;
+                } else {
+                    nextState = Perim_Seek;
+                }
             }
-            makeTransition = TRUE;
+            makeTransition      = TRUE;
             ThisEvent.EventType = ES_NO_EVENT;
         }
         break;
 
-    case Perim_DriveToWall:
+    case Perim_Seek:
         switch (ThisEvent.EventType) {
         case ES_ENTRY:
-            SetTapeLostTimer(FALSE);
-            frontBothRecent = FALSE;
-            if ((Sluggy_GetCachedTapeMask() & (TAPE_FL_MASK | TAPE_FR_MASK)) != 0) {
-                approachBackOnly = TRUE;
-                nextState = Perim_CornerBack;
-                makeTransition = TRUE;
-            } else {
-                Sluggy_Drive(PERIM_DRIVE_SPEED, PERIM_DRIVE_SPEED);
-            }
+            BannerChecker_ResetTowerLatch();
+            wallAligned = FALSE;
+            Sluggy_Drive(SEEK_SPEED, SEEK_SPEED);
+            ArmStateTimer(SEEK_WATCHDOG_MS);
             break;
 
-        case TAPE_DETECTED:
-        case TAPE_CLEARED:
-            if ((ThisEvent.EventParam & (TAPE_FL_MASK | TAPE_FR_MASK)) != 0) {
-                // Front hit boundary: brief brake-back before aligning CW onto tape.
-                approachBackOnly = TRUE;
-                nextState = Perim_CornerBack;
-                makeTransition = TRUE;
-                ThisEvent.EventType = ES_NO_EVENT;
-            }
-            break;
-
-        case ES_EXIT:
-            break;
-
-        default:
-            break;
-        }
-        break;
-
-    case Perim_EscapeCross:
-        switch (ThisEvent.EventType) {
-        case ES_ENTRY:
-            stateEnterMs    = ES_Timer_GetTime();
-            SetTapeLostTimer(FALSE);
-            frontBothRecent = FALSE;
-            Sluggy_Drive(ESCAPE_CROSS_SPEED, ESCAPE_CROSS_SPEED);
-            break;
-
-        case TAPE_DETECTED:
-        case TAPE_CLEARED:
-            if ((ThisEvent.EventParam & (TAPE_FL_MASK | TAPE_FR_MASK)) != 0) {
-                if ((ES_Timer_GetTime() - stateEnterMs) >= ESCAPE_CROSS_MIN_MS) {
-                    onOuterPerimeter = TRUE;
-                }
-                approachBackOnly = TRUE;
-                nextState = Perim_CornerBack;
-                makeTransition = TRUE;
-                ThisEvent.EventType = ES_NO_EVENT;
-            }
-            break;
-
-        case ES_EXIT:
-            break;
-
-        default:
-            break;
-        }
-        break;
-
-    case Perim_AlignCW:
-        switch (ThisEvent.EventType) {
-        case ES_ENTRY:
-            turnMinDone  = FALSE;
-            Sluggy_Drive(PERIM_PIVOT_SPEED, -PERIM_PIVOT_SPEED);
-            ES_Timer_InitTimer(NAV_TIMER, ALIGN_MIN_TURN_MS);
-            break;
-
-        case TAPE_DETECTED:
-        case TAPE_CLEARED:
-            if (turnMinDone && FrontOnRightTape((uint8_t)ThisEvent.EventParam)) {
-                nextState = Perim_MergeCW;
-                makeTransition = TRUE;
-                ThisEvent.EventType = ES_NO_EVENT;
-            }
-            break;
-
-        case ES_TIMEOUT:
-            if (ThisEvent.EventParam == NAV_TIMER) {
-                if (!turnMinDone) {
-                    uint8_t curMask = Sluggy_GetCachedTapeMask();
-                    turnMinDone = TRUE;
-                    if (FrontOnRightTape(curMask)) {
-                        nextState = Perim_MergeCW;
-                        makeTransition = TRUE;
-                    } else {
-                        ES_Timer_InitTimer(NAV_TIMER, ALIGN_SEEK_TURN_MS);
-                    }
-                } else {
-                    nextState = Perim_CornerBack;
-                    makeTransition = TRUE;
-                }
-                ThisEvent.EventType = ES_NO_EVENT;
-            }
-            break;
-
-        case ES_EXIT:
-            ES_Timer_StopTimer(NAV_TIMER);
-            break;
-
-        default:
-            break;
-        }
-        break;
-
-    case Perim_MergeCW:
-        switch (ThisEvent.EventType) {
-        case ES_ENTRY:
         case TAPE_DETECTED:
         case TAPE_CLEARED: {
-            uint8_t tapeMask = Sluggy_GetCachedTapeMask();
-            if (!FrontOnRightTape(tapeMask)) {
-                nextState = Perim_CornerBack;
+            uint8_t mask  = (uint8_t)ThisEvent.EventParam;
+            uint8_t front = mask & TAPE_FRONT_MASK;
+            uint8_t wide  = IsWideFront(front);
+            uint8_t rc    = (mask & TAPE_RC_MASK) != 0;
+
+            if (((front & TAPE_FC_MASK) != 0) && !(front & TAPE_FR_MASK) && rc) {
+                nextState      = Perim_Follow;
                 makeTransition = TRUE;
-            } else if (RearOnRightTape(tapeMask)) {
-                nextState = Perim_FollowTapeCW;
+            } else if ((front & TAPE_FR_MASK) || wide || (front == TAPE_FC_MASK)) {
+                fromCorner     = FALSE;
+                nextState      = Perim_BackOff;
                 makeTransition = TRUE;
-            } else if (ThisEvent.EventType == ES_ENTRY) {
-                stateEnterMs = ES_Timer_GetTime();
-                Sluggy_Drive(MERGE_LEFT_SPEED, MERGE_RIGHT_SPEED);
-                ES_Timer_InitTimer(NAV_TIMER, MERGE_TIMEOUT_MS);
+            } else if (front == (TAPE_FL_MASK | TAPE_FC_MASK)) {
+                nibbleOnly     = FALSE;
+                nextState      = Perim_EntryPivotCW;
+                makeTransition = TRUE;
+            } else if (front == TAPE_FL_MASK) {
+                nextState      = Perim_EntryAdvance;
+                makeTransition = TRUE;
             }
             ThisEvent.EventType = ES_NO_EVENT;
             break;
         }
 
         case ES_TIMEOUT:
-            if (ThisEvent.EventParam == NAV_TIMER) {
-                if ((ES_Timer_GetTime() - stateEnterMs) >= MERGE_TIMEOUT_MS) {
-                    uint8_t tapeMask = Sluggy_GetCachedTapeMask();
-                    nextState = (FrontOnRightTape(tapeMask) && RearOnRightTape(tapeMask))
-                                ? Perim_FollowTapeCW : Perim_CornerBack;
+            if (ThisEvent.EventParam == PERIM_STATE_TIMER) {
+                if (TakeValidStateTimeout()) {
+                    nextState      = Perim_CornerTurnCW;
                     makeTransition = TRUE;
                 }
+                ThisEvent.EventType = ES_NO_EVENT;
+            } else if (ThisEvent.EventParam == PERIM_STEER_TIMER) {
+                TakeValidSteerTimeout();
                 ThisEvent.EventType = ES_NO_EVENT;
             }
             break;
 
         case ES_EXIT:
-            ES_Timer_StopTimer(NAV_TIMER);
+            StopStateTimer();
             break;
 
         default:
@@ -473,107 +476,460 @@ ES_Event RunSubPerimeterHSM(ES_Event ThisEvent)
         }
         break;
 
-    case Perim_FollowTapeCW:
+    case Perim_EntryAdvance:
+        switch (ThisEvent.EventType) {
+        case ES_ENTRY:
+            Sluggy_Drive(ENTRY_SPEED, ENTRY_SPEED);
+            ArmStateTimer(ENTRY_ADVANCE_MS);
+            break;
+
+        case TAPE_DETECTED:
+        case TAPE_CLEARED: {
+            uint8_t mask  = (uint8_t)ThisEvent.EventParam;
+            uint8_t front = mask & TAPE_FRONT_MASK;
+            uint8_t wide  = IsWideFront(front);
+            uint8_t rc    = (mask & TAPE_RC_MASK) != 0;
+
+            if (((front & TAPE_FC_MASK) != 0) && !(front & TAPE_FR_MASK) && rc) {
+                nextState      = Perim_Follow;
+                makeTransition = TRUE;
+            } else if ((front & TAPE_FR_MASK) || wide || (front == TAPE_FC_MASK)) {
+                fromCorner     = FALSE;
+                nextState      = Perim_BackOff;
+                makeTransition = TRUE;
+            } else if (front == (TAPE_FL_MASK | TAPE_FC_MASK)) {
+                nibbleOnly     = FALSE;
+                nextState      = Perim_EntryPivotCW;
+                makeTransition = TRUE;
+            }
+            ThisEvent.EventType = ES_NO_EVENT;
+            break;
+        }
+
+        case ES_TIMEOUT:
+            if (ThisEvent.EventParam == PERIM_STATE_TIMER) {
+                if (TakeValidStateTimeout()) {
+                    uint8_t mask  = Sluggy_GetCachedTapeMask();
+                    uint8_t front = mask & TAPE_FRONT_MASK;
+                    uint8_t wide  = IsWideFront(front);
+                    uint8_t rc    = (mask & TAPE_RC_MASK) != 0;
+
+                    if (((front & TAPE_FC_MASK) != 0) && !(front & TAPE_FR_MASK) && rc) {
+                        nextState = Perim_Follow;
+                    } else if ((front & TAPE_FR_MASK) || wide || (front == TAPE_FC_MASK)) {
+                        fromCorner = FALSE;
+                        nextState  = Perim_BackOff;
+                    } else if (front == (TAPE_FL_MASK | TAPE_FC_MASK)) {
+                        nibbleOnly = FALSE;
+                        nextState  = Perim_EntryPivotCW;
+                    } else if (front == TAPE_FL_MASK) {
+                        nextState = Perim_Follow;
+                    } else {
+                        nextState = Perim_Seek;
+                    }
+                    makeTransition = TRUE;
+                }
+                ThisEvent.EventType = ES_NO_EVENT;
+            } else if (ThisEvent.EventParam == PERIM_STEER_TIMER) {
+                TakeValidSteerTimeout();
+                ThisEvent.EventType = ES_NO_EVENT;
+            }
+            break;
+
+        case ES_EXIT:
+            StopStateTimer();
+            break;
+
+        default:
+            break;
+        }
+        break;
+
+    case Perim_BackOff:
+        switch (ThisEvent.EventType) {
+        case ES_ENTRY:
+            BannerChecker_ResetTowerLatch();
+            wallAligned   = FALSE;
+            rearWasOnTape = (Sluggy_GetCachedTapeMask() & TAPE_RC_MASK) != 0;
+            Sluggy_Drive(BACKOFF_SPEED, BACKOFF_SPEED);
+            ArmStateTimer(fromCorner ? CORNER_BACKOFF_MS : ENTRY_BACKOFF_MS);
+            break;
+
+        case TAPE_DETECTED:
+        case TAPE_CLEARED: {
+            uint8_t rc = (ThisEvent.EventParam & TAPE_RC_MASK) != 0;
+
+            if (!fromCorner && rc && !rearWasOnTape) {
+                nextState      = Perim_EntryTurnCW;
+                makeTransition = TRUE;
+            }
+            rearWasOnTape       = rc;
+            ThisEvent.EventType = ES_NO_EVENT;
+            break;
+        }
+
+        case ES_TIMEOUT:
+            if (ThisEvent.EventParam == PERIM_STATE_TIMER) {
+                if (TakeValidStateTimeout()) {
+                    nextState      = fromCorner ? Perim_CornerTurnCW : Perim_EntryTurnCW;
+                    makeTransition = TRUE;
+                }
+                ThisEvent.EventType = ES_NO_EVENT;
+            } else if (ThisEvent.EventParam == PERIM_STEER_TIMER) {
+                TakeValidSteerTimeout();
+                ThisEvent.EventType = ES_NO_EVENT;
+            }
+            break;
+
+        case ES_EXIT:
+            StopStateTimer();
+            break;
+
+        default:
+            break;
+        }
+        break;
+
+    case Perim_EntryTurnCW:
+        switch (ThisEvent.EventType) {
+        case ES_ENTRY:
+            BannerChecker_ResetTowerLatch();
+            phaseDone = FALSE;
+            Sluggy_Drive(TURN_SPEED, -TURN_SPEED);
+            ArmStateTimer(ENTRY_TURN_MIN_MS);
+            StopSteerTimer();
+            break;
+
+        case TAPE_DETECTED:
+        case TAPE_CLEARED: {
+            uint8_t front = (uint8_t)ThisEvent.EventParam & TAPE_FRONT_MASK;
+
+            if (phaseDone) {
+                if (front == 0) {
+                    if (!steerTimerArmed) {
+                        ArmSteerTimer(CLEAR_DWELL_MS);
+                    }
+                } else {
+                    StopSteerTimer();
+                }
+            }
+            ThisEvent.EventType = ES_NO_EVENT;
+            break;
+        }
+
+        case ES_TIMEOUT:
+            if (ThisEvent.EventParam == PERIM_STATE_TIMER) {
+                if (TakeValidStateTimeout()) {
+                    if (!phaseDone) {
+                        phaseDone = TRUE;
+                        ArmStateTimer(ENTRY_TURN_MAX_MS - ENTRY_TURN_MIN_MS);
+                        if ((Sluggy_GetCachedTapeMask() & TAPE_FRONT_MASK) == 0) {
+                            ArmSteerTimer(CLEAR_DWELL_MS);
+                        }
+                    } else {
+                        nextState      = Perim_EntryStep;
+                        makeTransition = TRUE;
+                    }
+                }
+                ThisEvent.EventType = ES_NO_EVENT;
+            } else if (ThisEvent.EventParam == PERIM_STEER_TIMER) {
+                if (TakeValidSteerTimeout() && phaseDone &&
+                    ((Sluggy_GetCachedTapeMask() & TAPE_FRONT_MASK) == 0)) {
+                    nextState      = Perim_EntryStep;
+                    makeTransition = TRUE;
+                }
+                ThisEvent.EventType = ES_NO_EVENT;
+            }
+            break;
+
+        case ES_EXIT:
+            StopStateTimer();
+            StopSteerTimer();
+            break;
+
+        default:
+            break;
+        }
+        break;
+
+    case Perim_EntryPivotCW:
+        switch (ThisEvent.EventType) {
+        case ES_ENTRY:
+            phaseDone = FALSE;
+            if (nibbleOnly) {
+                Sluggy_Drive(NIBBLE_SPEED, -NIBBLE_SPEED);
+                ArmStateTimer(ENTRY_NIBBLE_CW_MS);
+            } else {
+                Sluggy_Drive(PIVOT_LEFT_SPEED, PIVOT_RIGHT_SPEED);
+                ArmStateTimer(ENTRY_PIVOT_MIN_MS);
+            }
+            StopSteerTimer();
+            break;
+
+        case TAPE_DETECTED:
+        case TAPE_CLEARED: {
+            uint8_t front = (uint8_t)ThisEvent.EventParam & TAPE_FRONT_MASK;
+
+            if (nibbleOnly) {
+                if (IsWideFront(front)) {
+                    nibbleOnly     = FALSE;
+                    fromCorner     = FALSE;
+                    nextState      = Perim_BackOff;
+                    makeTransition = TRUE;
+                }
+            } else if (phaseDone) {
+                if ((front & FRONT_CENTER_RIGHT) == 0) {
+                    if (!steerTimerArmed) {
+                        ArmSteerTimer(CLEAR_DWELL_MS);
+                    }
+                } else {
+                    StopSteerTimer();
+                }
+            }
+            ThisEvent.EventType = ES_NO_EVENT;
+            break;
+        }
+
+        case ES_TIMEOUT:
+            if (ThisEvent.EventParam == PERIM_STATE_TIMER) {
+                if (TakeValidStateTimeout()) {
+                    if (nibbleOnly) {
+                        uint8_t front = Sluggy_GetCachedTapeMask() & TAPE_FRONT_MASK;
+
+                        nibbleOnly = FALSE;
+                        if (IsWideFront(front)) {
+                            fromCorner = FALSE;
+                            nextState  = Perim_BackOff;
+                        } else {
+                            nextState  = Perim_Follow;
+                        }
+                        makeTransition = TRUE;
+                    } else if (!phaseDone) {
+                        phaseDone = TRUE;
+                        ArmStateTimer(ENTRY_PIVOT_MAX_MS - ENTRY_PIVOT_MIN_MS);
+                        if ((Sluggy_GetCachedTapeMask() & FRONT_CENTER_RIGHT) == 0) {
+                            ArmSteerTimer(CLEAR_DWELL_MS);
+                        }
+                    } else {
+                        nextState      = Perim_EntryStep;
+                        makeTransition = TRUE;
+                    }
+                }
+                ThisEvent.EventType = ES_NO_EVENT;
+            } else if (ThisEvent.EventParam == PERIM_STEER_TIMER) {
+                if (TakeValidSteerTimeout() && !nibbleOnly && phaseDone &&
+                    ((Sluggy_GetCachedTapeMask() & FRONT_CENTER_RIGHT) == 0)) {
+                    nextState      = Perim_EntryStep;
+                    makeTransition = TRUE;
+                }
+                ThisEvent.EventType = ES_NO_EVENT;
+            }
+            break;
+
+        case ES_EXIT:
+            nibbleOnly = FALSE;
+            StopStateTimer();
+            StopSteerTimer();
+            break;
+
+        default:
+            break;
+        }
+        break;
+
+    case Perim_EntryStep:
         switch (ThisEvent.EventType) {
         case ES_ENTRY: {
-            uint8_t initMask = Sluggy_GetCachedTapeMask();
-            stateEnterMs     = ES_Timer_GetTime();
-            frontSideLatch   = (!(initMask & TAPE_FL_MASK) && (initMask & TAPE_FR_MASK))
-                               ? SIDE_OUTSIDE : SIDE_INSIDE;
-            rearSideLatch    = (!(initMask & TAPE_RL_MASK) && (initMask & TAPE_RR_MASK))
-                               ? SIDE_OUTSIDE : SIDE_INSIDE;
-            cornerTimerMode  = CORNER_TIMER_NONE;
-            frontBothRecent  = FALSE;
-            lastFrontBothMs  = 0;
-            BannerChecker_ResetTowerLatch();
-            if (ApplyFollowTapeCW(initMask)) {
-                approachBackOnly   = FALSE;
-                cornerTurnFromDrop = FALSE;
-                nextState = Perim_CornerBack;
+            uint8_t front = Sluggy_GetCachedTapeMask() & TAPE_FRONT_MASK;
+
+            stepSawFL = (front == TAPE_FL_MASK);
+            if (stepSawFL) {
+                UpdateLastFlank(front);
+                Sluggy_Drive(STEP_FL_LEFT_SPEED, STEP_FL_RIGHT_SPEED);
+                ArmSteerTimer(STEP_FL_HANDOFF_MS);
+            } else {
+                Sluggy_Drive(STEP_LEFT_SPEED, STEP_RIGHT_SPEED);
+                StopSteerTimer();
+            }
+            ArmStateTimer(ENTRY_STEP_MAX_MS);
+            break;
+        }
+
+        case TAPE_DETECTED:
+        case TAPE_CLEARED: {
+            uint8_t mask  = (uint8_t)ThisEvent.EventParam;
+            uint8_t front = mask & TAPE_FRONT_MASK;
+            uint8_t wide  = IsWideFront(front);
+
+            if (wide) {
+                fromCorner     = FALSE;
+                nextState      = Perim_BackOff;
                 makeTransition = TRUE;
+            } else if ((front & TAPE_FR_MASK) != 0) {
+                nibbleOnly     = FALSE;
+                nextState      = Perim_EntryPivotCW;
+                makeTransition = TRUE;
+            } else if ((front & TAPE_FC_MASK) != 0) {
+                if ((mask & TAPE_RC_MASK) != 0) {
+                    nextState = Perim_Follow;
+                } else {
+                    nibbleOnly = TRUE;
+                    nextState  = Perim_EntryPivotCW;
+                }
+                makeTransition = TRUE;
+            } else if (front == TAPE_FL_MASK) {
+                UpdateLastFlank(front);
+                Sluggy_Drive(STEP_FL_LEFT_SPEED, STEP_FL_RIGHT_SPEED);
+                if (!stepSawFL) {
+                    stepSawFL = TRUE;
+                    ArmSteerTimer(STEP_FL_HANDOFF_MS);
+                }
+            } else {
+                if (stepSawFL) {
+                    fromCorner     = TRUE;
+                    nextState      = Perim_BackOff;
+                    makeTransition = TRUE;
+                } else {
+                    Sluggy_Drive(STEP_LEFT_SPEED, STEP_RIGHT_SPEED);
+                }
+            }
+            ThisEvent.EventType = ES_NO_EVENT;
+            break;
+        }
+
+        case ES_TIMEOUT:
+            if (ThisEvent.EventParam == PERIM_STEER_TIMER) {
+                if (TakeValidSteerTimeout() &&
+                    ((Sluggy_GetCachedTapeMask() & TAPE_FRONT_MASK) == TAPE_FL_MASK)) {
+                    nextState      = Perim_Follow;
+                    makeTransition = TRUE;
+                }
+                ThisEvent.EventType = ES_NO_EVENT;
+            } else if (ThisEvent.EventParam == PERIM_STATE_TIMER) {
+                if (TakeValidStateTimeout()) {
+                    nextState      = Perim_Seek;
+                    makeTransition = TRUE;
+                }
+                ThisEvent.EventType = ES_NO_EVENT;
+            }
+            break;
+
+        case ES_EXIT:
+            StopStateTimer();
+            StopSteerTimer();
+            break;
+
+        default:
+            break;
+        }
+        break;
+
+    case Perim_Follow:
+        switch (ThisEvent.EventType) {
+        case ES_ENTRY: {
+            uint32_t now   = ES_Timer_GetTime();
+            uint8_t  mask  = Sluggy_GetCachedTapeMask();
+            uint8_t  front = mask & TAPE_FRONT_MASK;
+
+            lastCenterSeenMs = now;
+            UpdateWallAlignment(mask, now);
+
+            if (front == 0) {
+                bridgingGap = TRUE;
+                wallAligned = FALSE;
+                DriveGapBridge();
+                ArmStateTimer((mask & TAPE_RC_MASK) ? BRIDGE_GAP_RC_MS : BRIDGE_GAP_MS);
+                ArmSteerTimer(FOLLOW_TRIM_MS);
+            } else {
+                bridgingGap = FALSE;
+                StopStateTimer();
+                SubPerimeter_Steer(mask, (mask & TAPE_RC_MASK) ? FOLLOW_SPEED : ENTRY_SPEED);
+                ArmSteerTimer(FOLLOW_TRIM_MS);
             }
             break;
         }
 
         case TAPE_DETECTED:
-        case TAPE_CLEARED:
-            if (ApplyFollowTapeCW((uint8_t)ThisEvent.EventParam)) {
-                approachBackOnly   = FALSE;
-                cornerTurnFromDrop = FALSE;
-                nextState = Perim_CornerBack;
+        case TAPE_CLEARED: {
+            uint32_t now   = ES_Timer_GetTime();
+            uint8_t  mask  = (uint8_t)ThisEvent.EventParam;
+            uint8_t  front = mask & TAPE_FRONT_MASK;
+            uint8_t  wide  = IsWideFront(front);
+
+            UpdateWallAlignment(mask, now);
+
+            if (wide) {
+                fromCorner     = FALSE;
+                nextState      = Perim_BackOff;
                 makeTransition = TRUE;
+            } else if (front == 0) {
+                if (!bridgingGap) {
+                    bridgingGap = TRUE;
+                    DriveGapBridge();
+                    ArmStateTimer((mask & TAPE_RC_MASK) ? BRIDGE_GAP_RC_MS : BRIDGE_GAP_MS);
+                }
+                if (!steerTimerArmed) {
+                    ArmSteerTimer(FOLLOW_TRIM_MS);
+                }
+            } else {
+                if (bridgingGap) {
+                    bridgingGap = FALSE;
+                    StopStateTimer();
+                }
+                SubPerimeter_Steer(mask, (mask & TAPE_RC_MASK) ? FOLLOW_SPEED : ENTRY_SPEED);
+                if (!steerTimerArmed) {
+                    ArmSteerTimer(FOLLOW_TRIM_MS);
+                }
             }
             ThisEvent.EventType = ES_NO_EVENT;
             break;
+        }
 
         case ES_TIMEOUT:
-            if (ThisEvent.EventParam == NAV_TIMER) {
-                CornerTimerMode_t firedMode = cornerTimerMode;
-                ThisEvent.EventType = ES_NO_EVENT;
-                if (firedMode == CORNER_TIMER_NONE) {
-                    break;
-                }
-                cornerTimerMode = CORNER_TIMER_NONE;
-                if ((firedMode == CORNER_TIMER_OUTER_DROP) && !onOuterPerimeter) {
-                    // Suspected '+' cross tip: probe ~90 deg CW without backing onto cross arm
-                    cornerTurnFromDrop = TRUE;
-                    nextState = Perim_CornerTurnCW;
-                } else {
-                    // Confirmed Outer Perimeter corner (or 11 corner): ALWAYS back up safely first!
-                    approachBackOnly   = FALSE;
-                    cornerTurnFromDrop = FALSE;
-                    nextState = Perim_CornerBack;
-                }
-                makeTransition = TRUE;
-            } else if (ThisEvent.EventParam == TAPE_LOST_TIMER) {
-                if (tapeLostTimerActive) {
-                    tapeLostTimerActive = FALSE;
-                    if ((Sluggy_GetCachedTapeMask() & TAPE_REAR_MASK) != 0) {
-                        approachBackOnly = FALSE;
-                        cornerTurnFromDrop = FALSE;
-                        nextState = Perim_CornerBack;
-                    } else {
-                        nextState = onOuterPerimeter ? Perim_DriveToWall : Perim_EscapeCross;
-                    }
+            if (ThisEvent.EventParam == PERIM_STATE_TIMER) {
+                if (TakeValidStateTimeout()) {
+                    fromCorner     = TRUE;
+                    nextState      = Perim_BackOff;
                     makeTransition = TRUE;
                 }
                 ThisEvent.EventType = ES_NO_EVENT;
-            }
-            break;
+            } else if (ThisEvent.EventParam == PERIM_STEER_TIMER) {
+                if (TakeValidSteerTimeout()) {
+                    uint32_t now   = ES_Timer_GetTime();
+                    uint8_t  mask  = Sluggy_GetCachedTapeMask();
+                    uint8_t  front = mask & TAPE_FRONT_MASK;
 
-        case ES_EXIT:
-            SetTapeLostTimer(FALSE);
-            SetCornerTimer(CORNER_TIMER_NONE, 0);
-            BannerChecker_ResetTowerLatch();
-            break;
+                    UpdateWallAlignment(mask, now);
 
-        default:
-            break;
-        }
-        break;
-
-    case Perim_CornerBack:
-        switch (ThisEvent.EventType) {
-        case ES_ENTRY:
-            Sluggy_Drive(PERIM_CORNER_BACK_SPEED, PERIM_CORNER_BACK_SPEED);
-            ES_Timer_InitTimer(NAV_TIMER, approachBackOnly ? APPROACH_BACK_MS : CORNER_BACK_MS);
-            break;
-
-        case ES_TIMEOUT:
-            if (ThisEvent.EventParam == NAV_TIMER) {
-                if (approachBackOnly) {
-                    approachBackOnly = FALSE;
-                    nextState = Perim_AlignCW;
-                } else {
-                    nextState = Perim_CornerTurnCW;
+                    if (bridgingGap && (front == 0)) {
+                        DriveGapBridge();
+                        ArmSteerTimer(FOLLOW_TRIM_MS);
+                    } else if (!bridgingGap && (front != 0) && !IsWideFront(front)) {
+                        if (((front & TAPE_FC_MASK) == 0) &&
+                            ((uint32_t)(now - lastCenterSeenMs) >= FLANK_STUCK_MAX_MS)) {
+                            if (front == TAPE_FR_MASK) {
+                                nibbleOnly = FALSE;
+                                nextState  = Perim_EntryPivotCW;
+                            } else {
+                                fromCorner = FALSE;
+                                nextState  = Perim_BackOff;
+                            }
+                            makeTransition = TRUE;
+                        } else {
+                            SubPerimeter_Steer(mask, (mask & TAPE_RC_MASK) ? FOLLOW_SPEED : ENTRY_SPEED);
+                            ArmSteerTimer(FOLLOW_TRIM_MS);
+                        }
+                    }
                 }
-                makeTransition = TRUE;
                 ThisEvent.EventType = ES_NO_EVENT;
             }
             break;
 
         case ES_EXIT:
-            ES_Timer_StopTimer(NAV_TIMER);
+            bridgingGap = FALSE;
+            wallAligned = FALSE;
+            StopStateTimer();
+            StopSteerTimer();
             break;
 
         default:
@@ -583,47 +939,88 @@ ES_Event RunSubPerimeterHSM(ES_Event ThisEvent)
 
     case Perim_CornerTurnCW:
         switch (ThisEvent.EventType) {
-        case ES_ENTRY: {
-            uint16_t minTurnMs = cornerTurnFromDrop ? OUTER_DROP_MIN_TURN_MS : CORNER_MIN_TURN_MS;
-            cornerTurnFromDrop = FALSE;
-            stateEnterMs       = ES_Timer_GetTime();
-            turnMinDone        = FALSE;
-            Sluggy_Drive(PERIM_CORNER_TURN_SPEED, PERIM_TURN_INNER_SPEED);
-            ES_Timer_InitTimer(NAV_TIMER, minTurnMs);
+        case ES_ENTRY:
+            BannerChecker_ResetTowerLatch();
+            sawCornerLeg = FALSE;
+            cornerPhase  = 0;
+            Sluggy_Drive(TURN_SPEED, -TURN_SPEED);
+            ArmStateTimer(CORNER_BLANK_MS);
+            StopSteerTimer();
+            break;
+
+        case TAPE_DETECTED:
+        case TAPE_CLEARED: {
+            uint8_t front = (uint8_t)ThisEvent.EventParam & TAPE_FRONT_MASK;
+            uint8_t wide  = IsWideFront(front);
+
+            UpdateLastFlank(front);
+            if (cornerPhase >= 1) {
+                if (front != 0) {
+                    sawCornerLeg = TRUE;
+                    StopSteerTimer();
+                    if ((cornerPhase >= 2) && !wide &&
+                        ((front == TAPE_FC_MASK) || (front == (TAPE_FL_MASK | TAPE_FC_MASK)))) {
+                        nextState      = Perim_Follow;
+                        makeTransition = TRUE;
+                    }
+                } else {
+                    if ((cornerPhase >= 2) && sawCornerLeg && !steerTimerArmed) {
+                        ArmSteerTimer(CLEAR_DWELL_MS);
+                    }
+                }
+            }
+            ThisEvent.EventType = ES_NO_EVENT;
             break;
         }
 
-        case TAPE_DETECTED:
-        case TAPE_CLEARED:
-            if (turnMinDone &&
-                ((!(ThisEvent.EventParam & TAPE_FL_MASK) && (ThisEvent.EventParam & TAPE_FR_MASK)) ||
-                 (onOuterPerimeter && ((ThisEvent.EventParam & TAPE_FR_MASK) != 0)))) {
-                nextState = Perim_FollowTapeCW;
-                makeTransition = TRUE;
-                ThisEvent.EventType = ES_NO_EVENT;
-            }
-            break;
-
         case ES_TIMEOUT:
-            if (ThisEvent.EventParam == NAV_TIMER) {
-                uint8_t curMask = Sluggy_GetCachedTapeMask();
-                if (!turnMinDone) {
-                    turnMinDone = TRUE;
-                    if ((!(curMask & TAPE_FL_MASK) && (curMask & TAPE_FR_MASK)) ||
-                        (onOuterPerimeter && ((curMask & TAPE_FR_MASK) != 0))) {
-                        nextState = Perim_FollowTapeCW;
+            if (ThisEvent.EventParam == PERIM_STATE_TIMER) {
+                if (TakeValidStateTimeout()) {
+                    uint8_t front = Sluggy_GetCachedTapeMask() & TAPE_FRONT_MASK;
+                    uint8_t wide  = IsWideFront(front);
+
+                    if (cornerPhase == 0) {
+                        cornerPhase  = 1;
+                        sawCornerLeg = (front != 0);
+                        ArmStateTimer(CORNER_TURN_MIN_MS - CORNER_BLANK_MS);
+                    } else if (cornerPhase == 1) {
+                        cornerPhase = 2;
+                        if (front != 0) {
+                            sawCornerLeg = TRUE;
+                        }
+                        if (!wide &&
+                            ((front == TAPE_FC_MASK) || (front == (TAPE_FL_MASK | TAPE_FC_MASK)))) {
+                            nextState      = Perim_Follow;
+                            makeTransition = TRUE;
+                        } else {
+                            ArmStateTimer(CORNER_DEADEND_MS - CORNER_TURN_MIN_MS);
+                            if (sawCornerLeg && (front == 0)) {
+                                ArmSteerTimer(CLEAR_DWELL_MS);
+                            }
+                        }
+                    } else if (cornerPhase == 2) {
+                        if (!sawCornerLeg && (front == 0)) {
+                            nextState      = Perim_Seek;
+                            makeTransition = TRUE;
+                        } else {
+                            sawCornerLeg = TRUE;
+                            cornerPhase  = 3;
+                            ArmStateTimer(CORNER_TURN_MAX_MS - CORNER_DEADEND_MS);
+                            if ((front == 0) && !steerTimerArmed) {
+                                ArmSteerTimer(CLEAR_DWELL_MS);
+                            }
+                        }
+                    } else {
+                        nextState      = Perim_EntryStep;
                         makeTransition = TRUE;
-                    } else {
-                        ES_Timer_InitTimer(NAV_TIMER,
-                            onOuterPerimeter ? CORNER_SEEK_OUTER_MS : CORNER_SEEK_CROSS_MS);
                     }
-                } else {
-                    if ((curMask & (TAPE_FL_MASK | TAPE_FR_MASK)) == 0) {
-                        // Pivot ended on white. Follow would arc and pivot again.
-                        nextState = onOuterPerimeter ? Perim_DriveToWall : Perim_EscapeCross;
-                    } else {
-                        nextState = Perim_FollowTapeCW;
-                    }
+                }
+                ThisEvent.EventType = ES_NO_EVENT;
+            } else if (ThisEvent.EventParam == PERIM_STEER_TIMER) {
+                if (TakeValidSteerTimeout() &&
+                    (cornerPhase >= 2) && sawCornerLeg &&
+                    ((Sluggy_GetCachedTapeMask() & TAPE_FRONT_MASK) == 0)) {
+                    nextState      = Perim_EntryStep;
                     makeTransition = TRUE;
                 }
                 ThisEvent.EventType = ES_NO_EVENT;
@@ -631,7 +1028,8 @@ ES_Event RunSubPerimeterHSM(ES_Event ThisEvent)
             break;
 
         case ES_EXIT:
-            ES_Timer_StopTimer(NAV_TIMER);
+            StopStateTimer();
+            StopSteerTimer();
             break;
 
         default:

@@ -23,11 +23,4 @@ ES_Event RunSubTowerHSM(ES_Event ThisEvent);
  */
 uint8_t SubTower_IsFrontOutside(void);
 
-/**
- * @brief Next InitSubTowerHSM() was requested during a perimeter corner turn.
- *        fireNow starts at the shot; otherwise the crawl begins without treating
- *        the mid-turn tape sample as an immediate abort.
- */
-void SubTower_NotifyFromCorner(uint8_t fireNow);
-
 #endif /* SUB_TOWER_HSM_H */

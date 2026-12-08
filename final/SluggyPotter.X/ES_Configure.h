@@ -173,15 +173,20 @@ static const char *EventNames[] = {
 #define TIMER2_RESP_FUNC  PostSluggyHSM
 #define TIMER3_RESP_FUNC  PostSluggyHSM
 #define TIMER4_RESP_FUNC  PostSluggyHSM
-#define TIMER5_RESP_FUNC  PostSluggyHSM
+#define TIMER5_RESP_FUNC  TIMER_UNUSED
 #define TIMER6_RESP_FUNC  PostSluggyHSM
 #define TIMER7_RESP_FUNC  PostSluggyHSM
 #define TIMER8_RESP_FUNC  TIMER_UNUSED
 #define TIMER9_RESP_FUNC  TIMER_UNUSED
 #define TIMER10_RESP_FUNC TIMER_UNUSED
 #endif
+#if defined(BENCH_TEST_MOTORS) || (!defined(COMPETITION_MODE) && !defined(BENCH_TEST_LANE_TOWER))
 #define TIMER11_RESP_FUNC TIMER_UNUSED
 #define TIMER12_RESP_FUNC TIMER_UNUSED
+#else
+#define TIMER11_RESP_FUNC PostSluggyHSM
+#define TIMER12_RESP_FUNC PostSluggyHSM
+#endif
 #define TIMER13_RESP_FUNC TIMER_UNUSED
 #define TIMER14_RESP_FUNC TIMER_UNUSED
 #define TIMER15_RESP_FUNC TIMER_UNUSED
@@ -193,13 +198,14 @@ static const char *EventNames[] = {
 #define LAUNCHER_TIMER        2  /* Flywheel spin-up & 45-deg gate timing */
 #define COLLISION_TIMER       3  /* Watchdog to ensure contact broken < 5 s */
 #define MATCH_TIMER           4  /* 2-minute (120,000 ms) competition round timer */
-#define TAPE_LOST_TIMER       5  /* Center '+' cross escape timer (700 ms) */
 #define BEACON_SAMPLE_TIMER   6  /* Spare/unused (Z-07 digital-only beacon mode) */
 #define TOWER_COOLDOWN_TIMER  7  /* Leave-zone timer to avoid re-shooting same tower */
 #define TEST_DASHBOARD_TIMER  7  /* Periodic 1000 ms dashboard when COMPETITION_MODE is off */
 #define MOTOR_KEY_TIMER       8  /* Periodic 50 ms serial key poll for MotorTestService */
 #define MOTOR_STEP_TIMER      9  /* Step duration timer for MotorTestService */
 #define SERVO_SWEEP_TIMER    10  /* Auto-sweep timer for MG90S servo test */
+#define PERIM_STEER_TIMER    11  /* SubPerimeterHSM short dwell / gap / analog trim timer */
+#define PERIM_STATE_TIMER    12  /* SubPerimeterHSM maneuver & phase duration timer */
 
 /****************************************************************************/
 // Maximum and active number of services (up to 8 supported)

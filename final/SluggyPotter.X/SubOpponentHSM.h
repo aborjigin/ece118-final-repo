@@ -11,7 +11,7 @@
 #include "ES_Configure.h"
 #include "ES_Events.h"
 
-uint8_t InitSubOpponentHSM(void);
+uint8_t InitSubOpponentHSM(uint8_t onLeadingEdge);
 ES_Event RunSubOpponentHSM(ES_Event ThisEvent);
 
 #endif /* SUB_OPPONENT_HSM_H */

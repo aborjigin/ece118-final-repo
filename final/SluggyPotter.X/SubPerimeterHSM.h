@@ -1,10 +1,9 @@
 /****************************************************************************
  * File:   SubPerimeterHSM.h
  * Description:
- *   Sub-HSM for 4-sensor Clockwise (CW) perimeter tape following and center
- *   '+' cross rejection. Keeps the left-facing shooter & V-8 banner sensor
- *   aimed squarely outward toward the Slime Towers while preventing out-of-
- *   bounds disqualification via the FL=White / FR=Black overhang guard.
+ *   Event-driven ES_Framework Sub-HSM for clockwise perimeter tape capture
+ *   and following using 3 front tape sensors (FL=V05, FC=V06, FR=V07) and
+ *   1 rear-center tape sensor (RC=W04).
  ****************************************************************************/
 
 #ifndef SUB_PERIMETER_HSM_H
@@ -14,20 +13,33 @@
 #include "ES_Configure.h"
 #include "ES_Events.h"
 
-uint8_t InitSubPerimeterHSM(void);
+/**
+ * @brief Initializes SubPerimeterHSM and transitions from InitPSubState.
+ * @param resumeFollowing TRUE when resuming after a Slime Tower volley.
+ */
+uint8_t InitSubPerimeterHSM(uint8_t resumeFollowing);
+
+/**
+ * @brief Runs the event-driven SubPerimeterHSM state machine.
+ */
 ES_Event RunSubPerimeterHSM(ES_Event ThisEvent);
 
 /**
- * @brief Hints to the next InitSubPerimeterHSM() that control is returning from
- *        wall-adjacent SubTowerHSM (not from the open arena interior), and whether
- *        FL was already outside the perimeter tape.
+ * @brief Proportional 3-front (FL, FC, FR) tape follower. Stops motors and
+ *        returns TRUE when all front sensors leave tape or both flanks (FL+FR)
+ *        are active simultaneously.
  */
-void SubPerimeter_NotifyFromWall(uint8_t wasOutsideTape);
+uint8_t SubPerimeter_Steer(uint8_t tapeMask, int8_t speed);
 
 /**
- * @brief Resets persistent outer-perimeter confirmation state at the start
- *        of a match (preserved across EngageTower / Avoidance re-entries).
+ * @brief Returns TRUE after sustained FC+RC alignment while following tape.
  */
-void SubPerimeter_ResetMatch(void);
+uint8_t SubPerimeter_IsWallStable(void);
+
+/**
+ * @brief Returns TRUE when actively tracking perimeter tape in Perim_Follow
+ *        (blocking false open-air triggers during seek/backoff/turns).
+ */
+uint8_t SubPerimeter_CanEngageBanner(void);
 
 #endif /* SUB_PERIMETER_HSM_H */
