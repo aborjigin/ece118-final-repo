@@ -27,7 +27,7 @@
 /*******************************************************************************
  * MODULE #DEFINES                                                             *
  ******************************************************************************/
-#define TOWER_CRAWL_SPEED       50      /* Smooth CW crawl along tower face (%) */
+#define TOWER_CRAWL_SPEED       60      /* Smooth CW crawl along tower face (%) */
 #define TOWER_CRAWL_TIMEOUT_MS  1800    /* Safety abort if banner missed */
 
 #define TOWER_SPINUP_MS         550     /* Full dual flywheel spin-up settle (ms) */
@@ -36,8 +36,8 @@
 #define TOWER_RELOAD_WAIT_MS    450     /* Pause before next 550 ms SpinUp (~1.0 s total) */
 #define TOWER_SHOTS_PER_VOLLEY  2       /* 1 required + 1 spare insurance */
 
-#define TOWER_LEAVE_SPEED       56      /* Cruise speed leaving scored tower (%) */
-#define TOWER_LEAVE_COOLDOWN_MS 1100    /* ~18 in CW travel past 12" tower */
+#define TOWER_LEAVE_SPEED       66      /* Cruise speed leaving scored tower (%) */
+#define TOWER_LEAVE_COOLDOWN_MS 950     /* ~18 in CW travel past 12" tower */
 
 typedef enum {
     InitPSubState,

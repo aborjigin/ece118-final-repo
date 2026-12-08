@@ -1,9 +1,9 @@
 /****************************************************************************
  * File:   SubPerimeterHSM.h
  * Description:
- *   Sub-HSM for four-sensor Clockwise (CW) perimeter tape following and center
- *   '+' cross recovery. FC and RC track the tape centerline, keeping the
- *   left-facing shooter toward the towers during clockwise travel.
+ *   Event-driven ES_Framework Sub-HSM for clockwise perimeter tape capture
+ *   and following using 3 front tape sensors (FL=V05, FC=V06, FR=V07) and
+ *   1 rear-center tape sensor (RC=W04).
  ****************************************************************************/
 
 #ifndef SUB_PERIMETER_HSM_H
@@ -13,15 +13,33 @@
 #include "ES_Configure.h"
 #include "ES_Events.h"
 
-/* Drives along the centerline. Stops and returns TRUE for lost tape or a corner. */
-uint8_t SubPerimeter_Steer(uint8_t tapeMask, int8_t speed);
-/* Allow a robot already traveling along the line to resume using its front row. */
+/**
+ * @brief Initializes SubPerimeterHSM and transitions from InitPSubState.
+ * @param resumeFollowing TRUE when resuming after a Slime Tower volley.
+ */
 uint8_t InitSubPerimeterHSM(uint8_t resumeFollowing);
+
+/**
+ * @brief Runs the event-driven SubPerimeterHSM state machine.
+ */
 ES_Event RunSubPerimeterHSM(ES_Event ThisEvent);
 
 /**
- * @brief Returns TRUE after a sustained lock on both center sensors.
+ * @brief Proportional 3-front (FL, FC, FR) tape follower. Stops motors and
+ *        returns TRUE when all front sensors leave tape or both flanks (FL+FR)
+ *        are active simultaneously.
+ */
+uint8_t SubPerimeter_Steer(uint8_t tapeMask, int8_t speed);
+
+/**
+ * @brief Returns TRUE after sustained FC+RC alignment while following tape.
  */
 uint8_t SubPerimeter_IsWallStable(void);
+
+/**
+ * @brief Returns TRUE when actively tracking perimeter tape in Perim_Follow
+ *        (blocking false open-air triggers during seek/backoff/turns).
+ */
+uint8_t SubPerimeter_CanEngageBanner(void);
 
 #endif /* SUB_PERIMETER_HSM_H */

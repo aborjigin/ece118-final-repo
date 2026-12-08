@@ -78,6 +78,7 @@ static uint8_t towerVolleys    = 0;
 static uint8_t ballsRemaining  = MAX_AMMO_BALLS;
 static uint8_t avoidFromOpponent = FALSE;
 static uint8_t resumePerimeterAfterTower = FALSE;
+static uint8_t opponentFromBeaconEdge    = FALSE;
 #ifndef BENCH_TEST_LANE_TOWER
 static uint8_t opponentScanRetried = FALSE;
 #endif
@@ -165,6 +166,7 @@ ES_Event RunSluggyHSM(ES_Event ThisEvent)
                 ballsRemaining    = MAX_AMMO_BALLS;
                 avoidFromOpponent = FALSE;
                 resumePerimeterAfterTower = FALSE;
+                opponentFromBeaconEdge    = FALSE;
 #ifndef BENCH_TEST_LANE_TOWER
                 opponentScanRetried = FALSE;
 #endif
@@ -216,7 +218,8 @@ ES_Event RunSluggyHSM(ES_Event ThisEvent)
             if (ThisEvent.EventType == ES_ENTRY) {
                 avoidFromOpponent = FALSE;
                 Sluggy_SetLEDs(LED_BANK3, 0x01);
-                InitSubOpponentHSM();
+                InitSubOpponentHSM(opponentFromBeaconEdge);
+                opponentFromBeaconEdge = FALSE;
             } else {
                 ThisEvent = RunSubOpponentHSM(ThisEvent);
 
@@ -291,7 +294,8 @@ ES_Event RunSluggyHSM(ES_Event ThisEvent)
                 case BEACON_FOUND:
                     if (towerVolleys >= MIN_TOWER_VOLLEYS && opponentVolleys == 0 &&
                         !opponentScanRetried && ballsRemaining > 0) {
-                        opponentScanRetried = TRUE;
+                        opponentScanRetried    = TRUE;
+                        opponentFromBeaconEdge = TRUE;
                         nextState = OpponentStrikeState;
                         makeTransition = TRUE;
                     }
@@ -301,15 +305,22 @@ ES_Event RunSluggyHSM(ES_Event ThisEvent)
 
 #if !HAS_TRACK_WIRE
                 case TOWER_BODY_SEEN:
-                case BANNER_FOUND:
-                    // A confirmed stripe can arrive before both tape centers lock.
+                case BANNER_FOUND: {
+                    // Require active tape following (not Seek/BackOff/Turn) so off-tape
+                    // reflections cannot latch open-air dark into a false BANNER_FOUND.
+                    uint8_t canEngage =
+                        ((ThisEvent.EventType == TOWER_BODY_SEEN) && SubPerimeter_IsWallStable()) ||
+                        ((ThisEvent.EventType == BANNER_FOUND) && SubPerimeter_CanEngageBanner());
+                    if ((ThisEvent.EventType == TOWER_BODY_SEEN) && !SubPerimeter_CanEngageBanner()) {
+                        BannerChecker_ResetTowerLatch();
+                    }
 #ifdef BENCH_TEST_LANE_TOWER
-                    if (ThisEvent.EventType == BANNER_FOUND || SubPerimeter_IsWallStable()) {
+                    if (canEngage) {
                         nextState = EngageTowerState;
                         makeTransition = TRUE;
                     }
 #else
-                    if ((ThisEvent.EventType == BANNER_FOUND || SubPerimeter_IsWallStable()) &&
+                    if (canEngage &&
                         (ballsRemaining > 0) &&
                         ((towerVolleys < MIN_TOWER_VOLLEYS) || BothTasksAttempted())) {
                         nextState = EngageTowerState;
@@ -318,6 +329,7 @@ ES_Event RunSluggyHSM(ES_Event ThisEvent)
 #endif
                     ThisEvent.EventType = ES_NO_EVENT;
                     break;
+                }
 
                 case BANNER_LOST:
                     ThisEvent.EventType = ES_NO_EVENT;

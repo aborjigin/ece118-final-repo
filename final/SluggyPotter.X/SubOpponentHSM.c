@@ -3,7 +3,7 @@
  * Description:
  *   Opponent Engagement Sub-HSM (Left-Facing Coaxial Beacon Z-07, Digital Only):
  *     1. Opp_SpinScan:       360-deg slow CW tank spin searching for 2 kHz beacon.
- *     2. Opp_AdvanceAimCW:   Continues CW for 450 ms from the detected edge
+ *     2. Opp_AdvanceAimCW:   Continues CW for 390 ms from the detected edge
  *                            so the wide lobe is centered, then checks Z-07.
  *     3. Opp_SpinUp + Burst: Stops in place, spins the flywheels for 1.65 s,
  *                            then fires 2 balls. No drive toward the opponent.
@@ -20,23 +20,23 @@
 /*******************************************************************************
  * MODULE #DEFINES                                                             *
  ******************************************************************************/
-#define OPP_SCAN_SPEED          62      /* CW spin speed (%) — breaks tank static friction */
+#define OPP_SCAN_SPEED          70      /* CW spin speed (%) — breaks tank static friction */
 
 #define OPP_SCAN_TIMEOUT_MS     5000    /* Max search spin before leaving for the perimeter */
-#define OPP_CLEAR_LOBE_MAX_MS   650     /* Max CCW back-out if starting inside wide beacon lobe */
-#define OPP_AIM_ADVANCE_MS      450     /* Extra CW after the leading edge to center the wide lobe */
+#define OPP_CLEAR_LOBE_MAX_MS   1100    /* Max CW back-out if starting inside wide beacon lobe */
+#define OPP_AIM_ADVANCE_MS      390     /* Extra CW after the leading edge to center the wide lobe */
 
 #define OPP_SPINUP_MS           1650    /* 650 ms settle plus 1 s before the gate opens */
 #define OPP_GATE_FEED_MS        310     /* Full-speed push (~120 ms) + open dwell */
 #define OPP_GATE_RETURN_MS      1350    /* ~1200 ms slow backstroke + margin */
 #define OPP_RELOAD_WAIT_MS      400     /* Pause before the next spin-up */
-#define OPP_ARC_SPEED           60      /* Small left/right aim spread pivot speed (%) */
-#define OPP_ARC_LEFT_MS         130      /* Shot 2: small Left (CCW) arc from center */
+#define OPP_ARC_SPEED           68      /* Small aim spread pivot speed (%) */
+#define OPP_ARC_CW_MS           110     /* Shot 2: small Right (CW) arc from center */
 #define OPP_SHOTS_PER_VOLLEY    2
 
 typedef enum {
     InitPSubState,
-    Opp_ClearLobeCCW,
+    Opp_ClearLobeCW,
     Opp_SpinScan,
     Opp_AdvanceAimCW,
     Opp_SpinUp,
@@ -47,7 +47,7 @@ typedef enum {
 
 static const char *StateNames[] = {
 	"InitPSubState",
-	"Opp_ClearLobeCCW",
+	"Opp_ClearLobeCW",
 	"Opp_SpinScan",
 	"Opp_AdvanceAimCW",
 	"Opp_SpinUp",
@@ -62,18 +62,20 @@ static const char *StateNames[] = {
  ******************************************************************************/
 static SubOpponentHSMState_t CurrentState = InitPSubState;
 static uint8_t  shotsInVolley = 0;
+static uint8_t  startOnLeadingEdge = FALSE;
 static uint32_t aimAdvanceStartMs;
 
 /*******************************************************************************
  * PUBLIC FUNCTIONS                                                            *
  ******************************************************************************/
 
-uint8_t InitSubOpponentHSM(void)
+uint8_t InitSubOpponentHSM(uint8_t onLeadingEdge)
 {
     ES_Event returnEvent;
 
-    shotsInVolley = 0;
-    CurrentState  = InitPSubState;
+    shotsInVolley      = 0;
+    startOnLeadingEdge = (onLeadingEdge != 0) ? TRUE : FALSE;
+    CurrentState       = InitPSubState;
 
     returnEvent = RunSubOpponentHSM(INIT_EVENT);
     if (returnEvent.EventType == ES_NO_EVENT) {
@@ -93,17 +95,22 @@ ES_Event RunSubOpponentHSM(ES_Event ThisEvent)
     case InitPSubState:
         if (ThisEvent.EventType == ES_INIT) {
             shotsInVolley = 0;
-            nextState = SensorService_GetBeacon() ? Opp_ClearLobeCCW : Opp_SpinScan;
-            makeTransition = TRUE;
+            if (startOnLeadingEdge && SensorService_GetBeacon()) {
+                nextState = Opp_AdvanceAimCW;
+            } else {
+                nextState = SensorService_GetBeacon() ? Opp_ClearLobeCW : Opp_SpinScan;
+            }
+            startOnLeadingEdge  = FALSE;
+            makeTransition      = TRUE;
             ThisEvent.EventType = ES_NO_EVENT;
         }
         break;
 
-    case Opp_ClearLobeCCW:
+    case Opp_ClearLobeCW:
         switch (ThisEvent.EventType) {
         case ES_ENTRY:
-            // Started inside wide beacon lobe: back out CCW past leading edge first
-            Sluggy_Drive(-OPP_SCAN_SPEED, OPP_SCAN_SPEED);
+            // Started inside wide beacon lobe: continue CW past trailing edge for clean re-lock
+            Sluggy_Drive(OPP_SCAN_SPEED, -OPP_SCAN_SPEED);
             ES_Timer_InitTimer(NAV_TIMER, OPP_CLEAR_LOBE_MAX_MS);
             break;
 
@@ -111,6 +118,14 @@ ES_Event RunSubOpponentHSM(ES_Event ThisEvent)
             nextState = Opp_SpinScan;
             makeTransition = TRUE;
             ThisEvent.EventType = ES_NO_EVENT;
+            break;
+
+        case ES_TIMEOUT:
+            if (ThisEvent.EventParam == NAV_TIMER) {
+                nextState = SensorService_GetBeacon() ? Opp_SpinUp : Opp_SpinScan;
+                makeTransition = TRUE;
+                ThisEvent.EventType = ES_NO_EVENT;
+            }
             break;
 
         case ES_EXIT:
@@ -275,9 +290,9 @@ ES_Event RunSubOpponentHSM(ES_Event ThisEvent)
         case ES_ENTRY:
             ES_Timer_InitTimer(LAUNCHER_TIMER, OPP_RELOAD_WAIT_MS);
             if (shotsInVolley == 1U) {
-                // Small Left (CCW) arc before Shot 2
-                Sluggy_Drive(-OPP_ARC_SPEED, OPP_ARC_SPEED);
-                ES_Timer_InitTimer(NAV_TIMER, OPP_ARC_LEFT_MS);
+                // Small Right (CW) arc before Shot 2
+                Sluggy_Drive(OPP_ARC_SPEED, -OPP_ARC_SPEED);
+                ES_Timer_InitTimer(NAV_TIMER, OPP_ARC_CW_MS);
             }
             break;
 

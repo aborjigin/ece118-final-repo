@@ -182,10 +182,11 @@ static const char *EventNames[] = {
 #endif
 #if defined(BENCH_TEST_MOTORS) || (!defined(COMPETITION_MODE) && !defined(BENCH_TEST_LANE_TOWER))
 #define TIMER11_RESP_FUNC TIMER_UNUSED
+#define TIMER12_RESP_FUNC TIMER_UNUSED
 #else
 #define TIMER11_RESP_FUNC PostSluggyHSM
+#define TIMER12_RESP_FUNC PostSluggyHSM
 #endif
-#define TIMER12_RESP_FUNC TIMER_UNUSED
 #define TIMER13_RESP_FUNC TIMER_UNUSED
 #define TIMER14_RESP_FUNC TIMER_UNUSED
 #define TIMER15_RESP_FUNC TIMER_UNUSED
@@ -203,7 +204,8 @@ static const char *EventNames[] = {
 #define MOTOR_KEY_TIMER       8  /* Periodic 50 ms serial key poll for MotorTestService */
 #define MOTOR_STEP_TIMER      9  /* Step duration timer for MotorTestService */
 #define SERVO_SWEEP_TIMER    10  /* Auto-sweep timer for MG90S servo test */
-#define PERIM_STEER_TIMER    11  /* Periodic perimeter navigation update */
+#define PERIM_STEER_TIMER    11  /* SubPerimeterHSM short dwell / gap / analog trim timer */
+#define PERIM_STATE_TIMER    12  /* SubPerimeterHSM maneuver & phase duration timer */
 
 /****************************************************************************/
 // Maximum and active number of services (up to 8 supported)
