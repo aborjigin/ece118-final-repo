@@ -16,8 +16,8 @@
  *        shooter and V-4 banner sensor sweep past the Slime Towers.
  *     3. EngageTowerState (SubTowerHSM):
  *        Crawls toward the stripe after body detection or a track wire hit.
- *        A confirmed banner stops the drive and starts the shooter. After
- *        every 4 banner attempts, the robot searches for the opponent again.
+ *        A confirmed banner stops the drive and starts the shooter, then
+ *        returns to the tape. The second opponent search is at 105 s.
  *     4. AvoidanceState (SubAvoidanceHSM):
  *        Breaks contact from any bumper collision within COLLISION_WATCHDOG_MS
  *        (3.0 s < 5.0 s rule) via inward-arc bypass.
@@ -40,10 +40,11 @@
  * MODULE #DEFINES                                                             *
  ******************************************************************************/
 #define MATCH_DURATION_MS           120000  /* 2-minute competition round */
+#define OPP_RETRY_MS                105000  /* Second opponent search, 15 s before the end */
 #define STARTUP_SETTLE_MS           300     /* Switch-flip hand-clear delay before scan */
 #define COLLISION_WATCHDOG_MS       3000    /* Well inside 5-second rule */
 #define MAX_AMMO_BALLS              10      /* Serpentine magazine capacity */
-#define BANNER_ATTEMPTS_BEFORE_OPP  4       /* Opponent retry after this many banner volleys */
+#define OPP_RETRY_TIMER             BEACON_SAMPLE_TIMER
 
 typedef enum {
     InitPState,
@@ -74,13 +75,12 @@ static uint8_t MyPriority;
 
 static uint8_t opponentVolleys = 0;
 static uint8_t towerVolleys    = 0;
-static uint8_t bannerShotAttempts = 0;
 static uint8_t ballsRemaining  = MAX_AMMO_BALLS;
 static uint8_t avoidFromOpponent = FALSE;
 static uint8_t resumePerimeterAfterTower = FALSE;
 static uint8_t opponentFromBeaconEdge    = FALSE;
 #ifndef BENCH_TEST_LANE_TOWER
-static uint8_t opponentScanRetried = FALSE;
+static uint8_t opponentRetryPending = FALSE;
 #endif
 
 /*******************************************************************************
@@ -147,21 +147,35 @@ ES_Event RunSluggyHSM(ES_Event ThisEvent)
         nextState = DoneState;
         makeTransition = TRUE;
         ThisEvent.EventType = ES_NO_EVENT;
+    } else if ((CurrentState != InitPState) && (CurrentState != DoneState) &&
+               (CurrentState != OpponentStrikeState) &&
+               (ThisEvent.EventType == ES_TIMEOUT) &&
+               (ThisEvent.EventParam == OPP_RETRY_TIMER)) {
+        // Second opponent attempt. A banner volley already in progress finishes first.
+        if ((ballsRemaining > 0) && (CurrentState != EngageTowerState)) {
+            opponentFromBeaconEdge = FALSE;
+            resumePerimeterAfterTower = FALSE;
+            opponentRetryPending = FALSE;
+            nextState = OpponentStrikeState;
+            makeTransition = TRUE;
+        } else if (ballsRemaining > 0) {
+            opponentRetryPending = TRUE;
+        }
+        ThisEvent.EventType = ES_NO_EVENT;
     } else
 #endif
     {
         switch (CurrentState) {
         case InitPState:
             if (ThisEvent.EventType == ES_INIT) {
-                opponentVolleys    = 0;
-                towerVolleys       = 0;
-                bannerShotAttempts = 0;
-                ballsRemaining    = MAX_AMMO_BALLS;
+                opponentVolleys = 0;
+                towerVolleys    = 0;
+                ballsRemaining  = MAX_AMMO_BALLS;
                 avoidFromOpponent = FALSE;
                 resumePerimeterAfterTower = FALSE;
                 opponentFromBeaconEdge    = FALSE;
 #ifndef BENCH_TEST_LANE_TOWER
-                opponentScanRetried = FALSE;
+                opponentRetryPending = FALSE;
 #endif
 
 #ifdef BENCH_TEST_LANE_TOWER
@@ -169,6 +183,7 @@ ES_Event RunSluggyHSM(ES_Event ThisEvent)
                 nextState = PerimeterSearchState;
 #else
                 ES_Timer_InitTimer(MATCH_TIMER, MATCH_DURATION_MS);
+                ES_Timer_InitTimer(OPP_RETRY_TIMER, OPP_RETRY_MS);
 
                 // Brief hand-clear delay after power-on before spinning for opponent lock
                 nextState = StartupSettleState;
@@ -373,7 +388,6 @@ ES_Event RunSluggyHSM(ES_Event ThisEvent)
 
                 case VOLLEY_COMPLETE:
                     towerVolleys++;
-                    bannerShotAttempts++;
 #ifdef BENCH_TEST_LANE_TOWER
                     printf("[%lu ms] TEST VOLLEY_COMPLETE (towers=%u) -> PerimeterSearchState\r\n",
                             (unsigned long)ES_Timer_GetTime(),
@@ -384,7 +398,8 @@ ES_Event RunSluggyHSM(ES_Event ThisEvent)
                     if (ballsRemaining == 0) {
                         nextState = DoneState;
                         resumePerimeterAfterTower = FALSE;
-                    } else if ((bannerShotAttempts % BANNER_ATTEMPTS_BEFORE_OPP) == 0) {
+                    } else if (opponentRetryPending) {
+                        opponentRetryPending = FALSE;
                         opponentFromBeaconEdge = FALSE;
                         nextState = OpponentStrikeState;
                         resumePerimeterAfterTower = FALSE;
@@ -399,7 +414,18 @@ ES_Event RunSluggyHSM(ES_Event ThisEvent)
 
                 case ES_TIMEOUT:
                     if (ThisEvent.EventParam == NAV_TIMER) {
+#ifndef BENCH_TEST_LANE_TOWER
+                        if (opponentRetryPending && (ballsRemaining > 0)) {
+                            opponentRetryPending = FALSE;
+                            opponentFromBeaconEdge = FALSE;
+                            nextState = OpponentStrikeState;
+                            resumePerimeterAfterTower = FALSE;
+                        } else {
+                            nextState = PerimeterSearchState;
+                        }
+#else
                         nextState = PerimeterSearchState;
+#endif
                         makeTransition = TRUE;
                         ThisEvent.EventType = ES_NO_EVENT;
                     }
@@ -442,10 +468,11 @@ ES_Event RunSluggyHSM(ES_Event ThisEvent)
                     if ((ThisEvent.EventParam == NAV_TIMER) ||
                         (ThisEvent.EventParam == COLLISION_TIMER)) {
 #ifndef BENCH_TEST_LANE_TOWER
-                        if (avoidFromOpponent && (opponentVolleys == 0) &&
-                            !opponentScanRetried && (ballsRemaining > 0)) {
-                            opponentScanRetried = TRUE;
+                        if (opponentRetryPending && (ballsRemaining > 0)) {
+                            opponentRetryPending = FALSE;
+                            opponentFromBeaconEdge = FALSE;
                             nextState = OpponentStrikeState;
+                            resumePerimeterAfterTower = FALSE;
                         } else {
                             nextState = PerimeterSearchState;
                         }

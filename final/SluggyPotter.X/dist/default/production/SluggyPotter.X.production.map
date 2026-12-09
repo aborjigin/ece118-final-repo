@@ -7,99 +7,99 @@ Archive member included to satisfy reference by file (symbol)
 /Applications/microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/libgcc.a(floatunsisf.o)
                               build/default/production/_ext/720413242/AD.o (__floatunsisf)
 /Applications/microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib/libpic32.a(default-bootstrap-exception-handler.o)
-                              /var/folders/k8/rpk8n9qj5j90j9h8dyfljlnm0000gp/T//ccPi0wth.o (_bootstrap_exception_handler)
+                              /var/folders/k8/rpk8n9qj5j90j9h8dyfljlnm0000gp/T//ccqqSHDX.o (_bootstrap_exception_handler)
 /Applications/microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib/libpic32.a(default-on-reset.o)
-                              /var/folders/k8/rpk8n9qj5j90j9h8dyfljlnm0000gp/T//ccPi0wth.o (_on_reset)
+                              /var/folders/k8/rpk8n9qj5j90j9h8dyfljlnm0000gp/T//ccqqSHDX.o (_on_reset)
 /Applications/microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib/libpic32.a(default-on-bootstrap.o)
-                              /var/folders/k8/rpk8n9qj5j90j9h8dyfljlnm0000gp/T//ccPi0wth.o (_on_bootstrap)
+                              /var/folders/k8/rpk8n9qj5j90j9h8dyfljlnm0000gp/T//ccqqSHDX.o (_on_bootstrap)
 /Applications/microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib/libpic32.a(default-nmi-handler.o)
-                              /var/folders/k8/rpk8n9qj5j90j9h8dyfljlnm0000gp/T//ccPi0wth.o (_nmi_handler)
+                              /var/folders/k8/rpk8n9qj5j90j9h8dyfljlnm0000gp/T//ccqqSHDX.o (_nmi_handler)
 /Applications/microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib/libpic32.a(pic32_data_init_core.o)
-                              /var/folders/k8/rpk8n9qj5j90j9h8dyfljlnm0000gp/T//ccPi0wth.o (__pic32_data_init)
+                              /var/folders/k8/rpk8n9qj5j90j9h8dyfljlnm0000gp/T//ccqqSHDX.o (__pic32_data_init)
 /Applications/microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib/libpic32.a(general-exception.o)
-                              /var/folders/k8/rpk8n9qj5j90j9h8dyfljlnm0000gp/T//ccPi0wth.o (_general_exception_context)
+                              /var/folders/k8/rpk8n9qj5j90j9h8dyfljlnm0000gp/T//ccqqSHDX.o (_general_exception_context)
 /Applications/microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib/libpic32.a(vector0.o)
-                              /var/folders/k8/rpk8n9qj5j90j9h8dyfljlnm0000gp/T//ccEKIuzs.o (__vector_dispatch_0)
+                              /var/folders/k8/rpk8n9qj5j90j9h8dyfljlnm0000gp/T//ccCh9jnY.o (__vector_dispatch_0)
 /Applications/microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib/libpic32.a(vector1.o)
-                              /var/folders/k8/rpk8n9qj5j90j9h8dyfljlnm0000gp/T//ccEKIuzs.o (__vector_dispatch_1)
+                              /var/folders/k8/rpk8n9qj5j90j9h8dyfljlnm0000gp/T//ccCh9jnY.o (__vector_dispatch_1)
 /Applications/microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib/libpic32.a(vector2.o)
-                              /var/folders/k8/rpk8n9qj5j90j9h8dyfljlnm0000gp/T//ccEKIuzs.o (__vector_dispatch_2)
+                              /var/folders/k8/rpk8n9qj5j90j9h8dyfljlnm0000gp/T//ccCh9jnY.o (__vector_dispatch_2)
 /Applications/microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib/libpic32.a(vector3.o)
-                              /var/folders/k8/rpk8n9qj5j90j9h8dyfljlnm0000gp/T//ccEKIuzs.o (__vector_dispatch_3)
+                              /var/folders/k8/rpk8n9qj5j90j9h8dyfljlnm0000gp/T//ccCh9jnY.o (__vector_dispatch_3)
 /Applications/microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib/libpic32.a(vector5.o)
-                              /var/folders/k8/rpk8n9qj5j90j9h8dyfljlnm0000gp/T//ccEKIuzs.o (__vector_dispatch_5)
+                              /var/folders/k8/rpk8n9qj5j90j9h8dyfljlnm0000gp/T//ccCh9jnY.o (__vector_dispatch_5)
 /Applications/microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib/libpic32.a(vector6.o)
-                              /var/folders/k8/rpk8n9qj5j90j9h8dyfljlnm0000gp/T//ccEKIuzs.o (__vector_dispatch_6)
+                              /var/folders/k8/rpk8n9qj5j90j9h8dyfljlnm0000gp/T//ccCh9jnY.o (__vector_dispatch_6)
 /Applications/microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib/libpic32.a(vector7.o)
-                              /var/folders/k8/rpk8n9qj5j90j9h8dyfljlnm0000gp/T//ccEKIuzs.o (__vector_dispatch_7)
+                              /var/folders/k8/rpk8n9qj5j90j9h8dyfljlnm0000gp/T//ccCh9jnY.o (__vector_dispatch_7)
 /Applications/microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib/libpic32.a(vector8.o)
-                              /var/folders/k8/rpk8n9qj5j90j9h8dyfljlnm0000gp/T//ccEKIuzs.o (__vector_dispatch_8)
+                              /var/folders/k8/rpk8n9qj5j90j9h8dyfljlnm0000gp/T//ccCh9jnY.o (__vector_dispatch_8)
 /Applications/microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib/libpic32.a(vector9.o)
-                              /var/folders/k8/rpk8n9qj5j90j9h8dyfljlnm0000gp/T//ccEKIuzs.o (__vector_dispatch_9)
+                              /var/folders/k8/rpk8n9qj5j90j9h8dyfljlnm0000gp/T//ccCh9jnY.o (__vector_dispatch_9)
 /Applications/microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib/libpic32.a(vector10.o)
-                              /var/folders/k8/rpk8n9qj5j90j9h8dyfljlnm0000gp/T//ccEKIuzs.o (__vector_dispatch_10)
+                              /var/folders/k8/rpk8n9qj5j90j9h8dyfljlnm0000gp/T//ccCh9jnY.o (__vector_dispatch_10)
 /Applications/microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib/libpic32.a(vector11.o)
-                              /var/folders/k8/rpk8n9qj5j90j9h8dyfljlnm0000gp/T//ccEKIuzs.o (__vector_dispatch_11)
+                              /var/folders/k8/rpk8n9qj5j90j9h8dyfljlnm0000gp/T//ccCh9jnY.o (__vector_dispatch_11)
 /Applications/microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib/libpic32.a(vector12.o)
-                              /var/folders/k8/rpk8n9qj5j90j9h8dyfljlnm0000gp/T//ccEKIuzs.o (__vector_dispatch_12)
+                              /var/folders/k8/rpk8n9qj5j90j9h8dyfljlnm0000gp/T//ccCh9jnY.o (__vector_dispatch_12)
 /Applications/microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib/libpic32.a(vector13.o)
-                              /var/folders/k8/rpk8n9qj5j90j9h8dyfljlnm0000gp/T//ccEKIuzs.o (__vector_dispatch_13)
+                              /var/folders/k8/rpk8n9qj5j90j9h8dyfljlnm0000gp/T//ccCh9jnY.o (__vector_dispatch_13)
 /Applications/microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib/libpic32.a(vector14.o)
-                              /var/folders/k8/rpk8n9qj5j90j9h8dyfljlnm0000gp/T//ccEKIuzs.o (__vector_dispatch_14)
+                              /var/folders/k8/rpk8n9qj5j90j9h8dyfljlnm0000gp/T//ccCh9jnY.o (__vector_dispatch_14)
 /Applications/microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib/libpic32.a(vector15.o)
-                              /var/folders/k8/rpk8n9qj5j90j9h8dyfljlnm0000gp/T//ccEKIuzs.o (__vector_dispatch_15)
+                              /var/folders/k8/rpk8n9qj5j90j9h8dyfljlnm0000gp/T//ccCh9jnY.o (__vector_dispatch_15)
 /Applications/microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib/libpic32.a(vector17.o)
-                              /var/folders/k8/rpk8n9qj5j90j9h8dyfljlnm0000gp/T//ccEKIuzs.o (__vector_dispatch_17)
+                              /var/folders/k8/rpk8n9qj5j90j9h8dyfljlnm0000gp/T//ccCh9jnY.o (__vector_dispatch_17)
 /Applications/microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib/libpic32.a(vector18.o)
-                              /var/folders/k8/rpk8n9qj5j90j9h8dyfljlnm0000gp/T//ccEKIuzs.o (__vector_dispatch_18)
+                              /var/folders/k8/rpk8n9qj5j90j9h8dyfljlnm0000gp/T//ccCh9jnY.o (__vector_dispatch_18)
 /Applications/microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib/libpic32.a(vector19.o)
-                              /var/folders/k8/rpk8n9qj5j90j9h8dyfljlnm0000gp/T//ccEKIuzs.o (__vector_dispatch_19)
+                              /var/folders/k8/rpk8n9qj5j90j9h8dyfljlnm0000gp/T//ccCh9jnY.o (__vector_dispatch_19)
 /Applications/microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib/libpic32.a(vector20.o)
-                              /var/folders/k8/rpk8n9qj5j90j9h8dyfljlnm0000gp/T//ccEKIuzs.o (__vector_dispatch_20)
+                              /var/folders/k8/rpk8n9qj5j90j9h8dyfljlnm0000gp/T//ccCh9jnY.o (__vector_dispatch_20)
 /Applications/microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib/libpic32.a(vector21.o)
-                              /var/folders/k8/rpk8n9qj5j90j9h8dyfljlnm0000gp/T//ccEKIuzs.o (__vector_dispatch_21)
+                              /var/folders/k8/rpk8n9qj5j90j9h8dyfljlnm0000gp/T//ccCh9jnY.o (__vector_dispatch_21)
 /Applications/microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib/libpic32.a(vector22.o)
-                              /var/folders/k8/rpk8n9qj5j90j9h8dyfljlnm0000gp/T//ccEKIuzs.o (__vector_dispatch_22)
+                              /var/folders/k8/rpk8n9qj5j90j9h8dyfljlnm0000gp/T//ccCh9jnY.o (__vector_dispatch_22)
 /Applications/microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib/libpic32.a(vector23.o)
-                              /var/folders/k8/rpk8n9qj5j90j9h8dyfljlnm0000gp/T//ccEKIuzs.o (__vector_dispatch_23)
+                              /var/folders/k8/rpk8n9qj5j90j9h8dyfljlnm0000gp/T//ccCh9jnY.o (__vector_dispatch_23)
 /Applications/microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib/libpic32.a(vector25.o)
-                              /var/folders/k8/rpk8n9qj5j90j9h8dyfljlnm0000gp/T//ccEKIuzs.o (__vector_dispatch_25)
+                              /var/folders/k8/rpk8n9qj5j90j9h8dyfljlnm0000gp/T//ccCh9jnY.o (__vector_dispatch_25)
 /Applications/microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib/libpic32.a(vector26.o)
-                              /var/folders/k8/rpk8n9qj5j90j9h8dyfljlnm0000gp/T//ccEKIuzs.o (__vector_dispatch_26)
+                              /var/folders/k8/rpk8n9qj5j90j9h8dyfljlnm0000gp/T//ccCh9jnY.o (__vector_dispatch_26)
 /Applications/microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib/libpic32.a(vector28.o)
-                              /var/folders/k8/rpk8n9qj5j90j9h8dyfljlnm0000gp/T//ccEKIuzs.o (__vector_dispatch_28)
+                              /var/folders/k8/rpk8n9qj5j90j9h8dyfljlnm0000gp/T//ccCh9jnY.o (__vector_dispatch_28)
 /Applications/microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib/libpic32.a(vector29.o)
-                              /var/folders/k8/rpk8n9qj5j90j9h8dyfljlnm0000gp/T//ccEKIuzs.o (__vector_dispatch_29)
+                              /var/folders/k8/rpk8n9qj5j90j9h8dyfljlnm0000gp/T//ccCh9jnY.o (__vector_dispatch_29)
 /Applications/microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib/libpic32.a(vector30.o)
-                              /var/folders/k8/rpk8n9qj5j90j9h8dyfljlnm0000gp/T//ccEKIuzs.o (__vector_dispatch_30)
+                              /var/folders/k8/rpk8n9qj5j90j9h8dyfljlnm0000gp/T//ccCh9jnY.o (__vector_dispatch_30)
 /Applications/microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib/libpic32.a(vector31.o)
-                              /var/folders/k8/rpk8n9qj5j90j9h8dyfljlnm0000gp/T//ccEKIuzs.o (__vector_dispatch_31)
+                              /var/folders/k8/rpk8n9qj5j90j9h8dyfljlnm0000gp/T//ccCh9jnY.o (__vector_dispatch_31)
 /Applications/microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib/libpic32.a(vector32.o)
-                              /var/folders/k8/rpk8n9qj5j90j9h8dyfljlnm0000gp/T//ccEKIuzs.o (__vector_dispatch_32)
+                              /var/folders/k8/rpk8n9qj5j90j9h8dyfljlnm0000gp/T//ccCh9jnY.o (__vector_dispatch_32)
 /Applications/microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib/libpic32.a(vector33.o)
-                              /var/folders/k8/rpk8n9qj5j90j9h8dyfljlnm0000gp/T//ccEKIuzs.o (__vector_dispatch_33)
+                              /var/folders/k8/rpk8n9qj5j90j9h8dyfljlnm0000gp/T//ccCh9jnY.o (__vector_dispatch_33)
 /Applications/microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib/libpic32.a(vector34.o)
-                              /var/folders/k8/rpk8n9qj5j90j9h8dyfljlnm0000gp/T//ccEKIuzs.o (__vector_dispatch_34)
+                              /var/folders/k8/rpk8n9qj5j90j9h8dyfljlnm0000gp/T//ccCh9jnY.o (__vector_dispatch_34)
 /Applications/microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib/libpic32.a(vector35.o)
-                              /var/folders/k8/rpk8n9qj5j90j9h8dyfljlnm0000gp/T//ccEKIuzs.o (__vector_dispatch_35)
+                              /var/folders/k8/rpk8n9qj5j90j9h8dyfljlnm0000gp/T//ccCh9jnY.o (__vector_dispatch_35)
 /Applications/microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib/libpic32.a(vector36.o)
-                              /var/folders/k8/rpk8n9qj5j90j9h8dyfljlnm0000gp/T//ccEKIuzs.o (__vector_dispatch_36)
+                              /var/folders/k8/rpk8n9qj5j90j9h8dyfljlnm0000gp/T//ccCh9jnY.o (__vector_dispatch_36)
 /Applications/microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib/libpic32.a(vector37.o)
-                              /var/folders/k8/rpk8n9qj5j90j9h8dyfljlnm0000gp/T//ccEKIuzs.o (__vector_dispatch_37)
+                              /var/folders/k8/rpk8n9qj5j90j9h8dyfljlnm0000gp/T//ccCh9jnY.o (__vector_dispatch_37)
 /Applications/microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib/libpic32.a(vector38.o)
-                              /var/folders/k8/rpk8n9qj5j90j9h8dyfljlnm0000gp/T//ccEKIuzs.o (__vector_dispatch_38)
+                              /var/folders/k8/rpk8n9qj5j90j9h8dyfljlnm0000gp/T//ccCh9jnY.o (__vector_dispatch_38)
 /Applications/microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib/libpic32.a(vector39.o)
-                              /var/folders/k8/rpk8n9qj5j90j9h8dyfljlnm0000gp/T//ccEKIuzs.o (__vector_dispatch_39)
+                              /var/folders/k8/rpk8n9qj5j90j9h8dyfljlnm0000gp/T//ccCh9jnY.o (__vector_dispatch_39)
 /Applications/microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib/libpic32.a(vector40.o)
-                              /var/folders/k8/rpk8n9qj5j90j9h8dyfljlnm0000gp/T//ccEKIuzs.o (__vector_dispatch_40)
+                              /var/folders/k8/rpk8n9qj5j90j9h8dyfljlnm0000gp/T//ccCh9jnY.o (__vector_dispatch_40)
 /Applications/microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib/libpic32.a(vector41.o)
-                              /var/folders/k8/rpk8n9qj5j90j9h8dyfljlnm0000gp/T//ccEKIuzs.o (__vector_dispatch_41)
+                              /var/folders/k8/rpk8n9qj5j90j9h8dyfljlnm0000gp/T//ccCh9jnY.o (__vector_dispatch_41)
 /Applications/microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib/libpic32.a(vector42.o)
-                              /var/folders/k8/rpk8n9qj5j90j9h8dyfljlnm0000gp/T//ccEKIuzs.o (__vector_dispatch_42)
+                              /var/folders/k8/rpk8n9qj5j90j9h8dyfljlnm0000gp/T//ccCh9jnY.o (__vector_dispatch_42)
 /Applications/microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib/libpic32.a(vector43.o)
-                              /var/folders/k8/rpk8n9qj5j90j9h8dyfljlnm0000gp/T//ccEKIuzs.o (__vector_dispatch_43)
+                              /var/folders/k8/rpk8n9qj5j90j9h8dyfljlnm0000gp/T//ccCh9jnY.o (__vector_dispatch_43)
 /Applications/microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib/libpic32.a(vector44.o)
-                              /var/folders/k8/rpk8n9qj5j90j9h8dyfljlnm0000gp/T//ccEKIuzs.o (__vector_dispatch_44)
+                              /var/folders/k8/rpk8n9qj5j90j9h8dyfljlnm0000gp/T//ccCh9jnY.o (__vector_dispatch_44)
 /Applications/microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib/libpic32.a(default-general-exception-handler.o)
                               /Applications/microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib/libpic32.a(general-exception.o) (_general_exception_handler)
 /Applications/microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib/libpic32.a(defaultinterrupt.o)
@@ -182,89 +182,89 @@ section                    address  length [bytes]      (dec)  Description
 -------                 ----------  -------------------------  -----------
 .text                   0x9d002000         0x5e6c       24172  App's exec code 
 .rodata                 0x9d007e6c         0x210c        8460  Read-only const 
-.text                   0x9d009f78         0x54e0       21728  App's exec code 
-.dinit                  0x9d00f458          0xb90        2960   
-.text                   0x9d00ffe8         0x2e30       11824  App's exec code 
-.rodata                 0x9d012e18          0x759        1881  Read-only const 
-.text                   0x9d013574          0xce4        3300  App's exec code 
-.text.__printf_core     0x9d014258          0x5e8        1512   
-.text                   0x9d014840          0x574        1396  App's exec code 
-.rodata                 0x9d014db4          0x44c        1100  Read-only const 
-.text                   0x9d015200          0xf60        3936  App's exec code 
-.rodata                 0x9d016160          0x2b5         693  Read-only const 
-.text.fpsubadd          0x9d016418          0x2b0         688   
-.text                   0x9d0166c8          0x26c         620  App's exec code 
-.rodata                 0x9d016934          0x22b         555  Read-only const 
-.rodata                 0x9d016b60          0x423        1059  Read-only const 
-.rodata                 0x9d016f84          0x20a         522  Read-only const 
-.text.__fmt_x           0x9d017190          0x204         516   
-.rodata                 0x9d017394          0x8ac        2220  Read-only const 
-.text                   0x9d017c40          0x190         400  App's exec code 
-.rodata                 0x9d017dd0          0x18f         399  Read-only const 
-.rodata                 0x9d017f60          0x18f         399  Read-only const 
-.rodata                 0x9d0180f0          0x18f         399  Read-only const 
-.rodata                 0x9d018280          0x18f         399  Read-only const 
-.rodata                 0x9d018410          0x18f         399  Read-only const 
-.text.__pop_int         0x9d0185a0          0x188         392   
-.text.__fmt_d           0x9d018728          0x158         344   
-.text.__cvt_u           0x9d018880          0x138         312   
-.text.__pop_ptr         0x9d0189b8          0x12c         300   
-.text                   0x9d018ae4          0x124         292  App's exec code 
-.rodata                 0x9d018c08          0x120         288  Read-only const 
-.text                   0x9d018d28          0x110         272  App's exec code 
-.text.__pad             0x9d018e38           0xfc         252   
-.text.general_exception 0x9d018f34           0xdc         220   
-.text.__stdio_close_rw  0x9d019010           0xd0         208   
-.text.__fmt_u           0x9d0190e0           0xbc         188   
-.text                   0x9d01919c           0xac         172  App's exec code 
-.text.__stdio_close     0x9d019248           0xa8         168   
-.text.__fmt_s           0x9d0192f0           0xa4         164   
-.rodata                 0x9d019394           0xa0         160  Read-only const 
-.text.fptoul            0x9d019434           0x8c         140   
-.text.__out             0x9d0194c0           0x88         136   
-.text                   0x9d019548           0x7c         124  App's exec code 
-.text.atoi              0x9d0195c4           0x7c         124   
-.text.sitofp            0x9d019640           0x64         100   
-.text.__string_out      0x9d0196a4           0x60          96   
-.text.__fmt_state       0x9d019704           0x58          88   
-.text.__pop_float       0x9d01975c           0x58          88   
-.text.main_entry        0x9d0197b4           0x54          84   
-.text                   0x9d019808           0x48          72  App's exec code 
-.text._bootstrap_except 0x9d019850           0x48          72   
-.text._general_exceptio 0x9d019898           0x48          72   
-.vector_default         0x9d0198e0           0x48          72   
-.text                   0x9d019928           0x44          68  App's exec code 
-.rodata                 0x9d01996c           0x3c          60  Read-only const 
-.text.__wrap_printf     0x9d0199a8           0x3c          60   
-.text.__sio_printf_cdnp 0x9d0199e4           0x3c          60   
-.text.__vfprintf        0x9d019a20           0x3c          60   
-.rodata                 0x9d019a5c           0x37          55  Read-only const 
-.text.memcpy            0x9d019a94           0x2c          44   
-.text.strlen            0x9d019ac0           0x2c          44   
-.text.memset            0x9d019aec           0x28          40   
-.text.__init_stdio      0x9d019b14           0x24          36   
-.text.__init_stdout     0x9d019b38           0x20          32   
-.text                   0x9d019b58           0x20          32  App's exec code 
-.text.tolower           0x9d019b78           0x1c          28   
-.text.toupper           0x9d019b94           0x1c          28   
-.MIPS.abiflags          0x9d019bb0           0x18          24   
-.text                   0x9d019bc8           0x30          48  App's exec code 
-.rodata                 0x9d019bf8           0x16          22  Read-only const 
-.rodata                 0x9d019c10           0x14          20  Read-only const 
-.rodata.str1.4          0x9d019c24            0xa          10   
-.text._on_reset         0x9d019c30            0x8           8   
-.text._on_bootstrap     0x9d019c38            0x8           8   
-.text.__dummy_fmt3      0x9d019c40            0x8           8   
-.text.__dummy_fmt4      0x9d019c48            0x8           8   
-.text.__dummy_fmts      0x9d019c50            0x8           8   
-.text.__dummy           0x9d019c58            0x8           8   
-.text.__tolower_l       0x9d019c60            0x8           8   
-.text.__toupper_l       0x9d019c68            0x8           8   
-.text.__fwrite_min      0x9d019c70            0x8           8   
-.text.__dummy           0x9d019c78            0x8           8   
-.text.lseek             0x9d019c80            0x8           8   
-.text.close             0x9d019c88            0x8           8   
-      Total kseg0_program_mem used  :     0x17c7c       97404  82.0% of 0x1d000
+.text                   0x9d009f78         0x55a8       21928  App's exec code 
+.dinit                  0x9d00f520          0xb90        2960   
+.text                   0x9d0100b0         0x2e30       11824  App's exec code 
+.rodata                 0x9d012ee0          0x759        1881  Read-only const 
+.text                   0x9d01363c          0xce4        3300  App's exec code 
+.text.__printf_core     0x9d014320          0x5e8        1512   
+.text                   0x9d014908          0x574        1396  App's exec code 
+.rodata                 0x9d014e7c          0x44c        1100  Read-only const 
+.text                   0x9d0152c8          0xf60        3936  App's exec code 
+.rodata                 0x9d016228          0x2b5         693  Read-only const 
+.text.fpsubadd          0x9d0164e0          0x2b0         688   
+.text                   0x9d016790          0x26c         620  App's exec code 
+.rodata                 0x9d0169fc          0x22b         555  Read-only const 
+.rodata                 0x9d016c28          0x423        1059  Read-only const 
+.rodata                 0x9d01704c          0x20a         522  Read-only const 
+.text.__fmt_x           0x9d017258          0x204         516   
+.rodata                 0x9d01745c          0x8ac        2220  Read-only const 
+.text                   0x9d017d08          0x190         400  App's exec code 
+.rodata                 0x9d017e98          0x18f         399  Read-only const 
+.rodata                 0x9d018028          0x18f         399  Read-only const 
+.rodata                 0x9d0181b8          0x18f         399  Read-only const 
+.rodata                 0x9d018348          0x18f         399  Read-only const 
+.rodata                 0x9d0184d8          0x18f         399  Read-only const 
+.text.__pop_int         0x9d018668          0x188         392   
+.text.__fmt_d           0x9d0187f0          0x158         344   
+.text.__cvt_u           0x9d018948          0x138         312   
+.text.__pop_ptr         0x9d018a80          0x12c         300   
+.text                   0x9d018bac          0x124         292  App's exec code 
+.rodata                 0x9d018cd0          0x120         288  Read-only const 
+.text                   0x9d018df0          0x110         272  App's exec code 
+.text.__pad             0x9d018f00           0xfc         252   
+.text.general_exception 0x9d018ffc           0xdc         220   
+.text.__stdio_close_rw  0x9d0190d8           0xd0         208   
+.text.__fmt_u           0x9d0191a8           0xbc         188   
+.text                   0x9d019264           0xac         172  App's exec code 
+.text.__stdio_close     0x9d019310           0xa8         168   
+.text.__fmt_s           0x9d0193b8           0xa4         164   
+.rodata                 0x9d01945c           0xa0         160  Read-only const 
+.text.fptoul            0x9d0194fc           0x8c         140   
+.text.__out             0x9d019588           0x88         136   
+.text                   0x9d019610           0x7c         124  App's exec code 
+.text.atoi              0x9d01968c           0x7c         124   
+.text.sitofp            0x9d019708           0x64         100   
+.text.__string_out      0x9d01976c           0x60          96   
+.text.__fmt_state       0x9d0197cc           0x58          88   
+.text.__pop_float       0x9d019824           0x58          88   
+.text.main_entry        0x9d01987c           0x54          84   
+.text                   0x9d0198d0           0x48          72  App's exec code 
+.text._bootstrap_except 0x9d019918           0x48          72   
+.text._general_exceptio 0x9d019960           0x48          72   
+.vector_default         0x9d0199a8           0x48          72   
+.text                   0x9d0199f0           0x44          68  App's exec code 
+.rodata                 0x9d019a34           0x3c          60  Read-only const 
+.text.__wrap_printf     0x9d019a70           0x3c          60   
+.text.__sio_printf_cdnp 0x9d019aac           0x3c          60   
+.text.__vfprintf        0x9d019ae8           0x3c          60   
+.rodata                 0x9d019b24           0x37          55  Read-only const 
+.text.memcpy            0x9d019b5c           0x2c          44   
+.text.strlen            0x9d019b88           0x2c          44   
+.text.memset            0x9d019bb4           0x28          40   
+.text.__init_stdio      0x9d019bdc           0x24          36   
+.text.__init_stdout     0x9d019c00           0x20          32   
+.text                   0x9d019c20           0x20          32  App's exec code 
+.text.tolower           0x9d019c40           0x1c          28   
+.text.toupper           0x9d019c5c           0x1c          28   
+.MIPS.abiflags          0x9d019c78           0x18          24   
+.text                   0x9d019c90           0x30          48  App's exec code 
+.rodata                 0x9d019cc0           0x16          22  Read-only const 
+.rodata                 0x9d019cd8           0x14          20  Read-only const 
+.rodata.str1.4          0x9d019cec            0xa          10   
+.text._on_reset         0x9d019cf8            0x8           8   
+.text._on_bootstrap     0x9d019d00            0x8           8   
+.text.__dummy_fmt3      0x9d019d08            0x8           8   
+.text.__dummy_fmt4      0x9d019d10            0x8           8   
+.text.__dummy_fmts      0x9d019d18            0x8           8   
+.text.__dummy           0x9d019d20            0x8           8   
+.text.__tolower_l       0x9d019d28            0x8           8   
+.text.__toupper_l       0x9d019d30            0x8           8   
+.text.__fwrite_min      0x9d019d38            0x8           8   
+.text.__dummy           0x9d019d40            0x8           8   
+.text.lseek             0x9d019d48            0x8           8   
+.text.close             0x9d019d50            0x8           8   
+      Total kseg0_program_mem used  :     0x17d44       97604  82.2% of 0x1d000
 
 kseg0 Boot-Memory Usage
 section                    address  length [bytes]      (dec)  Description
@@ -329,7 +329,7 @@ section                    address  length [bytes]      (dec)  Description
 .bev_excpt              0xbd000380           0x10          16  BEV-Exception 
          Total kseg1_boot_mem used  :       0x180         384  32.9% of 0x490
         --------------------------------------------------------------------------
-         Total Program Memory used  :     0x17f74       98164  77.6% of 0x1ee00
+         Total Program Memory used  :     0x1803c       98364  77.8% of 0x1ee00
         --------------------------------------------------------------------------
 
 
@@ -365,8 +365,8 @@ Microchip PIC32 Memory-Usage Report By Module
         5856          24           2        5882        16fa    LED.o                                build/default/production/_ext/720413242/LED.o
         4793         110           4        4907        132b    MotorTestService.o                   build/default/production/MotorTestService.o
         4092           0           0        4092         ffc    IO_Ports.o                           build/default/production/_ext/720413242/IO_Ports.o
+        3790         137          11        3938         f62    SluggyHSM.o                          build/default/production/SluggyHSM.o
         3824          27          38        3889         f31    RC_Servo.o                           build/default/production/_ext/720413242/RC_Servo.o
-        3590         137          12        3739         e9b    SluggyHSM.o                          build/default/production/SluggyHSM.o
         3484          10           2        3496         da8    SluggyHardware.o                     build/default/production/SluggyHardware.o
         3023         172         148        3343         d0f    AD.o                                 build/default/production/_ext/720413242/AD.o
         2996         137           6        3139         c43    SubTowerHSM.o                        build/default/production/SubTowerHSM.o
@@ -390,7 +390,7 @@ Microchip PIC32 Memory-Usage Report By Module
          516           0           0         516         204    __fmt_x.o                            libc-musl.a
          399         108           0         507         1fb    ES_PostList.o                        build/default/production/_ext/720413242/ES_PostList.o
          399         108           0         507         1fb    ES_TattleTale.o                      build/default/production/_ext/720413242/ES_TattleTale.o
-         484           0           0         484         1e4    ccPi0wth.o                           /var/folders/k8/rpk8n9qj5j90j9h8dyfljlnm0000gp/T//ccPi0wth.o
+         484           0           0         484         1e4    ccqqSHDX.o                           /var/folders/k8/rpk8n9qj5j90j9h8dyfljlnm0000gp/T//ccqqSHDX.o
          400           0           0         400         190    BOARD.o                              build/default/production/_ext/720413242/BOARD.o
          392           0           0         392         188    __pop_int.o                          libc-musl.a
          376           0           0         376         178    __stdio_close.o                      libc-musl.a
@@ -470,9 +470,9 @@ Microchip PIC32 Memory-Usage Report By Module
            8           0           0           8           8    vector41.o                           libpic32.a
            8           0           0           8           8    vector42.o                           libpic32.a
            0           0           4           4           4    errno.o                              libpic32.a
-           0           0           0          18          12    padding                              padding
+           0           0           0          19          13    padding                              padding
 --------------------------------------------------------------------------------
-       98208        2329        1817      102372       18fe4    dist/default/production/SluggyPotter.X.production.elf
+       98408        2329        1816      102572       190ac    dist/default/production/SluggyPotter.X.production.elf
 
 
 Discarded input sections
@@ -574,19 +574,19 @@ Discarded input sections
  .MIPS.abiflags
                 0x00000000       0x18 build/default/production/_ext/720413242/LED.o
  .pdr           0x00000000      0x140 build/default/production/_ext/720413242/LED.o
- .reginfo       0x00000000       0x18 /var/folders/k8/rpk8n9qj5j90j9h8dyfljlnm0000gp/T//ccPi0wth.o
+ .reginfo       0x00000000       0x18 /var/folders/k8/rpk8n9qj5j90j9h8dyfljlnm0000gp/T//ccqqSHDX.o
  .MIPS.abiflags
-                0x00000000       0x18 /var/folders/k8/rpk8n9qj5j90j9h8dyfljlnm0000gp/T//ccPi0wth.o
- .pdr           0x00000000       0xa0 /var/folders/k8/rpk8n9qj5j90j9h8dyfljlnm0000gp/T//ccPi0wth.o
- .reginfo       0x00000000       0x18 /var/folders/k8/rpk8n9qj5j90j9h8dyfljlnm0000gp/T//ccMD4zG3.o
+                0x00000000       0x18 /var/folders/k8/rpk8n9qj5j90j9h8dyfljlnm0000gp/T//ccqqSHDX.o
+ .pdr           0x00000000       0xa0 /var/folders/k8/rpk8n9qj5j90j9h8dyfljlnm0000gp/T//ccqqSHDX.o
+ .reginfo       0x00000000       0x18 /var/folders/k8/rpk8n9qj5j90j9h8dyfljlnm0000gp/T//ccLqRbOw.o
  .MIPS.abiflags
-                0x00000000       0x18 /var/folders/k8/rpk8n9qj5j90j9h8dyfljlnm0000gp/T//ccMD4zG3.o
- .pdr           0x00000000        0x0 /var/folders/k8/rpk8n9qj5j90j9h8dyfljlnm0000gp/T//ccMD4zG3.o
- .reginfo       0x00000000       0x18 /var/folders/k8/rpk8n9qj5j90j9h8dyfljlnm0000gp/T//ccEKIuzs.o
+                0x00000000       0x18 /var/folders/k8/rpk8n9qj5j90j9h8dyfljlnm0000gp/T//ccLqRbOw.o
+ .pdr           0x00000000        0x0 /var/folders/k8/rpk8n9qj5j90j9h8dyfljlnm0000gp/T//ccLqRbOw.o
+ .reginfo       0x00000000       0x18 /var/folders/k8/rpk8n9qj5j90j9h8dyfljlnm0000gp/T//ccCh9jnY.o
  .MIPS.abiflags
-                0x00000000       0x18 /var/folders/k8/rpk8n9qj5j90j9h8dyfljlnm0000gp/T//ccEKIuzs.o
- .pdr           0x00000000        0x0 /var/folders/k8/rpk8n9qj5j90j9h8dyfljlnm0000gp/T//ccEKIuzs.o
- .discard       0x00000000       0xb4 /var/folders/k8/rpk8n9qj5j90j9h8dyfljlnm0000gp/T//ccEKIuzs.o
+                0x00000000       0x18 /var/folders/k8/rpk8n9qj5j90j9h8dyfljlnm0000gp/T//ccCh9jnY.o
+ .pdr           0x00000000        0x0 /var/folders/k8/rpk8n9qj5j90j9h8dyfljlnm0000gp/T//ccCh9jnY.o
+ .discard       0x00000000       0xb4 /var/folders/k8/rpk8n9qj5j90j9h8dyfljlnm0000gp/T//ccCh9jnY.o
  .reginfo       0x00000000       0x18 /Applications/microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib/debug-exception-return.o
  .MIPS.abiflags
                 0x00000000       0x18 /Applications/microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib/debug-exception-return.o
@@ -1383,16 +1383,16 @@ END GROUP
 
 .reset          0xbd000000      0x170
  *(.reset)
- .reset         0xbd000000        0x8 /var/folders/k8/rpk8n9qj5j90j9h8dyfljlnm0000gp/T//ccPi0wth.o
+ .reset         0xbd000000        0x8 /var/folders/k8/rpk8n9qj5j90j9h8dyfljlnm0000gp/T//ccqqSHDX.o
                 0xbd000000                _reset
  *(.reset.startup)
  .reset.startup
-                0xbd000008      0x168 /var/folders/k8/rpk8n9qj5j90j9h8dyfljlnm0000gp/T//ccPi0wth.o
+                0xbd000008      0x168 /var/folders/k8/rpk8n9qj5j90j9h8dyfljlnm0000gp/T//ccqqSHDX.o
                 0xbd000008                _startup
 
 .bev_excpt      0xbd000380       0x10
  *(.bev_handler)
- .bev_handler   0xbd000380       0x10 /var/folders/k8/rpk8n9qj5j90j9h8dyfljlnm0000gp/T//ccPi0wth.o
+ .bev_handler   0xbd000380       0x10 /var/folders/k8/rpk8n9qj5j90j9h8dyfljlnm0000gp/T//ccqqSHDX.o
 
 .dbg_excpt      0xbd000480        0x0
                 0xbd000480                        . = (. + DEFINED (_DEBUGGER)?0x8:0x0)
@@ -1402,7 +1402,7 @@ END GROUP
 
 .app_excpt      0x9d001180       0x10
  *(.gen_handler)
- .gen_handler   0x9d001180       0x10 /var/folders/k8/rpk8n9qj5j90j9h8dyfljlnm0000gp/T//ccPi0wth.o
+ .gen_handler   0x9d001180       0x10 /var/folders/k8/rpk8n9qj5j90j9h8dyfljlnm0000gp/T//ccqqSHDX.o
 
 .vector_0       0x9d001200        0x8
  *(.vector_0)
@@ -1904,7 +1904,8 @@ END GROUP
  .sbss          0xa0000044       0x15 build/default/production/CumulativeTestService.o
  .sbss          0xa0000059        0x4 build/default/production/MotorTestService.o
  *fill*         0xa000005d        0x3 
- .sbss          0xa0000060        0xc build/default/production/SluggyHSM.o
+ .sbss          0xa0000060        0xb build/default/production/SluggyHSM.o
+ *fill*         0xa000006b        0x1 
  .sbss          0xa000006c        0xa build/default/production/SubAvoidanceHSM.o
  *fill*         0xa0000076        0x2 
  .sbss          0xa0000078        0xc build/default/production/SubOpponentHSM.o
@@ -2248,7 +2249,7 @@ END GROUP
 .debug_pubnames
  *(.debug_pubnames)
 
-.debug_info     0x00000000     0xf8de
+.debug_info     0x00000000     0xf8cc
  *(.debug_info .gnu.linkonce.wi.*)
  .debug_info    0x00000000      0x18c build/default/production/SluggyMain.o
  .debug_info    0x0000018c     0x1014 build/default/production/SluggyHardware.o
@@ -2256,59 +2257,59 @@ END GROUP
  .debug_info    0x0000177c      0x45a build/default/production/SensorService.o
  .debug_info    0x00001bd6     0x101f build/default/production/CumulativeTestService.o
  .debug_info    0x00002bf5      0x5f2 build/default/production/MotorTestService.o
- .debug_info    0x000031e7      0x5c7 build/default/production/SluggyHSM.o
- .debug_info    0x000037ae      0x3c2 build/default/production/SubAvoidanceHSM.o
- .debug_info    0x00003b70      0x430 build/default/production/SubOpponentHSM.o
- .debug_info    0x00003fa0      0xb6e build/default/production/SubPerimeterHSM.o
- .debug_info    0x00004b0e      0x4ff build/default/production/SubTowerHSM.o
- .debug_info    0x0000500d      0x603 build/default/production/_ext/720413242/ES_Framework.o
- .debug_info    0x00005610      0x14b build/default/production/_ext/720413242/ES_CheckEvents.o
- .debug_info    0x0000575b      0xbb8 build/default/production/_ext/720413242/ES_Timers.o
- .debug_info    0x00006313      0x33e build/default/production/_ext/720413242/ES_Queue.o
- .debug_info    0x00006651       0x91 build/default/production/_ext/720413242/ES_PostList.o
- .debug_info    0x000066e2      0x2bb build/default/production/_ext/720413242/ES_KeyboardInput.o
- .debug_info    0x0000699d       0x9f build/default/production/_ext/720413242/ES_TattleTale.o
- .debug_info    0x00006a3c      0x22b build/default/production/_ext/720413242/BOARD.o
- .debug_info    0x00006c67      0xdf8 build/default/production/_ext/720413242/serial.o
- .debug_info    0x00007a5f      0xd37 build/default/production/_ext/720413242/AD.o
- .debug_info    0x00008796      0xce6 build/default/production/_ext/720413242/IO_Ports.o
- .debug_info    0x0000947c      0x5d1 build/default/production/_ext/720413242/pwm.o
- .debug_info    0x00009a4d      0xce0 build/default/production/_ext/720413242/RC_Servo.o
- .debug_info    0x0000a72d      0xa66 build/default/production/_ext/720413242/LED.o
- .debug_info    0x0000b193       0xdb /Applications/microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/libgcc.a(floatunsisf.o)
- .debug_info    0x0000b26e       0x72 /Applications/microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib/libpic32.a(default-bootstrap-exception-handler.o)
- .debug_info    0x0000b2e0       0x40 /Applications/microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib/libpic32.a(default-on-reset.o)
- .debug_info    0x0000b320       0x40 /Applications/microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib/libpic32.a(default-on-bootstrap.o)
- .debug_info    0x0000b360       0x72 /Applications/microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib/libpic32.a(default-general-exception-handler.o)
- .debug_info    0x0000b3d2       0x9b /Applications/microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib/libpic32.a(defaultinterrupt.o)
- .debug_info    0x0000b46d      0x1f9 /Applications/microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib/libc-musl.a(__sio_printf_cdnpsuxX.o)
- .debug_info    0x0000b666      0x36d /Applications/microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib/libc-musl.a(__fmt_d.o)
- .debug_info    0x0000b9d3      0x2dc /Applications/microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib/libc-musl.a(__fmt_s.o)
- .debug_info    0x0000bcaf      0x33e /Applications/microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib/libc-musl.a(__fmt_u.o)
- .debug_info    0x0000bfed      0x34e /Applications/microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib/libc-musl.a(__fmt_x.o)
- .debug_info    0x0000c33b      0x155 /Applications/microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib/libc-musl.a(__pop_int.o)
- .debug_info    0x0000c490      0x165 /Applications/microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib/libc-musl.a(__pop_ptr.o)
- .debug_info    0x0000c5f5      0xac9 /Applications/microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib/libc-musl.a(__printf_core.o)
- .debug_info    0x0000d0be      0x44e /Applications/microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib/libc-musl.a(stdout.o)
- .debug_info    0x0000d50c       0xef /Applications/microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib/libc-musl.a(atoi.o)
- .debug_info    0x0000d5fb      0x11e /Applications/microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib/libc-musl.a(tolower.o)
- .debug_info    0x0000d719      0x11e /Applications/microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib/libc-musl.a(toupper.o)
- .debug_info    0x0000d837      0x1ff /Applications/microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib/libc-musl.a(__int_vfprintf.o)
- .debug_info    0x0000da36      0x1fa /Applications/microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib/libc-musl.a(__cvt_u.o)
- .debug_info    0x0000dc30       0xe2 /Applications/microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib/libc-musl.a(__io_init_needed.o)
- .debug_info    0x0000dd12      0x2fd /Applications/microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib/libc-musl.a(__out.o)
- .debug_info    0x0000e00f      0x13b /Applications/microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib/libc-musl.a(__pop_float.o)
- .debug_info    0x0000e14a      0x418 /Applications/microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib/libc-musl.a(__stdio_close.o)
- .debug_info    0x0000e562       0xbd /Applications/microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib/libc-musl.a(__init_stdio.o)
- .debug_info    0x0000e61f       0xaf /Applications/microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib/libc-musl.a(__io_file_needed.o)
- .debug_info    0x0000e6ce       0xc4 /Applications/microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib/libpic32.a(lseek.o)
- .debug_info    0x0000e792       0x9d /Applications/microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib/libpic32.a(close.o)
- .debug_info    0x0000e82f       0x41 /Applications/microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib/libpic32.a(errno.o)
- .debug_info    0x0000e870       0xff /Applications/microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib/libc-size-musl.a(memcpy.o)
- .debug_info    0x0000e96f       0xc8 /Applications/microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib/libc-size-musl.a(memset.o)
- .debug_info    0x0000ea37       0xa4 /Applications/microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib/libc-size-musl.a(strlen.o)
- .debug_info    0x0000eadb      0x6c0 /Applications/microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/libgcc.a(_udivdi3.o)
- .debug_info    0x0000f19b      0x743 /Applications/microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/libgcc.a(_umoddi3.o)
+ .debug_info    0x000031e7      0x5b5 build/default/production/SluggyHSM.o
+ .debug_info    0x0000379c      0x3c2 build/default/production/SubAvoidanceHSM.o
+ .debug_info    0x00003b5e      0x430 build/default/production/SubOpponentHSM.o
+ .debug_info    0x00003f8e      0xb6e build/default/production/SubPerimeterHSM.o
+ .debug_info    0x00004afc      0x4ff build/default/production/SubTowerHSM.o
+ .debug_info    0x00004ffb      0x603 build/default/production/_ext/720413242/ES_Framework.o
+ .debug_info    0x000055fe      0x14b build/default/production/_ext/720413242/ES_CheckEvents.o
+ .debug_info    0x00005749      0xbb8 build/default/production/_ext/720413242/ES_Timers.o
+ .debug_info    0x00006301      0x33e build/default/production/_ext/720413242/ES_Queue.o
+ .debug_info    0x0000663f       0x91 build/default/production/_ext/720413242/ES_PostList.o
+ .debug_info    0x000066d0      0x2bb build/default/production/_ext/720413242/ES_KeyboardInput.o
+ .debug_info    0x0000698b       0x9f build/default/production/_ext/720413242/ES_TattleTale.o
+ .debug_info    0x00006a2a      0x22b build/default/production/_ext/720413242/BOARD.o
+ .debug_info    0x00006c55      0xdf8 build/default/production/_ext/720413242/serial.o
+ .debug_info    0x00007a4d      0xd37 build/default/production/_ext/720413242/AD.o
+ .debug_info    0x00008784      0xce6 build/default/production/_ext/720413242/IO_Ports.o
+ .debug_info    0x0000946a      0x5d1 build/default/production/_ext/720413242/pwm.o
+ .debug_info    0x00009a3b      0xce0 build/default/production/_ext/720413242/RC_Servo.o
+ .debug_info    0x0000a71b      0xa66 build/default/production/_ext/720413242/LED.o
+ .debug_info    0x0000b181       0xdb /Applications/microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/libgcc.a(floatunsisf.o)
+ .debug_info    0x0000b25c       0x72 /Applications/microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib/libpic32.a(default-bootstrap-exception-handler.o)
+ .debug_info    0x0000b2ce       0x40 /Applications/microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib/libpic32.a(default-on-reset.o)
+ .debug_info    0x0000b30e       0x40 /Applications/microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib/libpic32.a(default-on-bootstrap.o)
+ .debug_info    0x0000b34e       0x72 /Applications/microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib/libpic32.a(default-general-exception-handler.o)
+ .debug_info    0x0000b3c0       0x9b /Applications/microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib/libpic32.a(defaultinterrupt.o)
+ .debug_info    0x0000b45b      0x1f9 /Applications/microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib/libc-musl.a(__sio_printf_cdnpsuxX.o)
+ .debug_info    0x0000b654      0x36d /Applications/microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib/libc-musl.a(__fmt_d.o)
+ .debug_info    0x0000b9c1      0x2dc /Applications/microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib/libc-musl.a(__fmt_s.o)
+ .debug_info    0x0000bc9d      0x33e /Applications/microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib/libc-musl.a(__fmt_u.o)
+ .debug_info    0x0000bfdb      0x34e /Applications/microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib/libc-musl.a(__fmt_x.o)
+ .debug_info    0x0000c329      0x155 /Applications/microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib/libc-musl.a(__pop_int.o)
+ .debug_info    0x0000c47e      0x165 /Applications/microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib/libc-musl.a(__pop_ptr.o)
+ .debug_info    0x0000c5e3      0xac9 /Applications/microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib/libc-musl.a(__printf_core.o)
+ .debug_info    0x0000d0ac      0x44e /Applications/microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib/libc-musl.a(stdout.o)
+ .debug_info    0x0000d4fa       0xef /Applications/microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib/libc-musl.a(atoi.o)
+ .debug_info    0x0000d5e9      0x11e /Applications/microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib/libc-musl.a(tolower.o)
+ .debug_info    0x0000d707      0x11e /Applications/microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib/libc-musl.a(toupper.o)
+ .debug_info    0x0000d825      0x1ff /Applications/microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib/libc-musl.a(__int_vfprintf.o)
+ .debug_info    0x0000da24      0x1fa /Applications/microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib/libc-musl.a(__cvt_u.o)
+ .debug_info    0x0000dc1e       0xe2 /Applications/microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib/libc-musl.a(__io_init_needed.o)
+ .debug_info    0x0000dd00      0x2fd /Applications/microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib/libc-musl.a(__out.o)
+ .debug_info    0x0000dffd      0x13b /Applications/microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib/libc-musl.a(__pop_float.o)
+ .debug_info    0x0000e138      0x418 /Applications/microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib/libc-musl.a(__stdio_close.o)
+ .debug_info    0x0000e550       0xbd /Applications/microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib/libc-musl.a(__init_stdio.o)
+ .debug_info    0x0000e60d       0xaf /Applications/microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib/libc-musl.a(__io_file_needed.o)
+ .debug_info    0x0000e6bc       0xc4 /Applications/microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib/libpic32.a(lseek.o)
+ .debug_info    0x0000e780       0x9d /Applications/microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib/libpic32.a(close.o)
+ .debug_info    0x0000e81d       0x41 /Applications/microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib/libpic32.a(errno.o)
+ .debug_info    0x0000e85e       0xff /Applications/microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib/libc-size-musl.a(memcpy.o)
+ .debug_info    0x0000e95d       0xc8 /Applications/microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib/libc-size-musl.a(memset.o)
+ .debug_info    0x0000ea25       0xa4 /Applications/microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib/libc-size-musl.a(strlen.o)
+ .debug_info    0x0000eac9      0x6c0 /Applications/microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/libgcc.a(_udivdi3.o)
+ .debug_info    0x0000f189      0x743 /Applications/microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/libgcc.a(_umoddi3.o)
 
 .debug_abbrev   0x00000000     0x4c16
  *(.debug_abbrev)
@@ -2372,7 +2373,7 @@ END GROUP
  .debug_abbrev  0x000048e4      0x198 /Applications/microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/libgcc.a(_udivdi3.o)
  .debug_abbrev  0x00004a7c      0x19a /Applications/microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/libgcc.a(_umoddi3.o)
 
-.debug_line     0x00000000     0x8927
+.debug_line     0x00000000     0x897d
  *(.debug_line)
  .debug_line    0x00000000      0x146 build/default/production/SluggyMain.o
  .debug_line    0x00000146      0x3b3 build/default/production/SluggyHardware.o
@@ -2380,59 +2381,59 @@ END GROUP
  .debug_line    0x0000079a      0x1e9 build/default/production/SensorService.o
  .debug_line    0x00000983      0xbfb build/default/production/CumulativeTestService.o
  .debug_line    0x0000157e      0x3a6 build/default/production/MotorTestService.o
- .debug_line    0x00001924      0x45f build/default/production/SluggyHSM.o
- .debug_line    0x00001d83      0x251 build/default/production/SubAvoidanceHSM.o
- .debug_line    0x00001fd4      0x334 build/default/production/SubOpponentHSM.o
- .debug_line    0x00002308      0x9d9 build/default/production/SubPerimeterHSM.o
- .debug_line    0x00002ce1      0x35c build/default/production/SubTowerHSM.o
- .debug_line    0x0000303d      0x273 build/default/production/_ext/720413242/ES_Framework.o
- .debug_line    0x000032b0      0x119 build/default/production/_ext/720413242/ES_CheckEvents.o
- .debug_line    0x000033c9      0x2ca build/default/production/_ext/720413242/ES_Timers.o
- .debug_line    0x00003693      0x17a build/default/production/_ext/720413242/ES_Queue.o
- .debug_line    0x0000380d       0x53 build/default/production/_ext/720413242/ES_PostList.o
- .debug_line    0x00003860      0x11e build/default/production/_ext/720413242/ES_KeyboardInput.o
- .debug_line    0x0000397e       0x55 build/default/production/_ext/720413242/ES_TattleTale.o
- .debug_line    0x000039d3      0x16e build/default/production/_ext/720413242/BOARD.o
- .debug_line    0x00003b41      0x304 build/default/production/_ext/720413242/serial.o
- .debug_line    0x00003e45      0x42b build/default/production/_ext/720413242/AD.o
- .debug_line    0x00004270      0x354 build/default/production/_ext/720413242/IO_Ports.o
- .debug_line    0x000045c4      0x33e build/default/production/_ext/720413242/pwm.o
- .debug_line    0x00004902      0x456 build/default/production/_ext/720413242/RC_Servo.o
- .debug_line    0x00004d58      0x533 build/default/production/_ext/720413242/LED.o
- .debug_line    0x0000528b       0xa6 /Applications/microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/libgcc.a(floatunsisf.o)
- .debug_line    0x00005331       0xe2 /Applications/microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib/libpic32.a(default-bootstrap-exception-handler.o)
- .debug_line    0x00005413       0xa5 /Applications/microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib/libpic32.a(default-on-reset.o)
- .debug_line    0x000054b8       0xa9 /Applications/microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib/libpic32.a(default-on-bootstrap.o)
- .debug_line    0x00005561       0xe0 /Applications/microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib/libpic32.a(default-general-exception-handler.o)
- .debug_line    0x00005641       0xd3 /Applications/microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib/libpic32.a(defaultinterrupt.o)
- .debug_line    0x00005714      0x213 /Applications/microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib/libc-musl.a(__sio_printf_cdnpsuxX.o)
- .debug_line    0x00005927      0x20d /Applications/microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib/libc-musl.a(__fmt_d.o)
- .debug_line    0x00005b34      0x1a3 /Applications/microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib/libc-musl.a(__fmt_s.o)
- .debug_line    0x00005cd7      0x188 /Applications/microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib/libc-musl.a(__fmt_u.o)
- .debug_line    0x00005e5f      0x2d7 /Applications/microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib/libc-musl.a(__fmt_x.o)
- .debug_line    0x00006136      0x1d3 /Applications/microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib/libc-musl.a(__pop_int.o)
- .debug_line    0x00006309      0x1a0 /Applications/microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib/libc-musl.a(__pop_ptr.o)
- .debug_line    0x000064a9      0x6cd /Applications/microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib/libc-musl.a(__printf_core.o)
- .debug_line    0x00006b76      0x1e2 /Applications/microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib/libc-musl.a(stdout.o)
- .debug_line    0x00006d58      0x164 /Applications/microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib/libc-musl.a(atoi.o)
- .debug_line    0x00006ebc      0x156 /Applications/microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib/libc-musl.a(tolower.o)
- .debug_line    0x00007012      0x156 /Applications/microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib/libc-musl.a(toupper.o)
- .debug_line    0x00007168      0x164 /Applications/microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib/libc-musl.a(__int_vfprintf.o)
- .debug_line    0x000072cc      0x1e5 /Applications/microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib/libc-musl.a(__cvt_u.o)
- .debug_line    0x000074b1      0x10e /Applications/microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib/libc-musl.a(__io_init_needed.o)
- .debug_line    0x000075bf      0x1d2 /Applications/microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib/libc-musl.a(__out.o)
- .debug_line    0x00007791      0x158 /Applications/microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib/libc-musl.a(__pop_float.o)
- .debug_line    0x000078e9      0x2a0 /Applications/microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib/libc-musl.a(__stdio_close.o)
- .debug_line    0x00007b89       0xcb /Applications/microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib/libc-musl.a(__init_stdio.o)
- .debug_line    0x00007c54       0x9a /Applications/microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib/libc-musl.a(__io_file_needed.o)
- .debug_line    0x00007cee       0x9e /Applications/microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib/libpic32.a(lseek.o)
- .debug_line    0x00007d8c       0x9e /Applications/microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib/libpic32.a(close.o)
- .debug_line    0x00007e2a       0xf8 /Applications/microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib/libpic32.a(errno.o)
- .debug_line    0x00007f22      0x16d /Applications/microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib/libc-size-musl.a(memcpy.o)
- .debug_line    0x0000808f      0x164 /Applications/microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib/libc-size-musl.a(memset.o)
- .debug_line    0x000081f3      0x15f /Applications/microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib/libc-size-musl.a(strlen.o)
- .debug_line    0x00008352      0x2c6 /Applications/microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/libgcc.a(_udivdi3.o)
- .debug_line    0x00008618      0x30f /Applications/microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/libgcc.a(_umoddi3.o)
+ .debug_line    0x00001924      0x4b5 build/default/production/SluggyHSM.o
+ .debug_line    0x00001dd9      0x251 build/default/production/SubAvoidanceHSM.o
+ .debug_line    0x0000202a      0x334 build/default/production/SubOpponentHSM.o
+ .debug_line    0x0000235e      0x9d9 build/default/production/SubPerimeterHSM.o
+ .debug_line    0x00002d37      0x35c build/default/production/SubTowerHSM.o
+ .debug_line    0x00003093      0x273 build/default/production/_ext/720413242/ES_Framework.o
+ .debug_line    0x00003306      0x119 build/default/production/_ext/720413242/ES_CheckEvents.o
+ .debug_line    0x0000341f      0x2ca build/default/production/_ext/720413242/ES_Timers.o
+ .debug_line    0x000036e9      0x17a build/default/production/_ext/720413242/ES_Queue.o
+ .debug_line    0x00003863       0x53 build/default/production/_ext/720413242/ES_PostList.o
+ .debug_line    0x000038b6      0x11e build/default/production/_ext/720413242/ES_KeyboardInput.o
+ .debug_line    0x000039d4       0x55 build/default/production/_ext/720413242/ES_TattleTale.o
+ .debug_line    0x00003a29      0x16e build/default/production/_ext/720413242/BOARD.o
+ .debug_line    0x00003b97      0x304 build/default/production/_ext/720413242/serial.o
+ .debug_line    0x00003e9b      0x42b build/default/production/_ext/720413242/AD.o
+ .debug_line    0x000042c6      0x354 build/default/production/_ext/720413242/IO_Ports.o
+ .debug_line    0x0000461a      0x33e build/default/production/_ext/720413242/pwm.o
+ .debug_line    0x00004958      0x456 build/default/production/_ext/720413242/RC_Servo.o
+ .debug_line    0x00004dae      0x533 build/default/production/_ext/720413242/LED.o
+ .debug_line    0x000052e1       0xa6 /Applications/microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/libgcc.a(floatunsisf.o)
+ .debug_line    0x00005387       0xe2 /Applications/microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib/libpic32.a(default-bootstrap-exception-handler.o)
+ .debug_line    0x00005469       0xa5 /Applications/microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib/libpic32.a(default-on-reset.o)
+ .debug_line    0x0000550e       0xa9 /Applications/microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib/libpic32.a(default-on-bootstrap.o)
+ .debug_line    0x000055b7       0xe0 /Applications/microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib/libpic32.a(default-general-exception-handler.o)
+ .debug_line    0x00005697       0xd3 /Applications/microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib/libpic32.a(defaultinterrupt.o)
+ .debug_line    0x0000576a      0x213 /Applications/microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib/libc-musl.a(__sio_printf_cdnpsuxX.o)
+ .debug_line    0x0000597d      0x20d /Applications/microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib/libc-musl.a(__fmt_d.o)
+ .debug_line    0x00005b8a      0x1a3 /Applications/microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib/libc-musl.a(__fmt_s.o)
+ .debug_line    0x00005d2d      0x188 /Applications/microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib/libc-musl.a(__fmt_u.o)
+ .debug_line    0x00005eb5      0x2d7 /Applications/microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib/libc-musl.a(__fmt_x.o)
+ .debug_line    0x0000618c      0x1d3 /Applications/microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib/libc-musl.a(__pop_int.o)
+ .debug_line    0x0000635f      0x1a0 /Applications/microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib/libc-musl.a(__pop_ptr.o)
+ .debug_line    0x000064ff      0x6cd /Applications/microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib/libc-musl.a(__printf_core.o)
+ .debug_line    0x00006bcc      0x1e2 /Applications/microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib/libc-musl.a(stdout.o)
+ .debug_line    0x00006dae      0x164 /Applications/microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib/libc-musl.a(atoi.o)
+ .debug_line    0x00006f12      0x156 /Applications/microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib/libc-musl.a(tolower.o)
+ .debug_line    0x00007068      0x156 /Applications/microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib/libc-musl.a(toupper.o)
+ .debug_line    0x000071be      0x164 /Applications/microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib/libc-musl.a(__int_vfprintf.o)
+ .debug_line    0x00007322      0x1e5 /Applications/microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib/libc-musl.a(__cvt_u.o)
+ .debug_line    0x00007507      0x10e /Applications/microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib/libc-musl.a(__io_init_needed.o)
+ .debug_line    0x00007615      0x1d2 /Applications/microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib/libc-musl.a(__out.o)
+ .debug_line    0x000077e7      0x158 /Applications/microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib/libc-musl.a(__pop_float.o)
+ .debug_line    0x0000793f      0x2a0 /Applications/microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib/libc-musl.a(__stdio_close.o)
+ .debug_line    0x00007bdf       0xcb /Applications/microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib/libc-musl.a(__init_stdio.o)
+ .debug_line    0x00007caa       0x9a /Applications/microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib/libc-musl.a(__io_file_needed.o)
+ .debug_line    0x00007d44       0x9e /Applications/microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib/libpic32.a(lseek.o)
+ .debug_line    0x00007de2       0x9e /Applications/microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib/libpic32.a(close.o)
+ .debug_line    0x00007e80       0xf8 /Applications/microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib/libpic32.a(errno.o)
+ .debug_line    0x00007f78      0x16d /Applications/microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib/libc-size-musl.a(memcpy.o)
+ .debug_line    0x000080e5      0x164 /Applications/microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib/libc-size-musl.a(memset.o)
+ .debug_line    0x00008249      0x15f /Applications/microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib/libc-size-musl.a(strlen.o)
+ .debug_line    0x000083a8      0x2c6 /Applications/microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/libgcc.a(_udivdi3.o)
+ .debug_line    0x0000866e      0x30f /Applications/microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/libgcc.a(_umoddi3.o)
 
 .debug_frame    0x00000000     0x254c
  *(.debug_frame)
@@ -2493,68 +2494,68 @@ END GROUP
  .debug_frame   0x0000250c       0x20 /Applications/microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/libgcc.a(_udivdi3.o)
  .debug_frame   0x0000252c       0x20 /Applications/microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/libgcc.a(_umoddi3.o)
 
-.debug_str      0x00000000     0x5011
+.debug_str      0x00000000     0x4fff
  *(.debug_str)
- .debug_str     0x00000000     0x5011 build/default/production/SluggyMain.o
+ .debug_str     0x00000000     0x4fff build/default/production/SluggyMain.o
                                 0x390 (size before relaxing)
- .debug_str     0x00005011      0x973 build/default/production/SluggyHardware.o
- .debug_str     0x00005011      0x6da build/default/production/SluggyEventCheckers.o
- .debug_str     0x00005011      0x67d build/default/production/SensorService.o
- .debug_str     0x00005011      0xc45 build/default/production/CumulativeTestService.o
- .debug_str     0x00005011      0x700 build/default/production/MotorTestService.o
- .debug_str     0x00005011      0x83f build/default/production/SluggyHSM.o
- .debug_str     0x00005011      0x650 build/default/production/SubAvoidanceHSM.o
- .debug_str     0x00005011      0x6d4 build/default/production/SubOpponentHSM.o
- .debug_str     0x00005011      0x92d build/default/production/SubPerimeterHSM.o
- .debug_str     0x00005011      0x713 build/default/production/SubTowerHSM.o
- .debug_str     0x00005011      0x6c1 build/default/production/_ext/720413242/ES_Framework.o
- .debug_str     0x00005011      0x335 build/default/production/_ext/720413242/ES_CheckEvents.o
- .debug_str     0x00005011      0x866 build/default/production/_ext/720413242/ES_Timers.o
- .debug_str     0x00005011      0x525 build/default/production/_ext/720413242/ES_Queue.o
- .debug_str     0x00005011      0x2c5 build/default/production/_ext/720413242/ES_PostList.o
- .debug_str     0x00005011      0x51a build/default/production/_ext/720413242/ES_KeyboardInput.o
- .debug_str     0x00005011      0x2e2 build/default/production/_ext/720413242/ES_TattleTale.o
- .debug_str     0x00005011      0x39b build/default/production/_ext/720413242/BOARD.o
- .debug_str     0x00005011      0x7b3 build/default/production/_ext/720413242/serial.o
- .debug_str     0x00005011      0x7c6 build/default/production/_ext/720413242/AD.o
- .debug_str     0x00005011      0x65c build/default/production/_ext/720413242/IO_Ports.o
- .debug_str     0x00005011      0x4f2 build/default/production/_ext/720413242/pwm.o
- .debug_str     0x00005011      0x76c build/default/production/_ext/720413242/RC_Servo.o
- .debug_str     0x00005011      0x624 build/default/production/_ext/720413242/LED.o
- .debug_str     0x00005011      0x26b /Applications/microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/libgcc.a(floatunsisf.o)
- .debug_str     0x00005011      0x318 /Applications/microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib/libpic32.a(default-bootstrap-exception-handler.o)
- .debug_str     0x00005011      0x2b7 /Applications/microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib/libpic32.a(default-on-reset.o)
- .debug_str     0x00005011      0x2bf /Applications/microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib/libpic32.a(default-on-bootstrap.o)
- .debug_str     0x00005011      0x314 /Applications/microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib/libpic32.a(default-general-exception-handler.o)
- .debug_str     0x00005011      0x349 /Applications/microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib/libpic32.a(defaultinterrupt.o)
- .debug_str     0x00005011      0x373 /Applications/microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib/libc-musl.a(__sio_printf_cdnpsuxX.o)
- .debug_str     0x00005011      0x31d /Applications/microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib/libc-musl.a(__fmt_d.o)
- .debug_str     0x00005011      0x309 /Applications/microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib/libc-musl.a(__fmt_s.o)
- .debug_str     0x00005011      0x31d /Applications/microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib/libc-musl.a(__fmt_u.o)
- .debug_str     0x00005011      0x31d /Applications/microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib/libc-musl.a(__fmt_x.o)
- .debug_str     0x00005011      0x2f6 /Applications/microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib/libc-musl.a(__pop_int.o)
- .debug_str     0x00005011      0x2f8 /Applications/microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib/libc-musl.a(__pop_ptr.o)
- .debug_str     0x00005011      0x40c /Applications/microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib/libc-musl.a(__printf_core.o)
- .debug_str     0x00005011      0x3ec /Applications/microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib/libc-musl.a(stdout.o)
- .debug_str     0x00005011      0x256 /Applications/microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib/libc-musl.a(atoi.o)
- .debug_str     0x00005011      0x283 /Applications/microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib/libc-musl.a(tolower.o)
- .debug_str     0x00005011      0x283 /Applications/microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib/libc-musl.a(toupper.o)
- .debug_str     0x00005011      0x314 /Applications/microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib/libc-musl.a(__int_vfprintf.o)
- .debug_str     0x00005011      0x2ed /Applications/microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib/libc-musl.a(__cvt_u.o)
- .debug_str     0x00005011      0x2fc /Applications/microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib/libc-musl.a(__io_init_needed.o)
- .debug_str     0x00005011      0x30a /Applications/microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib/libc-musl.a(__out.o)
- .debug_str     0x00005011      0x2eb /Applications/microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib/libc-musl.a(__pop_float.o)
- .debug_str     0x00005011      0x385 /Applications/microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib/libc-musl.a(__stdio_close.o)
- .debug_str     0x00005011      0x2c2 /Applications/microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib/libc-musl.a(__init_stdio.o)
- .debug_str     0x00005011      0x2cf /Applications/microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib/libc-musl.a(__io_file_needed.o)
- .debug_str     0x00005011      0x357 /Applications/microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib/libpic32.a(lseek.o)
- .debug_str     0x00005011      0x340 /Applications/microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib/libpic32.a(close.o)
- .debug_str     0x00005011      0x2a8 /Applications/microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib/libpic32.a(errno.o)
- .debug_str     0x00005011      0x276 /Applications/microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib/libc-size-musl.a(memcpy.o)
- .debug_str     0x00005011      0x262 /Applications/microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib/libc-size-musl.a(memset.o)
- .debug_str     0x00005011      0x251 /Applications/microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib/libc-size-musl.a(strlen.o)
- .debug_str     0x00005011      0x334 /Applications/microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/libgcc.a(_udivdi3.o)
- .debug_str     0x00005011      0x334 /Applications/microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/libgcc.a(_umoddi3.o)
+ .debug_str     0x00004fff      0x973 build/default/production/SluggyHardware.o
+ .debug_str     0x00004fff      0x6da build/default/production/SluggyEventCheckers.o
+ .debug_str     0x00004fff      0x67d build/default/production/SensorService.o
+ .debug_str     0x00004fff      0xc45 build/default/production/CumulativeTestService.o
+ .debug_str     0x00004fff      0x700 build/default/production/MotorTestService.o
+ .debug_str     0x00004fff      0x82d build/default/production/SluggyHSM.o
+ .debug_str     0x00004fff      0x650 build/default/production/SubAvoidanceHSM.o
+ .debug_str     0x00004fff      0x6d4 build/default/production/SubOpponentHSM.o
+ .debug_str     0x00004fff      0x92d build/default/production/SubPerimeterHSM.o
+ .debug_str     0x00004fff      0x713 build/default/production/SubTowerHSM.o
+ .debug_str     0x00004fff      0x6c1 build/default/production/_ext/720413242/ES_Framework.o
+ .debug_str     0x00004fff      0x335 build/default/production/_ext/720413242/ES_CheckEvents.o
+ .debug_str     0x00004fff      0x866 build/default/production/_ext/720413242/ES_Timers.o
+ .debug_str     0x00004fff      0x525 build/default/production/_ext/720413242/ES_Queue.o
+ .debug_str     0x00004fff      0x2c5 build/default/production/_ext/720413242/ES_PostList.o
+ .debug_str     0x00004fff      0x51a build/default/production/_ext/720413242/ES_KeyboardInput.o
+ .debug_str     0x00004fff      0x2e2 build/default/production/_ext/720413242/ES_TattleTale.o
+ .debug_str     0x00004fff      0x39b build/default/production/_ext/720413242/BOARD.o
+ .debug_str     0x00004fff      0x7b3 build/default/production/_ext/720413242/serial.o
+ .debug_str     0x00004fff      0x7c6 build/default/production/_ext/720413242/AD.o
+ .debug_str     0x00004fff      0x65c build/default/production/_ext/720413242/IO_Ports.o
+ .debug_str     0x00004fff      0x4f2 build/default/production/_ext/720413242/pwm.o
+ .debug_str     0x00004fff      0x76c build/default/production/_ext/720413242/RC_Servo.o
+ .debug_str     0x00004fff      0x624 build/default/production/_ext/720413242/LED.o
+ .debug_str     0x00004fff      0x26b /Applications/microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/libgcc.a(floatunsisf.o)
+ .debug_str     0x00004fff      0x318 /Applications/microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib/libpic32.a(default-bootstrap-exception-handler.o)
+ .debug_str     0x00004fff      0x2b7 /Applications/microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib/libpic32.a(default-on-reset.o)
+ .debug_str     0x00004fff      0x2bf /Applications/microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib/libpic32.a(default-on-bootstrap.o)
+ .debug_str     0x00004fff      0x314 /Applications/microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib/libpic32.a(default-general-exception-handler.o)
+ .debug_str     0x00004fff      0x349 /Applications/microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib/libpic32.a(defaultinterrupt.o)
+ .debug_str     0x00004fff      0x373 /Applications/microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib/libc-musl.a(__sio_printf_cdnpsuxX.o)
+ .debug_str     0x00004fff      0x31d /Applications/microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib/libc-musl.a(__fmt_d.o)
+ .debug_str     0x00004fff      0x309 /Applications/microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib/libc-musl.a(__fmt_s.o)
+ .debug_str     0x00004fff      0x31d /Applications/microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib/libc-musl.a(__fmt_u.o)
+ .debug_str     0x00004fff      0x31d /Applications/microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib/libc-musl.a(__fmt_x.o)
+ .debug_str     0x00004fff      0x2f6 /Applications/microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib/libc-musl.a(__pop_int.o)
+ .debug_str     0x00004fff      0x2f8 /Applications/microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib/libc-musl.a(__pop_ptr.o)
+ .debug_str     0x00004fff      0x40c /Applications/microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib/libc-musl.a(__printf_core.o)
+ .debug_str     0x00004fff      0x3ec /Applications/microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib/libc-musl.a(stdout.o)
+ .debug_str     0x00004fff      0x256 /Applications/microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib/libc-musl.a(atoi.o)
+ .debug_str     0x00004fff      0x283 /Applications/microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib/libc-musl.a(tolower.o)
+ .debug_str     0x00004fff      0x283 /Applications/microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib/libc-musl.a(toupper.o)
+ .debug_str     0x00004fff      0x314 /Applications/microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib/libc-musl.a(__int_vfprintf.o)
+ .debug_str     0x00004fff      0x2ed /Applications/microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib/libc-musl.a(__cvt_u.o)
+ .debug_str     0x00004fff      0x2fc /Applications/microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib/libc-musl.a(__io_init_needed.o)
+ .debug_str     0x00004fff      0x30a /Applications/microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib/libc-musl.a(__out.o)
+ .debug_str     0x00004fff      0x2eb /Applications/microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib/libc-musl.a(__pop_float.o)
+ .debug_str     0x00004fff      0x385 /Applications/microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib/libc-musl.a(__stdio_close.o)
+ .debug_str     0x00004fff      0x2c2 /Applications/microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib/libc-musl.a(__init_stdio.o)
+ .debug_str     0x00004fff      0x2cf /Applications/microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib/libc-musl.a(__io_file_needed.o)
+ .debug_str     0x00004fff      0x357 /Applications/microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib/libpic32.a(lseek.o)
+ .debug_str     0x00004fff      0x340 /Applications/microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib/libpic32.a(close.o)
+ .debug_str     0x00004fff      0x2a8 /Applications/microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib/libpic32.a(errno.o)
+ .debug_str     0x00004fff      0x276 /Applications/microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib/libc-size-musl.a(memcpy.o)
+ .debug_str     0x00004fff      0x262 /Applications/microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib/libc-size-musl.a(memset.o)
+ .debug_str     0x00004fff      0x251 /Applications/microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib/libc-size-musl.a(strlen.o)
+ .debug_str     0x00004fff      0x334 /Applications/microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/libgcc.a(_udivdi3.o)
+ .debug_str     0x00004fff      0x334 /Applications/microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/libgcc.a(_umoddi3.o)
 
 .debug_loc      0x00000000     0x6891
  *(.debug_loc)
@@ -2716,11 +2717,11 @@ END GROUP
  .gnu.attributes
                 0x00000180       0x10 build/default/production/_ext/720413242/LED.o
  .gnu.attributes
-                0x00000190       0x10 /var/folders/k8/rpk8n9qj5j90j9h8dyfljlnm0000gp/T//ccPi0wth.o
+                0x00000190       0x10 /var/folders/k8/rpk8n9qj5j90j9h8dyfljlnm0000gp/T//ccqqSHDX.o
  .gnu.attributes
-                0x000001a0       0x10 /var/folders/k8/rpk8n9qj5j90j9h8dyfljlnm0000gp/T//ccMD4zG3.o
+                0x000001a0       0x10 /var/folders/k8/rpk8n9qj5j90j9h8dyfljlnm0000gp/T//ccLqRbOw.o
  .gnu.attributes
-                0x000001b0       0x10 /var/folders/k8/rpk8n9qj5j90j9h8dyfljlnm0000gp/T//ccEKIuzs.o
+                0x000001b0       0x10 /var/folders/k8/rpk8n9qj5j90j9h8dyfljlnm0000gp/T//ccCh9jnY.o
  .gnu.attributes
                 0x000001c0       0x10 /Applications/microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib/debug-exception-return.o
  .gnu.attributes
@@ -2901,9 +2902,9 @@ END GROUP
  *(.gnu.lto_*)
  *(.discard)
                 0x0000000a                        _min_heap_size = 0xa
-LOAD /var/folders/k8/rpk8n9qj5j90j9h8dyfljlnm0000gp/T//ccPi0wth.o
-LOAD /var/folders/k8/rpk8n9qj5j90j9h8dyfljlnm0000gp/T//ccMD4zG3.o
-LOAD /var/folders/k8/rpk8n9qj5j90j9h8dyfljlnm0000gp/T//ccEKIuzs.o
+LOAD /var/folders/k8/rpk8n9qj5j90j9h8dyfljlnm0000gp/T//ccqqSHDX.o
+LOAD /var/folders/k8/rpk8n9qj5j90j9h8dyfljlnm0000gp/T//ccLqRbOw.o
+LOAD /var/folders/k8/rpk8n9qj5j90j9h8dyfljlnm0000gp/T//ccCh9jnY.o
 LOAD /Applications/microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib/debug-exception-return.o
 LOAD /Applications/microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib/pic32_software_reset.o
 LOAD /Applications/microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/libgcc.a
@@ -2948,9 +2949,9 @@ LOAD data_init
  .note          0x00000210       0x18 build/default/production/_ext/720413242/pwm.o
  .note          0x00000228       0x18 build/default/production/_ext/720413242/RC_Servo.o
  .note          0x00000240       0x18 build/default/production/_ext/720413242/LED.o
- .note          0x00000258       0x18 /var/folders/k8/rpk8n9qj5j90j9h8dyfljlnm0000gp/T//ccPi0wth.o
- .note          0x00000270       0x18 /var/folders/k8/rpk8n9qj5j90j9h8dyfljlnm0000gp/T//ccMD4zG3.o
- .note          0x00000288       0x18 /var/folders/k8/rpk8n9qj5j90j9h8dyfljlnm0000gp/T//ccEKIuzs.o
+ .note          0x00000258       0x18 /var/folders/k8/rpk8n9qj5j90j9h8dyfljlnm0000gp/T//ccqqSHDX.o
+ .note          0x00000270       0x18 /var/folders/k8/rpk8n9qj5j90j9h8dyfljlnm0000gp/T//ccLqRbOw.o
+ .note          0x00000288       0x18 /var/folders/k8/rpk8n9qj5j90j9h8dyfljlnm0000gp/T//ccCh9jnY.o
  .note          0x000002a0       0x48 /Applications/microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib/debug-exception-return.o
  .note          0x000002e8       0x18 /Applications/microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib/pic32_software_reset.o
  .note          0x00000300       0x18 /Applications/microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/libgcc.a(floatunsisf.o)
@@ -3321,13 +3322,13 @@ LOAD data_init
  .data          0x00000000        0x0 /Applications/microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib/debug-exception-return.o
 
 .data%z85       0x00000000        0x0
- .data          0x00000000        0x0 /var/folders/k8/rpk8n9qj5j90j9h8dyfljlnm0000gp/T//ccEKIuzs.o
+ .data          0x00000000        0x0 /var/folders/k8/rpk8n9qj5j90j9h8dyfljlnm0000gp/T//ccCh9jnY.o
 
 .data%z86       0x00000000        0x0
- .data          0x00000000        0x0 /var/folders/k8/rpk8n9qj5j90j9h8dyfljlnm0000gp/T//ccMD4zG3.o
+ .data          0x00000000        0x0 /var/folders/k8/rpk8n9qj5j90j9h8dyfljlnm0000gp/T//ccLqRbOw.o
 
 .data%z87       0x00000000        0x0
- .data          0x00000000        0x0 /var/folders/k8/rpk8n9qj5j90j9h8dyfljlnm0000gp/T//ccPi0wth.o
+ .data          0x00000000        0x0 /var/folders/k8/rpk8n9qj5j90j9h8dyfljlnm0000gp/T//ccqqSHDX.o
 
 .data%z88       0x00000000        0x0
  .data          0x00000000        0x0 build/default/production/_ext/720413242/pwm.o
@@ -3612,13 +3613,13 @@ LOAD data_init
  .bss           0x00000000        0x0 /Applications/microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib/debug-exception-return.o
 
 .bss%z178       0x00000000        0x0
- .bss           0x00000000        0x0 /var/folders/k8/rpk8n9qj5j90j9h8dyfljlnm0000gp/T//ccEKIuzs.o
+ .bss           0x00000000        0x0 /var/folders/k8/rpk8n9qj5j90j9h8dyfljlnm0000gp/T//ccCh9jnY.o
 
 .bss%z179       0x00000000        0x0
- .bss           0x00000000        0x0 /var/folders/k8/rpk8n9qj5j90j9h8dyfljlnm0000gp/T//ccMD4zG3.o
+ .bss           0x00000000        0x0 /var/folders/k8/rpk8n9qj5j90j9h8dyfljlnm0000gp/T//ccLqRbOw.o
 
 .bss%z180       0x00000000        0x0
- .bss           0x00000000        0x0 /var/folders/k8/rpk8n9qj5j90j9h8dyfljlnm0000gp/T//ccPi0wth.o
+ .bss           0x00000000        0x0 /var/folders/k8/rpk8n9qj5j90j9h8dyfljlnm0000gp/T//ccqqSHDX.o
 
 .bss%z181       0x00000000        0x0
  .bss           0x00000000        0x0 build/default/production/_ext/720413242/LED.o
@@ -3698,7 +3699,7 @@ LOAD data_init
 .rodata         0x9d007e6c     0x210c
  .rodata        0x9d007e6c     0x210c build/default/production/CumulativeTestService.o
 
-.text           0x9d009f78     0x54e0
+.text           0x9d009f78     0x55a8
  .text          0x9d009f78     0x15c0 build/default/production/_ext/720413242/LED.o
                 0x9d009f78                LED_Init
                 0x9d009fc0                LED_AddBanks
@@ -3751,498 +3752,498 @@ LOAD data_init
                 0x9d00d030                Sluggy_ReadTapeSensor
                 0x9d00d074                Sluggy_ReadBatteryRaw
                 0x9d00d0ac                Sluggy_SetLEDs
- .text          0x9d00d11c      0xbfc build/default/production/SluggyHSM.o
+ .text          0x9d00d11c      0xcc4 build/default/production/SluggyHSM.o
                 0x9d00d164                InitSluggyHSM
                 0x9d00d1e4                PostSluggyHSM
                 0x9d00d22c                RunSluggyHSM
- .text          0x9d00dd18      0xbb0 build/default/production/_ext/720413242/IO_Ports.o
-                0x9d00dd18                IO_PortsSetPortDirection
-                0x9d00dd98                IO_PortsSetPortInputs
-                0x9d00de14                IO_PortsSetPortOutputs
-                0x9d00de90                IO_PortsReadPort
-                0x9d00df90                IO_PortsWritePort
-                0x9d00e010                IO_PortsSetPortBits
-                0x9d00e08c                IO_PortsClearPortBits
-                0x9d00e108                IO_PortsTogglePortBits
-                0x9d00e184                PortReadV
-                0x9d00e254                PortReadW
-                0x9d00e324                PortReadX
-                0x9d00e464                PortReadY
-                0x9d00e5a4                PortReadZ
-                0x9d00e6e4                PortHandleHardwareIndirection
- .text          0x9d00e8c8      0xb90 build/default/production/_ext/720413242/AD.o
-                0x9d00e8c8                AD_Init
-                0x9d00ea14                AD_AddPins
-                0x9d00eaac                AD_RemovePins
-                0x9d00eb60                AD_ActivePins
-                0x9d00eb84                AD_IsNewDataReady
-                0x9d00ebc4                AD_ReadADPin
-                0x9d00ec80                AD_End
-                0x9d00ed44                AD_SetPins
-                0x9d00f118                ADCIntHandler
+ .text          0x9d00dde0      0xbb0 build/default/production/_ext/720413242/IO_Ports.o
+                0x9d00dde0                IO_PortsSetPortDirection
+                0x9d00de60                IO_PortsSetPortInputs
+                0x9d00dedc                IO_PortsSetPortOutputs
+                0x9d00df58                IO_PortsReadPort
+                0x9d00e058                IO_PortsWritePort
+                0x9d00e0d8                IO_PortsSetPortBits
+                0x9d00e154                IO_PortsClearPortBits
+                0x9d00e1d0                IO_PortsTogglePortBits
+                0x9d00e24c                PortReadV
+                0x9d00e31c                PortReadW
+                0x9d00e3ec                PortReadX
+                0x9d00e52c                PortReadY
+                0x9d00e66c                PortReadZ
+                0x9d00e7ac                PortHandleHardwareIndirection
+ .text          0x9d00e990      0xb90 build/default/production/_ext/720413242/AD.o
+                0x9d00e990                AD_Init
+                0x9d00eadc                AD_AddPins
+                0x9d00eb74                AD_RemovePins
+                0x9d00ec28                AD_ActivePins
+                0x9d00ec4c                AD_IsNewDataReady
+                0x9d00ec8c                AD_ReadADPin
+                0x9d00ed48                AD_End
+                0x9d00ee0c                AD_SetPins
+                0x9d00f1e0                ADCIntHandler
 
-.dinit          0x9d00f458      0xb90
- .dinit         0x9d00f458      0xb90 data_init
+.dinit          0x9d00f520      0xb90
+ .dinit         0x9d00f520      0xb90 data_init
 
-.text           0x9d00ffe8     0x2e30
- .text          0x9d00ffe8      0xb60 build/default/production/MotorTestService.o
-                0x9d0103ac                InitMotorTestService
-                0x9d010564                PostMotorTestService
-                0x9d0105ac                RunMotorTestService
- .text          0x9d010b48      0x9a0 build/default/production/SubTowerHSM.o
-                0x9d010bd4                SubTower_IsFrontOutside
-                0x9d010bf8                InitSubTowerHSM
-                0x9d010c8c                RunSubTowerHSM
- .text          0x9d0114e8      0x8fc build/default/production/SubOpponentHSM.o
-                0x9d0114e8                InitSubOpponentHSM
-                0x9d011570                RunSubOpponentHSM
- .text          0x9d011de4      0x864 build/default/production/_ext/720413242/pwm.o
-                0x9d011e88                PWM_Init
-                0x9d011ee4                PWM_SetFrequency
-                0x9d012030                PWM_GetFrequency
-                0x9d01206c                PWM_AddPins
-                0x9d012164                PWM_RemovePins
-                0x9d012264                PWM_ListPins
-                0x9d012288                PWM_SetDutyCycle
-                0x9d012470                PWM_GetDutyCycle
-                0x9d0125b4                PWM_End
- .text          0x9d012648      0x7d0 build/default/production/_ext/720413242/serial.o
-                0x9d012648                SERIAL_Init
-                0x9d01277c                PutChar
-                0x9d012864                GetChar
-                0x9d01291c                _mon_putc
-                0x9d012960                _mon_puts
-                0x9d0129e0                putchar
-                0x9d012a40                puts
-                0x9d012abc                write
-                0x9d012b6c                _mon_getc
-                0x9d012bbc                IsReceiveEmpty
-                0x9d012bfc                IsTransmitEmpty
-                0x9d012c3c                IntUart1Handler
+.text           0x9d0100b0     0x2e30
+ .text          0x9d0100b0      0xb60 build/default/production/MotorTestService.o
+                0x9d010474                InitMotorTestService
+                0x9d01062c                PostMotorTestService
+                0x9d010674                RunMotorTestService
+ .text          0x9d010c10      0x9a0 build/default/production/SubTowerHSM.o
+                0x9d010c9c                SubTower_IsFrontOutside
+                0x9d010cc0                InitSubTowerHSM
+                0x9d010d54                RunSubTowerHSM
+ .text          0x9d0115b0      0x8fc build/default/production/SubOpponentHSM.o
+                0x9d0115b0                InitSubOpponentHSM
+                0x9d011638                RunSubOpponentHSM
+ .text          0x9d011eac      0x864 build/default/production/_ext/720413242/pwm.o
+                0x9d011f50                PWM_Init
+                0x9d011fac                PWM_SetFrequency
+                0x9d0120f8                PWM_GetFrequency
+                0x9d012134                PWM_AddPins
+                0x9d01222c                PWM_RemovePins
+                0x9d01232c                PWM_ListPins
+                0x9d012350                PWM_SetDutyCycle
+                0x9d012538                PWM_GetDutyCycle
+                0x9d01267c                PWM_End
+ .text          0x9d012710      0x7d0 build/default/production/_ext/720413242/serial.o
+                0x9d012710                SERIAL_Init
+                0x9d012844                PutChar
+                0x9d01292c                GetChar
+                0x9d0129e4                _mon_putc
+                0x9d012a28                _mon_puts
+                0x9d012aa8                putchar
+                0x9d012b08                puts
+                0x9d012b84                write
+                0x9d012c34                _mon_getc
+                0x9d012c84                IsReceiveEmpty
+                0x9d012cc4                IsTransmitEmpty
+                0x9d012d04                IntUart1Handler
 
-.rodata         0x9d012e18      0x759
- .rodata        0x9d012e18      0x759 build/default/production/MotorTestService.o
+.rodata         0x9d012ee0      0x759
+ .rodata        0x9d012ee0      0x759 build/default/production/MotorTestService.o
 
-.text           0x9d013574      0xce4
- .text          0x9d013574      0x6c8 build/default/production/SluggyEventCheckers.o
-                0x9d0136d0                Sluggy_GetCachedTapeMask
-                0x9d0136f4                BannerChecker_ResetTowerLatch
-                0x9d01372c                Sluggy_GetCachedBannerMask
-                0x9d013750                Sluggy_IsBannerActive
-                0x9d01377c                BannerChecker_EnableEdgeScanMode
-                0x9d013808                CheckTapeSensors
-                0x9d013980                CheckBannerAndTower
-                0x9d013bf4                CheckTrackWire
-                0x9d013c18                CheckNoOp
- .text          0x9d013c3c      0x61c build/default/production/_ext/720413242/ES_Timers.o
-                0x9d013c3c                ES_Timer_Init
-                0x9d013cc0                ES_Timer_SetTimer
-                0x9d013d54                ES_Timer_StartTimer
-                0x9d013e1c                ES_Timer_StopTimer
-                0x9d013f08                ES_Timer_InitTimer
-                0x9d013ffc                ES_Timer_GetTime
-                0x9d014020                Timer1IntHandler
+.text           0x9d01363c      0xce4
+ .text          0x9d01363c      0x6c8 build/default/production/SluggyEventCheckers.o
+                0x9d013798                Sluggy_GetCachedTapeMask
+                0x9d0137bc                BannerChecker_ResetTowerLatch
+                0x9d0137f4                Sluggy_GetCachedBannerMask
+                0x9d013818                Sluggy_IsBannerActive
+                0x9d013844                BannerChecker_EnableEdgeScanMode
+                0x9d0138d0                CheckTapeSensors
+                0x9d013a48                CheckBannerAndTower
+                0x9d013cbc                CheckTrackWire
+                0x9d013ce0                CheckNoOp
+ .text          0x9d013d04      0x61c build/default/production/_ext/720413242/ES_Timers.o
+                0x9d013d04                ES_Timer_Init
+                0x9d013d88                ES_Timer_SetTimer
+                0x9d013e1c                ES_Timer_StartTimer
+                0x9d013ee4                ES_Timer_StopTimer
+                0x9d013fd0                ES_Timer_InitTimer
+                0x9d0140c4                ES_Timer_GetTime
+                0x9d0140e8                Timer1IntHandler
 
 .text.__printf_core
-                0x9d014258      0x5e8
+                0x9d014320      0x5e8
  .text.__printf_core
-                0x9d014258      0x5e8 /Applications/microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib/libc-musl.a(__printf_core.o)
-                0x9d014258                __printf_core
+                0x9d014320      0x5e8 /Applications/microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib/libc-musl.a(__printf_core.o)
+                0x9d014320                __printf_core
 
-.text           0x9d014840      0x574
- .text          0x9d014840      0x574 build/default/production/SubAvoidanceHSM.o
-                0x9d014840                SubAvoidance_SetTrigger
-                0x9d014880                InitSubAvoidanceHSM
-                0x9d0148ec                RunSubAvoidanceHSM
+.text           0x9d014908      0x574
+ .text          0x9d014908      0x574 build/default/production/SubAvoidanceHSM.o
+                0x9d014908                SubAvoidance_SetTrigger
+                0x9d014948                InitSubAvoidanceHSM
+                0x9d0149b4                RunSubAvoidanceHSM
 
-.rodata         0x9d014db4      0x44c
- .rodata        0x9d014db4      0x44c build/default/production/_ext/720413242/IO_Ports.o
+.rodata         0x9d014e7c      0x44c
+ .rodata        0x9d014e7c      0x44c build/default/production/_ext/720413242/IO_Ports.o
 
-.text           0x9d015200      0xf60
- .text          0x9d015200      0x43c build/default/production/_ext/720413242/ES_Framework.o
-                0x9d015200                ES_Initialize
-                0x9d015328                ES_Run
-                0x9d015474                ES_PostAll
-                0x9d01555c                ES_PostToService
- .text          0x9d01563c      0x3dc /Applications/microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/libgcc.a(_umoddi3.o)
-                0x9d01563c                __umoddi3
- .text          0x9d015a18      0x3a4 build/default/production/SensorService.o
-                0x9d015a18                SensorService_GetBumpers
-                0x9d015a3c                SensorService_GetBeacon
-                0x9d015a60                InitSensorService
-                0x9d015b2c                PostSensorService
-                0x9d015b74                RunSensorService
- .text          0x9d015dbc      0x3a4 /Applications/microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/libgcc.a(_udivdi3.o)
-                0x9d015dbc                __udivdi3
+.text           0x9d0152c8      0xf60
+ .text          0x9d0152c8      0x43c build/default/production/_ext/720413242/ES_Framework.o
+                0x9d0152c8                ES_Initialize
+                0x9d0153f0                ES_Run
+                0x9d01553c                ES_PostAll
+                0x9d015624                ES_PostToService
+ .text          0x9d015704      0x3dc /Applications/microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/libgcc.a(_umoddi3.o)
+                0x9d015704                __umoddi3
+ .text          0x9d015ae0      0x3a4 build/default/production/SensorService.o
+                0x9d015ae0                SensorService_GetBumpers
+                0x9d015b04                SensorService_GetBeacon
+                0x9d015b28                InitSensorService
+                0x9d015bf4                PostSensorService
+                0x9d015c3c                RunSensorService
+ .text          0x9d015e84      0x3a4 /Applications/microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/libgcc.a(_udivdi3.o)
+                0x9d015e84                __udivdi3
 
-.rodata         0x9d016160      0x2b5
- .rodata        0x9d016160      0x2b5 build/default/production/SluggyMain.o
+.rodata         0x9d016228      0x2b5
+ .rodata        0x9d016228      0x2b5 build/default/production/SluggyMain.o
 
-.text.fpsubadd  0x9d016418      0x2b0
+.text.fpsubadd  0x9d0164e0      0x2b0
  .text.fpsubadd
-                0x9d016418      0x2b0 /Applications/microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib/libm.a(fp32subadd.o)
-                0x9d016418                __subsf3
-                0x9d016418                fpsub
-                0x9d016420                fpadd
-                0x9d016420                __addsf3
+                0x9d0164e0      0x2b0 /Applications/microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib/libm.a(fp32subadd.o)
+                0x9d0164e0                __subsf3
+                0x9d0164e0                fpsub
+                0x9d0164e8                fpadd
+                0x9d0164e8                __addsf3
 
-.text           0x9d0166c8      0x26c
- .text          0x9d0166c8      0x26c build/default/production/_ext/720413242/ES_Queue.o
-                0x9d0166c8                ES_InitQueue
-                0x9d016728                ES_EnQueueFIFO
-                0x9d0167ec                ES_DeQueue
-                0x9d0168f8                ES_IsQueueEmpty
+.text           0x9d016790      0x26c
+ .text          0x9d016790      0x26c build/default/production/_ext/720413242/ES_Queue.o
+                0x9d016790                ES_InitQueue
+                0x9d0167f0                ES_EnQueueFIFO
+                0x9d0168b4                ES_DeQueue
+                0x9d0169c0                ES_IsQueueEmpty
 
-.rodata         0x9d016934      0x22b
- .rodata        0x9d016934      0x22b build/default/production/SubPerimeterHSM.o
+.rodata         0x9d0169fc      0x22b
+ .rodata        0x9d0169fc      0x22b build/default/production/SubPerimeterHSM.o
 
-.rodata         0x9d016b60      0x423
- .rodata        0x9d016b60      0x214 build/default/production/SubTowerHSM.o
- .rodata        0x9d016d74      0x20f build/default/production/SubOpponentHSM.o
+.rodata         0x9d016c28      0x423
+ .rodata        0x9d016c28      0x214 build/default/production/SubTowerHSM.o
+ .rodata        0x9d016e3c      0x20f build/default/production/SubOpponentHSM.o
 
-.rodata         0x9d016f84      0x20a
- .rodata        0x9d016f84      0x20a build/default/production/SluggyHSM.o
+.rodata         0x9d01704c      0x20a
+ .rodata        0x9d01704c      0x20a build/default/production/SluggyHSM.o
 
-.text.__fmt_x   0x9d017190      0x204
- .text.__fmt_x  0x9d017190      0x204 /Applications/microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib/libc-musl.a(__fmt_x.o)
-                0x9d017190                __fmt_x
-                0x9d017190                __fmt_x_needed
+.text.__fmt_x   0x9d017258      0x204
+ .text.__fmt_x  0x9d017258      0x204 /Applications/microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib/libc-musl.a(__fmt_x.o)
+                0x9d017258                __fmt_x
+                0x9d017258                __fmt_x_needed
 
-.rodata         0x9d017394      0x8ac
- .rodata        0x9d017394      0x1d4 build/default/production/SubAvoidanceHSM.o
- .rodata        0x9d017568      0x1d0 build/default/production/_ext/720413242/ES_Timers.o
- .rodata        0x9d017738      0x1c4 build/default/production/_ext/720413242/ES_Framework.o
- .rodata        0x9d0178fc      0x1a8 build/default/production/SluggyEventCheckers.o
- .rodata        0x9d017aa4      0x19c build/default/production/_ext/720413242/ES_CheckEvents.o
+.rodata         0x9d01745c      0x8ac
+ .rodata        0x9d01745c      0x1d4 build/default/production/SubAvoidanceHSM.o
+ .rodata        0x9d017630      0x1d0 build/default/production/_ext/720413242/ES_Timers.o
+ .rodata        0x9d017800      0x1c4 build/default/production/_ext/720413242/ES_Framework.o
+ .rodata        0x9d0179c4      0x1a8 build/default/production/SluggyEventCheckers.o
+ .rodata        0x9d017b6c      0x19c build/default/production/_ext/720413242/ES_CheckEvents.o
 
-.text           0x9d017c40      0x190
- .text          0x9d017c40      0x190 build/default/production/_ext/720413242/BOARD.o
-                0x9d017c40                BOARD_Init
-                0x9d017cc4                BOARD_End
-                0x9d017da8                BOARD_GetPBClock
+.text           0x9d017d08      0x190
+ .text          0x9d017d08      0x190 build/default/production/_ext/720413242/BOARD.o
+                0x9d017d08                BOARD_Init
+                0x9d017d8c                BOARD_End
+                0x9d017e70                BOARD_GetPBClock
 
-.rodata         0x9d017dd0      0x18f
- .rodata        0x9d017dd0      0x18f build/default/production/SensorService.o
+.rodata         0x9d017e98      0x18f
+ .rodata        0x9d017e98      0x18f build/default/production/SensorService.o
 
-.rodata         0x9d017f60      0x18f
- .rodata        0x9d017f60      0x18f build/default/production/_ext/720413242/ES_Queue.o
+.rodata         0x9d018028      0x18f
+ .rodata        0x9d018028      0x18f build/default/production/_ext/720413242/ES_Queue.o
 
-.rodata         0x9d0180f0      0x18f
- .rodata        0x9d0180f0      0x18f build/default/production/_ext/720413242/ES_PostList.o
+.rodata         0x9d0181b8      0x18f
+ .rodata        0x9d0181b8      0x18f build/default/production/_ext/720413242/ES_PostList.o
 
-.rodata         0x9d018280      0x18f
- .rodata        0x9d018280      0x18f build/default/production/_ext/720413242/ES_KeyboardInput.o
+.rodata         0x9d018348      0x18f
+ .rodata        0x9d018348      0x18f build/default/production/_ext/720413242/ES_KeyboardInput.o
 
-.rodata         0x9d018410      0x18f
- .rodata        0x9d018410      0x18f build/default/production/_ext/720413242/ES_TattleTale.o
+.rodata         0x9d0184d8      0x18f
+ .rodata        0x9d0184d8      0x18f build/default/production/_ext/720413242/ES_TattleTale.o
 
 .text.__pop_int
-                0x9d0185a0      0x188
+                0x9d018668      0x188
  .text.__pop_int
-                0x9d0185a0      0x188 /Applications/microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib/libc-musl.a(__pop_int.o)
-                0x9d0185a0                __pop_int
-                0x9d0185a0                __pop_int_needed
+                0x9d018668      0x188 /Applications/microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib/libc-musl.a(__pop_int.o)
+                0x9d018668                __pop_int
+                0x9d018668                __pop_int_needed
 
-.text.__fmt_d   0x9d018728      0x158
- .text.__fmt_d  0x9d018728      0x158 /Applications/microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib/libc-musl.a(__fmt_d.o)
-                0x9d018728                __fmt_d_needed
-                0x9d018728                __fmt_d
+.text.__fmt_d   0x9d0187f0      0x158
+ .text.__fmt_d  0x9d0187f0      0x158 /Applications/microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib/libc-musl.a(__fmt_d.o)
+                0x9d0187f0                __fmt_d_needed
+                0x9d0187f0                __fmt_d
 
-.text.__cvt_u   0x9d018880      0x138
- .text.__cvt_u  0x9d018880      0x138 /Applications/microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib/libc-musl.a(__cvt_u.o)
-                0x9d018880                __cvt_u
+.text.__cvt_u   0x9d018948      0x138
+ .text.__cvt_u  0x9d018948      0x138 /Applications/microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib/libc-musl.a(__cvt_u.o)
+                0x9d018948                __cvt_u
 
 .text.__pop_ptr
-                0x9d0189b8      0x12c
+                0x9d018a80      0x12c
  .text.__pop_ptr
-                0x9d0189b8      0x12c /Applications/microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib/libc-musl.a(__pop_ptr.o)
-                0x9d0189b8                __pop_ptr_needed
-                0x9d0189b8                __pop_ptr
+                0x9d018a80      0x12c /Applications/microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib/libc-musl.a(__pop_ptr.o)
+                0x9d018a80                __pop_ptr_needed
+                0x9d018a80                __pop_ptr
 
-.text           0x9d018ae4      0x124
- .text          0x9d018ae4      0x124 build/default/production/_ext/720413242/ES_KeyboardInput.o
-                0x9d018ae4                InitKeyboardInput
-                0x9d018b5c                PostKeyboardInput
-                0x9d018ba4                RunKeyboardInput
-                0x9d018be4                KeyboardInput_PrintEvents
+.text           0x9d018bac      0x124
+ .text          0x9d018bac      0x124 build/default/production/_ext/720413242/ES_KeyboardInput.o
+                0x9d018bac                InitKeyboardInput
+                0x9d018c24                PostKeyboardInput
+                0x9d018c6c                RunKeyboardInput
+                0x9d018cac                KeyboardInput_PrintEvents
 
-.rodata         0x9d018c08      0x120
- .rodata        0x9d018c08      0x120 build/default/production/_ext/720413242/LED.o
+.rodata         0x9d018cd0      0x120
+ .rodata        0x9d018cd0      0x120 build/default/production/_ext/720413242/LED.o
 
-.text           0x9d018d28      0x110
- .text          0x9d018d28      0x110 build/default/production/SluggyMain.o
-                0x9d018d28                main
+.text           0x9d018df0      0x110
+ .text          0x9d018df0      0x110 build/default/production/SluggyMain.o
+                0x9d018df0                main
 
-.text.__pad     0x9d018e38       0xfc
- .text.__pad    0x9d018e38       0xfc /Applications/microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib/libc-musl.a(__printf_core.o)
-                0x9d018e38                __pad
+.text.__pad     0x9d018f00       0xfc
+ .text.__pad    0x9d018f00       0xfc /Applications/microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib/libc-musl.a(__printf_core.o)
+                0x9d018f00                __pad
 
 .text.general_exception
-                0x9d018f34       0xdc
+                0x9d018ffc       0xdc
  .text.general_exception
-                0x9d018f34       0xdc /Applications/microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib/libpic32.a(general-exception.o)
-                0x9d018f34                _general_exception_context
+                0x9d018ffc       0xdc /Applications/microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib/libpic32.a(general-exception.o)
+                0x9d018ffc                _general_exception_context
 
 .text.__stdio_close_rw
-                0x9d019010       0xd0
+                0x9d0190d8       0xd0
  .text.__stdio_close_rw
-                0x9d019010       0xd0 /Applications/microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib/libc-musl.a(__stdio_close.o)
-                0x9d019010                __stdio_close_rw
+                0x9d0190d8       0xd0 /Applications/microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib/libc-musl.a(__stdio_close.o)
+                0x9d0190d8                __stdio_close_rw
 
-.text.__fmt_u   0x9d0190e0       0xbc
- .text.__fmt_u  0x9d0190e0       0xbc /Applications/microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib/libc-musl.a(__fmt_u.o)
-                0x9d0190e0                __fmt_u
-                0x9d0190e0                __fmt_u_needed
+.text.__fmt_u   0x9d0191a8       0xbc
+ .text.__fmt_u  0x9d0191a8       0xbc /Applications/microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib/libc-musl.a(__fmt_u.o)
+                0x9d0191a8                __fmt_u
+                0x9d0191a8                __fmt_u_needed
 
-.text           0x9d01919c       0xac
- .text          0x9d01919c       0xac build/default/production/_ext/720413242/ES_CheckEvents.o
-                0x9d01919c                ES_CheckUserEvents
+.text           0x9d019264       0xac
+ .text          0x9d019264       0xac build/default/production/_ext/720413242/ES_CheckEvents.o
+                0x9d019264                ES_CheckUserEvents
 
 .text.__stdio_close
-                0x9d019248       0xa8
+                0x9d019310       0xa8
  .text.__stdio_close
-                0x9d019248       0xa8 /Applications/microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib/libc-musl.a(__stdio_close.o)
-                0x9d019248                __stdio_close
+                0x9d019310       0xa8 /Applications/microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib/libc-musl.a(__stdio_close.o)
+                0x9d019310                __stdio_close
 
-.text.__fmt_s   0x9d0192f0       0xa4
- .text.__fmt_s  0x9d0192f0       0xa4 /Applications/microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib/libc-musl.a(__fmt_s.o)
-                0x9d0192f0                __fmt_s_needed
-                0x9d0192f0                __fmt_s
-                0x9d0192f0                __fmt_0_needed
+.text.__fmt_s   0x9d0193b8       0xa4
+ .text.__fmt_s  0x9d0193b8       0xa4 /Applications/microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib/libc-musl.a(__fmt_s.o)
+                0x9d0193b8                __fmt_s_needed
+                0x9d0193b8                __fmt_s
+                0x9d0193b8                __fmt_0_needed
 
-.rodata         0x9d019394       0xa0
- .rodata        0x9d019394       0xa0 build/default/production/_ext/720413242/RC_Servo.o
+.rodata         0x9d01945c       0xa0
+ .rodata        0x9d01945c       0xa0 build/default/production/_ext/720413242/RC_Servo.o
 
-.text.fptoul    0x9d019434       0x8c
- .text.fptoul   0x9d019434       0x8c /Applications/microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib/libm.a(fptoul.o)
-                0x9d019434                fptoui
-                0x9d019434                __fixunssfsi
-                0x9d019434                fptoul
+.text.fptoul    0x9d0194fc       0x8c
+ .text.fptoul   0x9d0194fc       0x8c /Applications/microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib/libm.a(fptoul.o)
+                0x9d0194fc                fptoui
+                0x9d0194fc                __fixunssfsi
+                0x9d0194fc                fptoul
 
-.text.__out     0x9d0194c0       0x88
- .text.__out    0x9d0194c0       0x88 /Applications/microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib/libc-musl.a(__out.o)
-                0x9d0194c0                __out_needed
-                0x9d0194c0                __out
+.text.__out     0x9d019588       0x88
+ .text.__out    0x9d019588       0x88 /Applications/microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib/libc-musl.a(__out.o)
+                0x9d019588                __out_needed
+                0x9d019588                __out
 
-.text           0x9d019548       0x7c
- .text          0x9d019548       0x7c /Applications/microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib/libpic32.a(pic32_data_init_core.o)
-                0x9d019548                __dinit_copy_emb
-                0x9d019548                __dinit_decompress
-                0x9d019548                __dinit_copy_val_data
-                0x9d019550                __pic32_data_init
+.text           0x9d019610       0x7c
+ .text          0x9d019610       0x7c /Applications/microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib/libpic32.a(pic32_data_init_core.o)
+                0x9d019610                __dinit_copy_emb
+                0x9d019610                __dinit_decompress
+                0x9d019610                __dinit_copy_val_data
+                0x9d019618                __pic32_data_init
 
-.text.atoi      0x9d0195c4       0x7c
- .text.atoi     0x9d0195c4       0x7c /Applications/microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib/libc-musl.a(atoi.o)
-                0x9d0195c4                atoi
+.text.atoi      0x9d01968c       0x7c
+ .text.atoi     0x9d01968c       0x7c /Applications/microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib/libc-musl.a(atoi.o)
+                0x9d01968c                atoi
 
-.text.sitofp    0x9d019640       0x64
- .text.sitofp   0x9d019640       0x64 /Applications/microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib/libm.a(sitofp.o)
-                0x9d019640                sitofp
-                0x9d019640                __floatsisf
-                0x9d019640                litofp
+.text.sitofp    0x9d019708       0x64
+ .text.sitofp   0x9d019708       0x64 /Applications/microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib/libm.a(sitofp.o)
+                0x9d019708                sitofp
+                0x9d019708                __floatsisf
+                0x9d019708                litofp
 
 .text.__string_out
-                0x9d0196a4       0x60
+                0x9d01976c       0x60
  .text.__string_out
-                0x9d0196a4       0x60 /Applications/microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib/libc-musl.a(__printf_core.o)
+                0x9d01976c       0x60 /Applications/microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib/libc-musl.a(__printf_core.o)
 
 .text.__fmt_state
-                0x9d019704       0x58
+                0x9d0197cc       0x58
  .text.__fmt_state
-                0x9d019704       0x58 /Applications/microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib/libc-musl.a(__printf_core.o)
-                0x9d019704                __fmt_state
+                0x9d0197cc       0x58 /Applications/microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib/libc-musl.a(__printf_core.o)
+                0x9d0197cc                __fmt_state
 
 .text.__pop_float
-                0x9d01975c       0x58
+                0x9d019824       0x58
  .text.__pop_float
-                0x9d01975c       0x58 /Applications/microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib/libc-musl.a(__pop_float.o)
-                0x9d01975c                __pop_float
-                0x9d01975c                __pop_float_needed
+                0x9d019824       0x58 /Applications/microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib/libc-musl.a(__pop_float.o)
+                0x9d019824                __pop_float
+                0x9d019824                __pop_float_needed
 
 .text.main_entry
-                0x9d0197b4       0x54
+                0x9d01987c       0x54
  .text.main_entry
-                0x9d0197b4       0x54 /var/folders/k8/rpk8n9qj5j90j9h8dyfljlnm0000gp/T//ccPi0wth.o
-                0x9d0197e8                __crt0_exit
+                0x9d01987c       0x54 /var/folders/k8/rpk8n9qj5j90j9h8dyfljlnm0000gp/T//ccqqSHDX.o
+                0x9d0198b0                __crt0_exit
 
-.text           0x9d019808       0x48
- .text          0x9d019808       0x48 /Applications/microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/libgcc.a(floatunsisf.o)
-                0x9d019808                __floatunsisf
+.text           0x9d0198d0       0x48
+ .text          0x9d0198d0       0x48 /Applications/microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/libgcc.a(floatunsisf.o)
+                0x9d0198d0                __floatunsisf
 
 .text._bootstrap_exception_handler
-                0x9d019850       0x48
+                0x9d019918       0x48
  .text._bootstrap_exception_handler
-                0x9d019850       0x48 /Applications/microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib/libpic32.a(default-bootstrap-exception-handler.o)
-                0x9d019850                _bootstrap_exception_handler
+                0x9d019918       0x48 /Applications/microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib/libpic32.a(default-bootstrap-exception-handler.o)
+                0x9d019918                _bootstrap_exception_handler
 
 .text._general_exception_handler
-                0x9d019898       0x48
+                0x9d019960       0x48
  .text._general_exception_handler
-                0x9d019898       0x48 /Applications/microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib/libpic32.a(default-general-exception-handler.o)
-                0x9d019898                _general_exception_handler
+                0x9d019960       0x48 /Applications/microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib/libpic32.a(default-general-exception-handler.o)
+                0x9d019960                _general_exception_handler
 
 .vector_default
-                0x9d0198e0       0x48
+                0x9d0199a8       0x48
  .vector_default
-                0x9d0198e0       0x48 /Applications/microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib/libpic32.a(defaultinterrupt.o)
-                0x9d0198e0                _DefaultInterrupt
+                0x9d0199a8       0x48 /Applications/microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib/libpic32.a(defaultinterrupt.o)
+                0x9d0199a8                _DefaultInterrupt
 
-.text           0x9d019928       0x44
- .text          0x9d019928       0x44 /Applications/microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib/pic32_software_reset.o
-                0x9d019928                __pic32_software_reset
+.text           0x9d0199f0       0x44
+ .text          0x9d0199f0       0x44 /Applications/microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib/pic32_software_reset.o
+                0x9d0199f0                __pic32_software_reset
 
-.rodata         0x9d01996c       0x3c
- .rodata        0x9d01996c       0x3c build/default/production/_ext/720413242/pwm.o
+.rodata         0x9d019a34       0x3c
+ .rodata        0x9d019a34       0x3c build/default/production/_ext/720413242/pwm.o
 
 .text.__wrap_printf
-                0x9d0199a8       0x3c
+                0x9d019a70       0x3c
  .text.__wrap_printf
-                0x9d0199a8       0x3c /Applications/microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib/libc-musl.a(__sio_printf_cdnpsuxX.o)
-                0x9d0199a8                _dprintf_cdnpsuxX
-                0x9d0199a8                _printf_cdnpsuxX
+                0x9d019a70       0x3c /Applications/microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib/libc-musl.a(__sio_printf_cdnpsuxX.o)
+                0x9d019a70                _dprintf_cdnpsuxX
+                0x9d019a70                _printf_cdnpsuxX
 
 .text.__sio_printf_cdnpsuxX
-                0x9d0199e4       0x3c
+                0x9d019aac       0x3c
  .text.__sio_printf_cdnpsuxX
-                0x9d0199e4       0x3c /Applications/microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib/libc-musl.a(__sio_printf_cdnpsuxX.o)
-                0x9d0199e4                __sio_printf_cdnpsuxX
+                0x9d019aac       0x3c /Applications/microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib/libc-musl.a(__sio_printf_cdnpsuxX.o)
+                0x9d019aac                __sio_printf_cdnpsuxX
 
 .text.__vfprintf
-                0x9d019a20       0x3c
+                0x9d019ae8       0x3c
  .text.__vfprintf
-                0x9d019a20       0x3c /Applications/microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib/libc-musl.a(__int_vfprintf.o)
-                0x9d019a20                __vfprintf
+                0x9d019ae8       0x3c /Applications/microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib/libc-musl.a(__int_vfprintf.o)
+                0x9d019ae8                __vfprintf
 
-.rodata         0x9d019a5c       0x37
- .rodata        0x9d019a5c       0x37 build/default/production/_ext/720413242/AD.o
+.rodata         0x9d019b24       0x37
+ .rodata        0x9d019b24       0x37 build/default/production/_ext/720413242/AD.o
 
-.text.memcpy    0x9d019a94       0x2c
- .text.memcpy   0x9d019a94       0x2c /Applications/microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib/libc-size-musl.a(memcpy.o)
-                0x9d019a94                memcpy
+.text.memcpy    0x9d019b5c       0x2c
+ .text.memcpy   0x9d019b5c       0x2c /Applications/microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib/libc-size-musl.a(memcpy.o)
+                0x9d019b5c                memcpy
 
-.text.strlen    0x9d019ac0       0x2c
- .text.strlen   0x9d019ac0       0x2c /Applications/microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib/libc-size-musl.a(strlen.o)
-                0x9d019ac0                strlen
+.text.strlen    0x9d019b88       0x2c
+ .text.strlen   0x9d019b88       0x2c /Applications/microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib/libc-size-musl.a(strlen.o)
+                0x9d019b88                strlen
 
-.text.memset    0x9d019aec       0x28
- .text.memset   0x9d019aec       0x28 /Applications/microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib/libc-size-musl.a(memset.o)
-                0x9d019aec                memset
+.text.memset    0x9d019bb4       0x28
+ .text.memset   0x9d019bb4       0x28 /Applications/microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib/libc-size-musl.a(memset.o)
+                0x9d019bb4                memset
 
 .text.__init_stdio
-                0x9d019b14       0x24
+                0x9d019bdc       0x24
  .text.__init_stdio
-                0x9d019b14       0x24 /Applications/microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib/libc-musl.a(__init_stdio.o)
-                0x9d019b14                __init_stdio
-                0x9d019b14                __init_stdio_needed
+                0x9d019bdc       0x24 /Applications/microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib/libc-musl.a(__init_stdio.o)
+                0x9d019bdc                __init_stdio
+                0x9d019bdc                __init_stdio_needed
 
 .text.__init_stdout
-                0x9d019b38       0x20
+                0x9d019c00       0x20
  .text.__init_stdout
-                0x9d019b38       0x20 /Applications/microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib/libc-musl.a(stdout.o)
-                0x9d019b38                __init_stdout
+                0x9d019c00       0x20 /Applications/microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib/libc-musl.a(stdout.o)
+                0x9d019c00                __init_stdout
 
-.text           0x9d019b58       0x20
- .text          0x9d019b58       0x20 /Applications/microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib/libpic32.a(pic32_data_init_copy.o)
-                0x9d019b58                __dinit_copy
-                0x9d019b58                __dinit_copy_needed
+.text           0x9d019c20       0x20
+ .text          0x9d019c20       0x20 /Applications/microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib/libpic32.a(pic32_data_init_copy.o)
+                0x9d019c20                __dinit_copy
+                0x9d019c20                __dinit_copy_needed
 
-.text.tolower   0x9d019b78       0x1c
- .text.tolower  0x9d019b78       0x1c /Applications/microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib/libc-musl.a(tolower.o)
-                0x9d019b78                tolower
+.text.tolower   0x9d019c40       0x1c
+ .text.tolower  0x9d019c40       0x1c /Applications/microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib/libc-musl.a(tolower.o)
+                0x9d019c40                tolower
 
-.text.toupper   0x9d019b94       0x1c
- .text.toupper  0x9d019b94       0x1c /Applications/microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib/libc-musl.a(toupper.o)
-                0x9d019b94                toupper
+.text.toupper   0x9d019c5c       0x1c
+ .text.toupper  0x9d019c5c       0x1c /Applications/microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib/libc-musl.a(toupper.o)
+                0x9d019c5c                toupper
 
-.MIPS.abiflags  0x9d019bb0       0x18
+.MIPS.abiflags  0x9d019c78       0x18
  .MIPS.abiflags
-                0x9d019bb0       0x18 build/default/production/SluggyMain.o
+                0x9d019c78       0x18 build/default/production/SluggyMain.o
 
-.text           0x9d019bc8       0x30
- .text          0x9d019bc8       0x18 /Applications/microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib/libpic32.a(default-nmi-handler.o)
-                0x9d019bc8                _nmi_handler
- .text          0x9d019be0       0x18 /Applications/microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib/libpic32.a(pic32_data_init_clear.o)
-                0x9d019be0                __dinit_clear_needed
-                0x9d019be0                __dinit_clear
+.text           0x9d019c90       0x30
+ .text          0x9d019c90       0x18 /Applications/microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib/libpic32.a(default-nmi-handler.o)
+                0x9d019c90                _nmi_handler
+ .text          0x9d019ca8       0x18 /Applications/microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib/libpic32.a(pic32_data_init_clear.o)
+                0x9d019ca8                __dinit_clear_needed
+                0x9d019ca8                __dinit_clear
 
-.rodata         0x9d019bf8       0x16
- .rodata        0x9d019bf8       0x16 /Applications/microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib/libc-musl.a(__printf_core.o)
+.rodata         0x9d019cc0       0x16
+ .rodata        0x9d019cc0       0x16 /Applications/microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib/libc-musl.a(__printf_core.o)
 
-.rodata         0x9d019c10       0x14
- .rodata        0x9d019c10       0x14 /Applications/microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib/libpic32.a(pic32_data_init_core.o)
+.rodata         0x9d019cd8       0x14
+ .rodata        0x9d019cd8       0x14 /Applications/microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib/libpic32.a(pic32_data_init_core.o)
 
-.rodata.str1.4  0x9d019c24        0xa
+.rodata.str1.4  0x9d019cec        0xa
  .rodata.str1.4
-                0x9d019c24        0xa /Applications/microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib/libc-musl.a(__printf_core.o)
+                0x9d019cec        0xa /Applications/microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib/libc-musl.a(__printf_core.o)
 
 .text._on_reset
-                0x9d019c30        0x8
+                0x9d019cf8        0x8
  .text._on_reset
-                0x9d019c30        0x8 /Applications/microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib/libpic32.a(default-on-reset.o)
-                0x9d019c30                _on_reset
+                0x9d019cf8        0x8 /Applications/microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib/libpic32.a(default-on-reset.o)
+                0x9d019cf8                _on_reset
 
 .text._on_bootstrap
-                0x9d019c38        0x8
+                0x9d019d00        0x8
  .text._on_bootstrap
-                0x9d019c38        0x8 /Applications/microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib/libpic32.a(default-on-bootstrap.o)
-                0x9d019c38                _on_bootstrap
+                0x9d019d00        0x8 /Applications/microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib/libpic32.a(default-on-bootstrap.o)
+                0x9d019d00                _on_bootstrap
 
 .text.__dummy_fmt3
-                0x9d019c40        0x8
+                0x9d019d08        0x8
  .text.__dummy_fmt3
-                0x9d019c40        0x8 /Applications/microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib/libc-musl.a(__printf_core.o)
-                0x9d019c40                __fmt_o
+                0x9d019d08        0x8 /Applications/microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib/libc-musl.a(__printf_core.o)
+                0x9d019d08                __fmt_o
 
 .text.__dummy_fmt4
-                0x9d019c48        0x8
+                0x9d019d10        0x8
  .text.__dummy_fmt4
-                0x9d019c48        0x8 /Applications/microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib/libc-musl.a(__printf_core.o)
-                0x9d019c48                __fmt_a
-                0x9d019c48                __fmt_fp
+                0x9d019d10        0x8 /Applications/microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib/libc-musl.a(__printf_core.o)
+                0x9d019d10                __fmt_a
+                0x9d019d10                __fmt_fp
 
 .text.__dummy_fmts
-                0x9d019c50        0x8
+                0x9d019d18        0x8
  .text.__dummy_fmts
-                0x9d019c50        0x8 /Applications/microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib/libc-musl.a(__printf_core.o)
+                0x9d019d18        0x8 /Applications/microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib/libc-musl.a(__printf_core.o)
 
-.text.__dummy   0x9d019c58        0x8
- .text.__dummy  0x9d019c58        0x8 /Applications/microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib/libc-musl.a(stdout.o)
-                0x9d019c58                __stdio_seek
+.text.__dummy   0x9d019d20        0x8
+ .text.__dummy  0x9d019d20        0x8 /Applications/microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib/libc-musl.a(stdout.o)
+                0x9d019d20                __stdio_seek
 
 .text.__tolower_l
-                0x9d019c60        0x8
+                0x9d019d28        0x8
  .text.__tolower_l
-                0x9d019c60        0x8 /Applications/microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib/libc-musl.a(tolower.o)
-                0x9d019c60                __tolower_l
-                0x9d019c60                tolower_l
+                0x9d019d28        0x8 /Applications/microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib/libc-musl.a(tolower.o)
+                0x9d019d28                __tolower_l
+                0x9d019d28                tolower_l
 
 .text.__toupper_l
-                0x9d019c68        0x8
+                0x9d019d30        0x8
  .text.__toupper_l
-                0x9d019c68        0x8 /Applications/microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib/libc-musl.a(toupper.o)
-                0x9d019c68                toupper_l
-                0x9d019c68                __toupper_l
+                0x9d019d30        0x8 /Applications/microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib/libc-musl.a(toupper.o)
+                0x9d019d30                toupper_l
+                0x9d019d30                __toupper_l
 
 .text.__fwrite_min
-                0x9d019c70        0x8
+                0x9d019d38        0x8
  .text.__fwrite_min
-                0x9d019c70        0x8 /Applications/microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib/libc-musl.a(__out.o)
-                0x9d019c70                __stdio_write
-                0x9d019c70                __fwrite
-                0x9d019c70                __stdio_write_unbuffered
+                0x9d019d38        0x8 /Applications/microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib/libc-musl.a(__out.o)
+                0x9d019d38                __stdio_write
+                0x9d019d38                __fwrite
+                0x9d019d38                __stdio_write_unbuffered
 
-.text.__dummy   0x9d019c78        0x8
- .text.__dummy  0x9d019c78        0x8 /Applications/microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib/libc-musl.a(__init_stdio.o)
-                0x9d019c78                __init_stderr
-                0x9d019c78                __init_stdin
+.text.__dummy   0x9d019d40        0x8
+ .text.__dummy  0x9d019d40        0x8 /Applications/microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib/libc-musl.a(__init_stdio.o)
+                0x9d019d40                __init_stderr
+                0x9d019d40                __init_stdin
 
-.text.lseek     0x9d019c80        0x8
- .text.lseek    0x9d019c80        0x8 /Applications/microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib/libpic32.a(lseek.o)
-                0x9d019c80                lseek
+.text.lseek     0x9d019d48        0x8
+ .text.lseek    0x9d019d48        0x8 /Applications/microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib/libpic32.a(lseek.o)
+                0x9d019d48                lseek
 
-.text.close     0x9d019c88        0x8
- .text.close    0x9d019c88        0x8 /Applications/microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib/libpic32.a(close.o)
-                0x9d019c88                close
+.text.close     0x9d019d50        0x8
+ .text.close    0x9d019d50        0x8 /Applications/microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib/libpic32.a(close.o)
+                0x9d019d50                close
 
 .text%z200      0x00000000        0x0
  .text          0x00000000        0x0 /Applications/microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib/libc-size-musl.a(strlen.o)
@@ -4476,13 +4477,13 @@ LOAD data_init
  .text          0x00000000        0x0 /Applications/microchip/xc32/v5.10/bin/bin/../../lib/gcc/pic32m/13.2.1/../../../../pic32m/lib/debug-exception-return.o
 
 .text%z277      0x00000000        0x0
- .text          0x00000000        0x0 /var/folders/k8/rpk8n9qj5j90j9h8dyfljlnm0000gp/T//ccEKIuzs.o
+ .text          0x00000000        0x0 /var/folders/k8/rpk8n9qj5j90j9h8dyfljlnm0000gp/T//ccCh9jnY.o
 
 .text%z278      0x00000000        0x0
- .text          0x00000000        0x0 /var/folders/k8/rpk8n9qj5j90j9h8dyfljlnm0000gp/T//ccMD4zG3.o
+ .text          0x00000000        0x0 /var/folders/k8/rpk8n9qj5j90j9h8dyfljlnm0000gp/T//ccLqRbOw.o
 
 .text%z279      0x00000000        0x0
- .text          0x00000000        0x0 /var/folders/k8/rpk8n9qj5j90j9h8dyfljlnm0000gp/T//ccPi0wth.o
+ .text          0x00000000        0x0 /var/folders/k8/rpk8n9qj5j90j9h8dyfljlnm0000gp/T//ccqqSHDX.o
 
 .text%z280      0x00000000        0x0
  .text          0x00000000        0x0 build/default/production/_ext/720413242/ES_TattleTale.o
