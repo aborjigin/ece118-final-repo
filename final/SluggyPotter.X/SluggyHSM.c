@@ -17,7 +17,8 @@
  *     3. EngageTowerState (SubTowerHSM):
  *        Crawls toward the stripe after body detection or a track wire hit.
  *        A confirmed banner stops the drive and starts the shooter, then
- *        returns to the tape. The second opponent search is at 105 s.
+ *        returns to the tape. At 100 s, if the robot is on the tape it turns
+ *        CW for 2 s and drives forward for 2 s, then searches for the opponent.
  *     4. AvoidanceState (SubAvoidanceHSM):
  *        Breaks contact from any bumper collision within COLLISION_WATCHDOG_MS
  *        (3.0 s < 5.0 s rule) via inward-arc bypass.
@@ -40,15 +41,20 @@
  * MODULE #DEFINES                                                             *
  ******************************************************************************/
 #define MATCH_DURATION_MS           120000  /* 2-minute competition round */
-#define OPP_RETRY_MS                105000  /* Second opponent search, 15 s before the end */
+#define OPP_RETRY_MS                100000  /* Second opponent search, 20 s before the end */
 #define STARTUP_SETTLE_MS           300     /* Switch-flip hand-clear delay before scan */
 #define COLLISION_WATCHDOG_MS       3000    /* Well inside 5-second rule */
 #define MAX_AMMO_BALLS              10      /* Serpentine magazine capacity */
 #define OPP_RETRY_TIMER             BEACON_SAMPLE_TIMER
+#define LEAVE_TAPE_TURN_MS          2000    /* CW spin before the second opponent search */
+#define LEAVE_TAPE_DRIVE_MS         2000    /* Forward drive to get off the tape */
+#define LEAVE_TAPE_TURN_SPEED       70
+#define LEAVE_TAPE_DRIVE_SPEED      70
 
 typedef enum {
     InitPState,
     StartupSettleState,
+    LeaveTapeForOpponentState,
     OpponentStrikeState,
     PerimeterSearchState,
     EngageTowerState,
@@ -59,6 +65,7 @@ typedef enum {
 static const char *StateNames[] = {
 	"InitPState",
 	"StartupSettleState",
+	"LeaveTapeForOpponentState",
 	"OpponentStrikeState",
 	"PerimeterSearchState",
 	"EngageTowerState",
@@ -81,6 +88,24 @@ static uint8_t resumePerimeterAfterTower = FALSE;
 static uint8_t opponentFromBeaconEdge    = FALSE;
 #ifndef BENCH_TEST_LANE_TOWER
 static uint8_t opponentRetryPending = FALSE;
+static uint8_t leaveTapePhase = 0;
+
+static uint8_t FrontIsOnTape(void)
+{
+    return (uint8_t)((Sluggy_GetCachedTapeMask() & TAPE_FRONT_MASK) != 0);
+}
+
+static SluggyHSMState_t StateForSecondOpponent(void)
+{
+    opponentFromBeaconEdge    = FALSE;
+    resumePerimeterAfterTower = FALSE;
+    if (FrontIsOnTape()) {
+        opponentRetryPending = TRUE;
+        return LeaveTapeForOpponentState;
+    }
+    opponentRetryPending = FALSE;
+    return OpponentStrikeState;
+}
 #endif
 
 /*******************************************************************************
@@ -149,14 +174,12 @@ ES_Event RunSluggyHSM(ES_Event ThisEvent)
         ThisEvent.EventType = ES_NO_EVENT;
     } else if ((CurrentState != InitPState) && (CurrentState != DoneState) &&
                (CurrentState != OpponentStrikeState) &&
+               (CurrentState != LeaveTapeForOpponentState) &&
                (ThisEvent.EventType == ES_TIMEOUT) &&
                (ThisEvent.EventParam == OPP_RETRY_TIMER)) {
         // Second opponent attempt. A banner volley already in progress finishes first.
         if ((ballsRemaining > 0) && (CurrentState != EngageTowerState)) {
-            opponentFromBeaconEdge = FALSE;
-            resumePerimeterAfterTower = FALSE;
-            opponentRetryPending = FALSE;
-            nextState = OpponentStrikeState;
+            nextState = StateForSecondOpponent();
             makeTransition = TRUE;
         } else if (ballsRemaining > 0) {
             opponentRetryPending = TRUE;
@@ -222,8 +245,54 @@ ES_Event RunSluggyHSM(ES_Event ThisEvent)
             }
             break;
 
+        case LeaveTapeForOpponentState:
+            switch (ThisEvent.EventType) {
+            case ES_ENTRY:
+                leaveTapePhase = 0;
+                Sluggy_SetLEDs(LED_BANK3, 0x01);
+                Sluggy_Drive(LEAVE_TAPE_TURN_SPEED, -LEAVE_TAPE_TURN_SPEED);
+                ES_Timer_InitTimer(NAV_TIMER, LEAVE_TAPE_TURN_MS);
+                break;
+
+            case BUMP_PRESSED:
+                if (HandleBumpInActiveState(ThisEvent.EventParam)) {
+                    nextState = AvoidanceState;
+                    makeTransition = TRUE;
+                }
+                ThisEvent.EventType = ES_NO_EVENT;
+                break;
+
+            case ES_TIMEOUT:
+                if (ThisEvent.EventParam == NAV_TIMER) {
+                    if (leaveTapePhase == 0) {
+                        leaveTapePhase = 1;
+                        Sluggy_Drive(LEAVE_TAPE_DRIVE_SPEED, LEAVE_TAPE_DRIVE_SPEED);
+                        ES_Timer_InitTimer(NAV_TIMER, LEAVE_TAPE_DRIVE_MS);
+                    } else {
+                        opponentRetryPending = FALSE;
+                        opponentFromBeaconEdge = FALSE;
+                        nextState = OpponentStrikeState;
+                        makeTransition = TRUE;
+                    }
+                    ThisEvent.EventType = ES_NO_EVENT;
+                }
+                break;
+
+            case ES_EXIT:
+                ES_Timer_StopTimer(NAV_TIMER);
+                Sluggy_StopMotors();
+                break;
+
+            default:
+                break;
+            }
+            break;
+
         case OpponentStrikeState:
             if (ThisEvent.EventType == ES_ENTRY) {
+#ifndef BENCH_TEST_LANE_TOWER
+                opponentRetryPending = FALSE;
+#endif
                 avoidFromOpponent = FALSE;
                 Sluggy_SetLEDs(LED_BANK3, 0x01);
                 InitSubOpponentHSM(opponentFromBeaconEdge);
@@ -399,10 +468,7 @@ ES_Event RunSluggyHSM(ES_Event ThisEvent)
                         nextState = DoneState;
                         resumePerimeterAfterTower = FALSE;
                     } else if (opponentRetryPending) {
-                        opponentRetryPending = FALSE;
-                        opponentFromBeaconEdge = FALSE;
-                        nextState = OpponentStrikeState;
-                        resumePerimeterAfterTower = FALSE;
+                        nextState = StateForSecondOpponent();
                     } else {
                         nextState = PerimeterSearchState;
                         resumePerimeterAfterTower = TRUE;
@@ -416,10 +482,7 @@ ES_Event RunSluggyHSM(ES_Event ThisEvent)
                     if (ThisEvent.EventParam == NAV_TIMER) {
 #ifndef BENCH_TEST_LANE_TOWER
                         if (opponentRetryPending && (ballsRemaining > 0)) {
-                            opponentRetryPending = FALSE;
-                            opponentFromBeaconEdge = FALSE;
-                            nextState = OpponentStrikeState;
-                            resumePerimeterAfterTower = FALSE;
+                            nextState = StateForSecondOpponent();
                         } else {
                             nextState = PerimeterSearchState;
                         }
@@ -469,10 +532,7 @@ ES_Event RunSluggyHSM(ES_Event ThisEvent)
                         (ThisEvent.EventParam == COLLISION_TIMER)) {
 #ifndef BENCH_TEST_LANE_TOWER
                         if (opponentRetryPending && (ballsRemaining > 0)) {
-                            opponentRetryPending = FALSE;
-                            opponentFromBeaconEdge = FALSE;
-                            nextState = OpponentStrikeState;
-                            resumePerimeterAfterTower = FALSE;
+                            nextState = StateForSecondOpponent();
                         } else {
                             nextState = PerimeterSearchState;
                         }
@@ -489,7 +549,15 @@ ES_Event RunSluggyHSM(ES_Event ThisEvent)
                 case TAPE_DETECTED:
                     // Bubbled up from Avoid_ArcBypass when front hits perimeter tape
                     avoidFromOpponent = FALSE;
+#ifndef BENCH_TEST_LANE_TOWER
+                    if (opponentRetryPending && (ballsRemaining > 0)) {
+                        nextState = StateForSecondOpponent();
+                    } else {
+                        nextState = PerimeterSearchState;
+                    }
+#else
                     nextState = PerimeterSearchState;
+#endif
                     makeTransition = TRUE;
                     ThisEvent.EventType = ES_NO_EVENT;
                     break;
