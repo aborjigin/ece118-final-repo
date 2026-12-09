@@ -30,7 +30,7 @@
 #define OPP_GATE_RETURN_MS      1350    /* ~1200 ms slow backstroke + margin */
 #define OPP_RELOAD_WAIT_MS      400     /* Pause before the next spin-up */
 #define OPP_ARC_SPEED           68      /* Small aim spread pivot speed (%) */
-#define OPP_ARC_CW_MS           110     /* Shot 2: small Right (CW) arc from center */
+#define OPP_ARC_CW_MS           110     /* Shot 3: small Right (CW) arc from the first aim */
 #define OPP_SHOTS_PER_VOLLEY    3
 
 typedef enum {
@@ -248,8 +248,8 @@ ES_Event RunSubOpponentHSM(ES_Event ThisEvent)
         switch (ThisEvent.EventType) {
         case ES_ENTRY:
             ES_Timer_InitTimer(LAUNCHER_TIMER, OPP_RELOAD_WAIT_MS);
-            if (shotsInVolley == 1U) {
-                // Small Right (CW) arc before Shot 2
+            if (shotsInVolley == 2U) {
+                // Shots 1 and 2 stay on the 425 ms aim. Nudge CW before shot 3.
                 Sluggy_Drive(OPP_ARC_SPEED, -OPP_ARC_SPEED);
                 ES_Timer_InitTimer(NAV_TIMER, OPP_ARC_CW_MS);
             }
