@@ -9,7 +9,8 @@ build/default/production/SubTowerHSM.o: SubTowerHSM.c ES_Configure.h \
  ES_Configure.h SensorService.h ES_Configure.h \
  ../../ECE118/include/ES_Events.h SluggyHSM.h \
  ../../ECE118/include/ES_TattleTale.h ../../ECE118/include/BOARD.h \
- SluggyHardware.h SluggyEventCheckers.h SluggyHSM.h SubTowerHSM.h
+ SluggyHardware.h SluggyEventCheckers.h SluggyHSM.h SubTowerHSM.h \
+ SubPerimeterHSM.h
 ES_Configure.h:
 ../../ECE118/include/ES_Framework.h:
 ../../ECE118/include/ES_Events.h:
@@ -34,3 +35,4 @@ SluggyHardware.h:
 SluggyEventCheckers.h:
 SluggyHSM.h:
 SubTowerHSM.h:
+SubPerimeterHSM.h:

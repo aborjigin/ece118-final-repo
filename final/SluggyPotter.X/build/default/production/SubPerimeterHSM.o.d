@@ -9,7 +9,8 @@ build/default/production/SubPerimeterHSM.o: SubPerimeterHSM.c \
  ES_Configure.h SensorService.h ES_Configure.h \
  ../../ECE118/include/ES_Events.h SluggyHSM.h \
  ../../ECE118/include/ES_TattleTale.h ../../ECE118/include/BOARD.h \
- SluggyHardware.h SluggyEventCheckers.h SubPerimeterHSM.h
+ ../../ECE118/include/AD.h SluggyHardware.h SluggyEventCheckers.h \
+ SubPerimeterHSM.h
 ES_Configure.h:
 ../../ECE118/include/ES_Framework.h:
 ../../ECE118/include/ES_Events.h:
@@ -30,6 +31,7 @@ ES_Configure.h:
 SluggyHSM.h:
 ../../ECE118/include/ES_TattleTale.h:
 ../../ECE118/include/BOARD.h:
+../../ECE118/include/AD.h:
 SluggyHardware.h:
 SluggyEventCheckers.h:
 SubPerimeterHSM.h:
