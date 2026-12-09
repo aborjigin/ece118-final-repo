@@ -112,24 +112,13 @@ static void testShallowAndWallLock(void)
     assert(!SubPerimeter_CanEngageBanner());
     assert(!SubPerimeter_IsWallStable());
 
-    /* FL hits first -> Perim_EntryAdvance (forward, NOT CCW into wall!) */
+    /* FL hits first -> Perim_EntryAdvance (still driving toward the tape) */
     postTape(TAPE_FL_MASK);
     assert(leftCmd > 0 && leftCmd == rightCmd);
 
-    /* FL+FC (RC=0) -> Perim_EntryPivotCW (CW pivot until FC & FR clear) */
+    /* FL+FC: center is on the tape, so follow instead of backing off */
     postTape(TAPE_FL_MASK | TAPE_FC_MASK);
-    assert(leftCmd > 0 && rightCmd < 0);
-    advanceMs(45);
-    postTape(TAPE_FL_MASK);
-    advanceMs(20);
-    /* Transitions to Perim_EntryStep (FL-only straight or left curve: 54, 60) */
-    assert(leftCmd == 54 && rightCmd == 60);
-
-    /* EntryStep lands FC (RC=0) -> 50 ms CW nibbleOnly (68, -68) -> Perim_Follow */
-    postTape(TAPE_FC_MASK);
-    assert(leftCmd == 68 && rightCmd == -68);
-    advanceMs(50);
-    assert(leftCmd > 0 && rightCmd > 0); /* Now in Perim_Follow */
+    assert(leftCmd > 0 && rightCmd > 0);
     assert(SubPerimeter_CanEngageBanner());
     assert(!SubPerimeter_IsWallStable());
 
@@ -145,30 +134,26 @@ static void testShallowAndWallLock(void)
 
 static void testSteepAndObtuseEntry(void)
 {
-    /* FC-alone (RC=0) 85%-rear-axle entry -> Perim_BackOff (185 ms) -> Perim_EntryTurnCW */
+    /* FC alone stays on the tape and follows. It does not reverse off the line. */
     startPerim(0, 0);
     postTape(TAPE_FC_MASK);
-    assert(leftCmd < 0 && leftCmd == rightCmd);
-    advanceMs(185);
-    assert(leftCmd > 0 && rightCmd < 0);
+    assert(leftCmd > 0 && rightCmd > 0);
+    assert(SubPerimeter_CanEngageBanner());
 
-    /* Wide FL+FR entry -> Perim_BackOff -> early RC hit -> Perim_EntryTurnCW */
+    /* Both flanks on the tape: turn in place until the center alone can follow. */
     startPerim(TAPE_FRONT_MASK, 0);
-    assert(leftCmd < 0 && leftCmd == rightCmd);
-    advanceMs(40);
-    postTape(TAPE_RC_MASK); /* New rear hit cuts backup short! */
-    assert(leftCmd > 0 && rightCmd < 0); /* CW turn */
+    assert(leftCmd > 0 && rightCmd < 0);
+    postTape(TAPE_FC_MASK);
+    assert(leftCmd > 0 && rightCmd > 0);
 
-    /* Stale PERIM_STATE_TIMER timeout must be ignored */
+    /* Stale PERIM_STATE_TIMER timeout must be ignored while following. */
     ES_Event stale = {ES_TIMEOUT, PERIM_STATE_TIMER};
     assert(RunSubPerimeterHSM(stale).EventType == ES_NO_EVENT);
-    assert(leftCmd > 0 && rightCmd < 0);
+    assert(leftCmd > 0 && rightCmd > 0);
 
-    /* FR-only obtuse entry -> Perim_BackOff (185 ms) -> Perim_EntryTurnCW */
+    /* FR-only turns in place instead of backing away from the tape. */
     startPerim(0, 0);
     postTape(TAPE_FR_MASK);
-    assert(leftCmd < 0 && leftCmd == rightCmd);
-    advanceMs(185);
     assert(leftCmd > 0 && rightCmd < 0);
 }
 

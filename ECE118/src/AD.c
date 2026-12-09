@@ -33,7 +33,7 @@
 #define BAT_VOLTAGE_MONITOR BAT_VOLTAGE
 #endif
 
-#define BAT_VOLTAGE_LOCKOUT 263
+#define BAT_VOLTAGE_LOCKOUT 217 /* 7.0 V at the pack. Course default 263 is 8.5 V. */
 #define BAT_VOLTAGE_NO_BAT 169
 
 //#define AD_DEBUG_VERBOSE

@@ -9,9 +9,9 @@
  *     - Responds instantaneously to TAPE_DETECTED / TAPE_CLEARED events.
  *     - Uses dedicated timers PERIM_STATE_TIMER (12) and PERIM_STEER_TIMER (11)
  *       with stale-timeout timestamp guards (never touches NAV_TIMER).
- *     - Distinguishes shallow CW (FL), moderate CW (FC/FL+FC), and steep or
- *       obtuse anti-CW (FR/wide) perimeter entries so the robot never crosses
- *       out of bounds or follows the perimeter backwards (CCW).
+ *     - The 3 front sensors ride the tape. Center on the tape (FC, not both
+ *       flanks) enters follow immediately. A right-only or both-flanks hit
+ *       turns in place until the center is on the tape, instead of backing off.
  *     - Handles 90-deg CW outer corners (front off tape into white margin)
  *       and escapes 36" center '+' cross intersections and dead-end tips.
  ****************************************************************************/
@@ -152,6 +152,25 @@ static int8_t ClampSpeed(int16_t speed)
 static uint8_t IsWideFront(uint8_t front)
 {
     return (uint8_t)((front & FRONT_FLANKS) == FRONT_FLANKS);
+}
+
+static uint8_t FrontOnTape(uint8_t front)
+{
+    return (uint8_t)(((front & TAPE_FC_MASK) != 0) && !IsWideFront(front));
+}
+
+static SubPerimeterHSMState_t CaptureFront(uint8_t front)
+{
+    if (FrontOnTape(front)) {
+        return Perim_Follow;
+    }
+    if (front == TAPE_FL_MASK) {
+        return Perim_EntryAdvance;
+    }
+    if (front != 0) {
+        return Perim_EntryTurnCW;
+    }
+    return Perim_Seek;
 }
 
 static uint8_t IsWallAlignedMask(uint8_t mask)
@@ -384,35 +403,17 @@ ES_Event RunSubPerimeterHSM(ES_Event ThisEvent)
     switch (CurrentState) {
     case InitPSubState:
         if (ThisEvent.EventType == ES_INIT) {
-            uint8_t mask  = Sluggy_GetCachedTapeMask();
-            uint8_t front = mask & TAPE_FRONT_MASK;
-            uint8_t wide  = IsWideFront(front);
-            uint8_t rc    = (mask & TAPE_RC_MASK) != 0;
+            uint8_t front = Sluggy_GetCachedTapeMask() & TAPE_FRONT_MASK;
 
             wallAligned = FALSE;
             fromCorner  = FALSE;
 
-            if (resumeMode) {
-                if (wide) {
-                    fromCorner = FALSE;
-                    nextState  = Perim_BackOff;
-                } else {
-                    nextState  = Perim_Follow;
-                }
+            if (resumeMode && !IsWideFront(front)) {
+                nextState = Perim_Follow;
+            } else if (resumeMode) {
+                nextState = Perim_EntryTurnCW;
             } else {
-                if (((front & TAPE_FC_MASK) != 0) && !(front & TAPE_FR_MASK) && rc) {
-                    nextState = Perim_Follow;
-                } else if ((front & TAPE_FR_MASK) || wide || (front == TAPE_FC_MASK)) {
-                    fromCorner = FALSE;
-                    nextState  = Perim_BackOff;
-                } else if (front == (TAPE_FL_MASK | TAPE_FC_MASK)) {
-                    nibbleOnly = FALSE;
-                    nextState  = Perim_EntryPivotCW;
-                } else if (front == TAPE_FL_MASK) {
-                    nextState = Perim_EntryAdvance;
-                } else {
-                    nextState = Perim_Seek;
-                }
+                nextState = CaptureFront(front);
             }
             makeTransition      = TRUE;
             ThisEvent.EventType = ES_NO_EVENT;
@@ -430,24 +431,11 @@ ES_Event RunSubPerimeterHSM(ES_Event ThisEvent)
 
         case TAPE_DETECTED:
         case TAPE_CLEARED: {
-            uint8_t mask  = (uint8_t)ThisEvent.EventParam;
-            uint8_t front = mask & TAPE_FRONT_MASK;
-            uint8_t wide  = IsWideFront(front);
-            uint8_t rc    = (mask & TAPE_RC_MASK) != 0;
+            SubPerimeterHSMState_t chosen =
+                CaptureFront((uint8_t)ThisEvent.EventParam & TAPE_FRONT_MASK);
 
-            if (((front & TAPE_FC_MASK) != 0) && !(front & TAPE_FR_MASK) && rc) {
-                nextState      = Perim_Follow;
-                makeTransition = TRUE;
-            } else if ((front & TAPE_FR_MASK) || wide || (front == TAPE_FC_MASK)) {
-                fromCorner     = FALSE;
-                nextState      = Perim_BackOff;
-                makeTransition = TRUE;
-            } else if (front == (TAPE_FL_MASK | TAPE_FC_MASK)) {
-                nibbleOnly     = FALSE;
-                nextState      = Perim_EntryPivotCW;
-                makeTransition = TRUE;
-            } else if (front == TAPE_FL_MASK) {
-                nextState      = Perim_EntryAdvance;
+            if (chosen != Perim_Seek) {
+                nextState      = chosen;
                 makeTransition = TRUE;
             }
             ThisEvent.EventType = ES_NO_EVENT;
@@ -485,21 +473,11 @@ ES_Event RunSubPerimeterHSM(ES_Event ThisEvent)
 
         case TAPE_DETECTED:
         case TAPE_CLEARED: {
-            uint8_t mask  = (uint8_t)ThisEvent.EventParam;
-            uint8_t front = mask & TAPE_FRONT_MASK;
-            uint8_t wide  = IsWideFront(front);
-            uint8_t rc    = (mask & TAPE_RC_MASK) != 0;
+            uint8_t front = (uint8_t)ThisEvent.EventParam & TAPE_FRONT_MASK;
+            SubPerimeterHSMState_t chosen = CaptureFront(front);
 
-            if (((front & TAPE_FC_MASK) != 0) && !(front & TAPE_FR_MASK) && rc) {
-                nextState      = Perim_Follow;
-                makeTransition = TRUE;
-            } else if ((front & TAPE_FR_MASK) || wide || (front == TAPE_FC_MASK)) {
-                fromCorner     = FALSE;
-                nextState      = Perim_BackOff;
-                makeTransition = TRUE;
-            } else if (front == (TAPE_FL_MASK | TAPE_FC_MASK)) {
-                nibbleOnly     = FALSE;
-                nextState      = Perim_EntryPivotCW;
+            if ((chosen != Perim_Seek) && (chosen != Perim_EntryAdvance)) {
+                nextState      = chosen;
                 makeTransition = TRUE;
             }
             ThisEvent.EventType = ES_NO_EVENT;
@@ -509,23 +487,11 @@ ES_Event RunSubPerimeterHSM(ES_Event ThisEvent)
         case ES_TIMEOUT:
             if (ThisEvent.EventParam == PERIM_STATE_TIMER) {
                 if (TakeValidStateTimeout()) {
-                    uint8_t mask  = Sluggy_GetCachedTapeMask();
-                    uint8_t front = mask & TAPE_FRONT_MASK;
-                    uint8_t wide  = IsWideFront(front);
-                    uint8_t rc    = (mask & TAPE_RC_MASK) != 0;
+                    uint8_t front = Sluggy_GetCachedTapeMask() & TAPE_FRONT_MASK;
 
-                    if (((front & TAPE_FC_MASK) != 0) && !(front & TAPE_FR_MASK) && rc) {
-                        nextState = Perim_Follow;
-                    } else if ((front & TAPE_FR_MASK) || wide || (front == TAPE_FC_MASK)) {
-                        fromCorner = FALSE;
-                        nextState  = Perim_BackOff;
-                    } else if (front == (TAPE_FL_MASK | TAPE_FC_MASK)) {
-                        nibbleOnly = FALSE;
-                        nextState  = Perim_EntryPivotCW;
-                    } else if (front == TAPE_FL_MASK) {
-                        nextState = Perim_Follow;
-                    } else {
-                        nextState = Perim_Seek;
+                    nextState = CaptureFront(front);
+                    if ((nextState == Perim_EntryAdvance) || (nextState == Perim_Seek)) {
+                        nextState = (front == TAPE_FL_MASK) ? Perim_Follow : Perim_Seek;
                     }
                     makeTransition = TRUE;
                 }
@@ -604,6 +570,12 @@ ES_Event RunSubPerimeterHSM(ES_Event ThisEvent)
         case TAPE_CLEARED: {
             uint8_t front = (uint8_t)ThisEvent.EventParam & TAPE_FRONT_MASK;
 
+            if (FrontOnTape(front)) {
+                nextState           = Perim_Follow;
+                makeTransition      = TRUE;
+                ThisEvent.EventType = ES_NO_EVENT;
+                break;
+            }
             if (phaseDone) {
                 if (front == 0) {
                     if (!steerTimerArmed) {
@@ -620,10 +592,15 @@ ES_Event RunSubPerimeterHSM(ES_Event ThisEvent)
         case ES_TIMEOUT:
             if (ThisEvent.EventParam == PERIM_STATE_TIMER) {
                 if (TakeValidStateTimeout()) {
-                    if (!phaseDone) {
+                    uint8_t front = Sluggy_GetCachedTapeMask() & TAPE_FRONT_MASK;
+
+                    if (FrontOnTape(front)) {
+                        nextState      = Perim_Follow;
+                        makeTransition = TRUE;
+                    } else if (!phaseDone) {
                         phaseDone = TRUE;
                         ArmStateTimer(ENTRY_TURN_MAX_MS - ENTRY_TURN_MIN_MS);
-                        if ((Sluggy_GetCachedTapeMask() & TAPE_FRONT_MASK) == 0) {
+                        if (front == 0) {
                             ArmSteerTimer(CLEAR_DWELL_MS);
                         }
                     } else {
@@ -757,25 +734,14 @@ ES_Event RunSubPerimeterHSM(ES_Event ThisEvent)
 
         case TAPE_DETECTED:
         case TAPE_CLEARED: {
-            uint8_t mask  = (uint8_t)ThisEvent.EventParam;
-            uint8_t front = mask & TAPE_FRONT_MASK;
+            uint8_t front = (uint8_t)ThisEvent.EventParam & TAPE_FRONT_MASK;
             uint8_t wide  = IsWideFront(front);
 
-            if (wide) {
-                fromCorner     = FALSE;
-                nextState      = Perim_BackOff;
-                makeTransition = TRUE;
-            } else if ((front & TAPE_FR_MASK) != 0) {
-                nibbleOnly     = FALSE;
-                nextState      = Perim_EntryPivotCW;
+            if (wide || ((front & TAPE_FR_MASK) != 0)) {
+                nextState      = Perim_EntryTurnCW;
                 makeTransition = TRUE;
             } else if ((front & TAPE_FC_MASK) != 0) {
-                if ((mask & TAPE_RC_MASK) != 0) {
-                    nextState = Perim_Follow;
-                } else {
-                    nibbleOnly = TRUE;
-                    nextState  = Perim_EntryPivotCW;
-                }
+                nextState      = Perim_Follow;
                 makeTransition = TRUE;
             } else if (front == TAPE_FL_MASK) {
                 UpdateLastFlank(front);
@@ -859,8 +825,7 @@ ES_Event RunSubPerimeterHSM(ES_Event ThisEvent)
             UpdateWallAlignment(mask, now);
 
             if (wide) {
-                fromCorner     = FALSE;
-                nextState      = Perim_BackOff;
+                nextState      = Perim_EntryTurnCW;
                 makeTransition = TRUE;
             } else if (front == 0) {
                 if (!bridgingGap) {

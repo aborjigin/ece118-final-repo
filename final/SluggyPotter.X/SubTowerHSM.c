@@ -11,8 +11,8 @@
  *     3. Tower_GateFeed / Return / ReloadWait:
  *                               Fires 2 balls (1400 us fast push 310 ms,
  *                               2000 us slow backstroke 1350 ms, 1.0 s delay).
- *     4. Tower_LeaveCooldown:   Drives CW for 1.4 s (~18") past this tower so
- *                               the next search locks onto a DIFFERENT tower.
+ *     4. Tower_LeaveCooldown:   Drives CW along the tape past this tower so
+ *                               the next search does not reshoot it immediately.
  ****************************************************************************/
 
 #include "ES_Configure.h"
@@ -37,7 +37,7 @@
 #define TOWER_SHOTS_PER_VOLLEY  2       /* 1 required + 1 spare insurance */
 
 #define TOWER_LEAVE_SPEED       66      /* Cruise speed leaving scored tower (%) */
-#define TOWER_LEAVE_COOLDOWN_MS 950     /* ~18 in CW travel past 12" tower */
+#define TOWER_LEAVE_COOLDOWN_MS 950     /* Travel past this tower before the next search */
 
 typedef enum {
     InitPSubState,
@@ -297,8 +297,7 @@ ES_Event RunSubTowerHSM(ES_Event ThisEvent)
     case Tower_LeaveCooldown:
         switch (ThisEvent.EventType) {
         case ES_ENTRY:
-            // Advance ~18" CW past this tower before re-arming for the next tower
-            leaveFinished   = FALSE;
+            leaveFinished = FALSE;
             if (ApplyGuidedDriveCW(Sluggy_GetCachedTapeMask(), TOWER_LEAVE_SPEED)) {
                 ES_Event volleyEv = {VOLLEY_COMPLETE, 1};
                 leaveFinished = TRUE;
@@ -312,8 +311,6 @@ ES_Event RunSubTowerHSM(ES_Event ThisEvent)
         case TAPE_CLEARED:
             if (!leaveFinished &&
                 ApplyGuidedDriveCW((uint8_t)ThisEvent.EventParam, TOWER_LEAVE_SPEED)) {
-                // Reached a corner before the cooldown ended: stop here and finish
-                // the volley now so the perimeter follower handles the corner.
                 ES_Event volleyEv = {VOLLEY_COMPLETE, 1};
                 ES_Timer_StopTimer(TOWER_COOLDOWN_TIMER);
                 leaveFinished = TRUE;

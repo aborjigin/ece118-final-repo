@@ -3,7 +3,7 @@
  * Description:
  *   Collision Recovery & Inward-Arc Obstacle Bypass Sub-HSM:
  *     - Front bump (FL=X-08 or FR=X-07):
- *         1. Avoid_BackUp:      Reverse at -60% for 400 ms (or until rear tape)
+ *         1. Avoid_BackUp:      Reverse at -76% for 800 ms (or until rear tape)
  *         2. Avoid_PivotInward: Pivot Right (+55%, -55%) into white interior (380 ms)
  *         3. Avoid_ArcBypass:   Drive forward (+55%, +55%) 600 ms around obstacle
  *                               (stops immediately if front TAPE_DETECTED occurs)
@@ -24,7 +24,7 @@
 #define AVOID_PIVOT_SPEED       70      /* Inward Right pivot speed (%) */
 #define AVOID_ARC_SPEED         64      /* Forward bypass speed (%) */
 
-#define AVOID_FRONT_BACK_MS     300     /* Reverse duration after front bump */
+#define AVOID_FRONT_BACK_MS     800     /* Reverse duration after front bump */
 #define AVOID_REAR_FWD_MS       280     /* Forward duration after rear bump */
 #define AVOID_PIVOT_INWARD_MS   290     /* Pivot inward toward arena center */
 #define AVOID_ARC_BYPASS_MS     480     /* Clear obstacle before rejoining wall */
