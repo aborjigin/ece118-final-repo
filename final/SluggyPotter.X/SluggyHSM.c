@@ -16,8 +16,8 @@
  *        shooter and V-4 banner sensor sweep past the Slime Towers.
  *     3. EngageTowerState (SubTowerHSM):
  *        Crawls toward the stripe after body detection or a track wire hit.
- *        A confirmed banner stops the drive and starts the shooter. After the
- *        volley, the robot advances past the tower.
+ *        A confirmed banner stops the drive and starts the shooter. After
+ *        every 4 banner attempts, the robot searches for the opponent again.
  *     4. AvoidanceState (SubAvoidanceHSM):
  *        Breaks contact from any bumper collision within COLLISION_WATCHDOG_MS
  *        (3.0 s < 5.0 s rule) via inward-arc bypass.
@@ -43,8 +43,7 @@
 #define STARTUP_SETTLE_MS           300     /* Switch-flip hand-clear delay before scan */
 #define COLLISION_WATCHDOG_MS       3000    /* Well inside 5-second rule */
 #define MAX_AMMO_BALLS              10      /* Serpentine magazine capacity */
-#define MIN_OPPONENT_VOLLEYS        1       /* At least 1 opponent burst (3 balls) */
-#define MIN_TOWER_VOLLEYS           2       /* At least 2 distinct slime towers */
+#define BANNER_ATTEMPTS_BEFORE_OPP  4       /* Opponent retry after this many banner volleys */
 
 typedef enum {
     InitPState,
@@ -75,6 +74,7 @@ static uint8_t MyPriority;
 
 static uint8_t opponentVolleys = 0;
 static uint8_t towerVolleys    = 0;
+static uint8_t bannerShotAttempts = 0;
 static uint8_t ballsRemaining  = MAX_AMMO_BALLS;
 static uint8_t avoidFromOpponent = FALSE;
 static uint8_t resumePerimeterAfterTower = FALSE;
@@ -86,14 +86,6 @@ static uint8_t opponentScanRetried = FALSE;
 /*******************************************************************************
  * PRIVATE HELPER FUNCTIONS                                                    *
  ******************************************************************************/
-
-#ifndef BENCH_TEST_LANE_TOWER
-static uint8_t BothTasksAttempted(void)
-{
-    return (opponentVolleys >= MIN_OPPONENT_VOLLEYS) &&
-           (towerVolleys >= MIN_TOWER_VOLLEYS);
-}
-#endif
 
 static uint8_t HandleBumpInActiveState(uint16_t bumpMask)
 {
@@ -161,8 +153,9 @@ ES_Event RunSluggyHSM(ES_Event ThisEvent)
         switch (CurrentState) {
         case InitPState:
             if (ThisEvent.EventType == ES_INIT) {
-                opponentVolleys   = 0;
-                towerVolleys      = 0;
+                opponentVolleys    = 0;
+                towerVolleys       = 0;
+                bannerShotAttempts = 0;
                 ballsRemaining    = MAX_AMMO_BALLS;
                 avoidFromOpponent = FALSE;
                 resumePerimeterAfterTower = FALSE;
@@ -290,19 +283,6 @@ ES_Event RunSluggyHSM(ES_Event ThisEvent)
                     ThisEvent.EventType = ES_NO_EVENT;
                     break;
 
-#ifndef BENCH_TEST_LANE_TOWER
-                case BEACON_FOUND:
-                    if (towerVolleys >= MIN_TOWER_VOLLEYS && opponentVolleys == 0 &&
-                        !opponentScanRetried && ballsRemaining > 0) {
-                        opponentScanRetried    = TRUE;
-                        opponentFromBeaconEdge = TRUE;
-                        nextState = OpponentStrikeState;
-                        makeTransition = TRUE;
-                    }
-                    ThisEvent.EventType = ES_NO_EVENT;
-                    break;
-#endif
-
 #if !HAS_TRACK_WIRE
                 case TOWER_BODY_SEEN:
                 case BANNER_FOUND: {
@@ -320,9 +300,7 @@ ES_Event RunSluggyHSM(ES_Event ThisEvent)
                         makeTransition = TRUE;
                     }
 #else
-                    if (canEngage &&
-                        (ballsRemaining > 0) &&
-                        ((towerVolleys < MIN_TOWER_VOLLEYS) || BothTasksAttempted())) {
+                    if (canEngage && (ballsRemaining > 0)) {
                         nextState = EngageTowerState;
                         makeTransition = TRUE;
                     }
@@ -340,8 +318,7 @@ ES_Event RunSluggyHSM(ES_Event ThisEvent)
                     nextState = EngageTowerState;
                     makeTransition = TRUE;
 #else
-                    if ((ballsRemaining > 0) &&
-                        ((towerVolleys < MIN_TOWER_VOLLEYS) || BothTasksAttempted())) {
+                    if (ballsRemaining > 0) {
                         nextState = EngageTowerState;
                         makeTransition = TRUE;
                     }
@@ -396,19 +373,26 @@ ES_Event RunSluggyHSM(ES_Event ThisEvent)
 
                 case VOLLEY_COMPLETE:
                     towerVolleys++;
+                    bannerShotAttempts++;
 #ifdef BENCH_TEST_LANE_TOWER
                     printf("[%lu ms] TEST VOLLEY_COMPLETE (towers=%u) -> PerimeterSearchState\r\n",
                             (unsigned long)ES_Timer_GetTime(),
                             (unsigned int)towerVolleys);
                     nextState = PerimeterSearchState;
+                    resumePerimeterAfterTower = TRUE;
 #else
                     if (ballsRemaining == 0) {
                         nextState = DoneState;
+                        resumePerimeterAfterTower = FALSE;
+                    } else if ((bannerShotAttempts % BANNER_ATTEMPTS_BEFORE_OPP) == 0) {
+                        opponentFromBeaconEdge = FALSE;
+                        nextState = OpponentStrikeState;
+                        resumePerimeterAfterTower = FALSE;
                     } else {
                         nextState = PerimeterSearchState;
+                        resumePerimeterAfterTower = TRUE;
                     }
 #endif
-                    resumePerimeterAfterTower = (nextState == PerimeterSearchState);
                     makeTransition = TRUE;
                     ThisEvent.EventType = ES_NO_EVENT;
                     break;

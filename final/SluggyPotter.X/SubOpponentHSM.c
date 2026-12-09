@@ -6,7 +6,7 @@
  *     2. Opp_AdvanceAimCW:   Continues CW for 390 ms from the detected edge
  *                            so the wide lobe is centered, then checks Z-07.
  *     3. Opp_SpinUp + Burst: Stops in place, spins the flywheels for 1.65 s,
- *                            then fires 2 balls. No drive toward the opponent.
+ *                            then fires 3 balls. No drive toward the opponent.
  ****************************************************************************/
 
 #include "ES_Configure.h"
@@ -24,7 +24,7 @@
 
 #define OPP_SCAN_TIMEOUT_MS     5000    /* Max search spin before leaving for the perimeter */
 #define OPP_CLEAR_LOBE_MAX_MS   1100    /* Max CW back-out if starting inside wide beacon lobe */
-#define OPP_AIM_ADVANCE_MS      390     /* Extra CW after the leading edge to center the wide lobe */
+#define OPP_AIM_ADVANCE_MS      425     /* Extra CW after the leading edge to center the wide lobe */
 
 #define OPP_SPINUP_MS           1650    /* 650 ms settle plus 1 s before the gate opens */
 #define OPP_GATE_FEED_MS        310     /* Full-speed push (~120 ms) + open dwell */
@@ -32,7 +32,7 @@
 #define OPP_RELOAD_WAIT_MS      400     /* Pause before the next spin-up */
 #define OPP_ARC_SPEED           68      /* Small aim spread pivot speed (%) */
 #define OPP_ARC_CW_MS           110     /* Shot 2: small Right (CW) arc from center */
-#define OPP_SHOTS_PER_VOLLEY    2
+#define OPP_SHOTS_PER_VOLLEY    3
 
 typedef enum {
     InitPSubState,
