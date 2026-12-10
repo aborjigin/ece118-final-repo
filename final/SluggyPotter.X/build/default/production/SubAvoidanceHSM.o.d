@@ -9,7 +9,7 @@ build/default/production/SubAvoidanceHSM.o: SubAvoidanceHSM.c \
  ES_Configure.h SensorService.h ES_Configure.h \
  ../../ECE118/include/ES_Events.h SluggyHSM.h \
  ../../ECE118/include/ES_TattleTale.h ../../ECE118/include/BOARD.h \
- SluggyHardware.h SubAvoidanceHSM.h
+ SluggyHardware.h SluggyEventCheckers.h SubAvoidanceHSM.h
 ES_Configure.h:
 ../../ECE118/include/ES_Framework.h:
 ../../ECE118/include/ES_Events.h:
@@ -31,4 +31,5 @@ SluggyHSM.h:
 ../../ECE118/include/ES_TattleTale.h:
 ../../ECE118/include/BOARD.h:
 SluggyHardware.h:
+SluggyEventCheckers.h:
 SubAvoidanceHSM.h:

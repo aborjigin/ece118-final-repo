@@ -10,8 +10,8 @@
  *     - Uses dedicated timers PERIM_STATE_TIMER (12) and PERIM_STEER_TIMER (11)
  *       with stale-timeout timestamp guards (never touches NAV_TIMER).
  *     - The 3 front sensors ride the tape. Center on the tape (FC, not both
- *       flanks) enters follow immediately. A right-only or both-flanks hit
- *       turns in place until the center is on the tape, instead of backing off.
+ *       flanks) enters follow immediately. While still searching, FR on and
+ *       FL off backs up 1000 ms and turns CW 500 ms. Both flanks turn in place.
  *     - Handles 90-deg CW outer corners (front off tape into white margin)
  *       and escapes 36" center '+' cross intersections and dead-end tips.
  ****************************************************************************/
@@ -51,6 +51,8 @@
 #define CORNER_TURN_MIN_MS       205U   /* Min CW turn at corner before Follow */
 #define CORNER_DEADEND_MS        300U   /* Pure-white 90 deg CW -> '+' tip escape */
 #define CORNER_TURN_MAX_MS       600U   /* Max corner CW turn before StepIn */
+#define SHALLOW_BACK_MS         1000U   /* Search: FR on, FL off, reverse */
+#define SHALLOW_CW_MS            500U   /* Search: then CW before driving on */
 
 /* Drive speeds (%) and proportional steering gains */
 #define SEEK_SPEED                74
@@ -83,6 +85,7 @@
 typedef enum {
     InitPSubState,
     Perim_Seek,
+    Perim_ShallowRecover,
     Perim_EntryAdvance,
     Perim_BackOff,
     Perim_EntryTurnCW,
@@ -95,6 +98,7 @@ typedef enum {
 static const char *StateNames[] = {
 	"InitPSubState",
 	"Perim_Seek",
+	"Perim_ShallowRecover",
 	"Perim_EntryAdvance",
 	"Perim_BackOff",
 	"Perim_EntryTurnCW",
@@ -119,6 +123,7 @@ static uint8_t  stepSawFL         = FALSE;
 static uint8_t  bridgingGap       = FALSE;
 static uint8_t  wallAligned       = FALSE;
 static uint8_t  sawCornerLeg      = FALSE;
+static uint8_t  shallowPhase      = 0;
 static uint8_t  cornerPhase       = 0;
 static uint8_t  lastFlank         = 0;
 
@@ -157,6 +162,12 @@ static uint8_t IsWideFront(uint8_t front)
 static uint8_t FrontOnTape(uint8_t front)
 {
     return (uint8_t)(((front & TAPE_FC_MASK) != 0) && !IsWideFront(front));
+}
+
+/* Searching only: right sensor on the tape, left sensor off. Center is ignored. */
+static uint8_t ShallowRight(uint8_t front)
+{
+    return (uint8_t)(((front & TAPE_FR_MASK) != 0) && ((front & TAPE_FL_MASK) == 0));
 }
 
 static SubPerimeterHSMState_t CaptureFront(uint8_t front)
@@ -412,6 +423,8 @@ ES_Event RunSubPerimeterHSM(ES_Event ThisEvent)
                 nextState = Perim_Follow;
             } else if (resumeMode) {
                 nextState = Perim_EntryTurnCW;
+            } else if (ShallowRight(front)) {
+                nextState = Perim_ShallowRecover;
             } else {
                 nextState = CaptureFront(front);
             }
@@ -431,12 +444,18 @@ ES_Event RunSubPerimeterHSM(ES_Event ThisEvent)
 
         case TAPE_DETECTED:
         case TAPE_CLEARED: {
-            SubPerimeterHSMState_t chosen =
-                CaptureFront((uint8_t)ThisEvent.EventParam & TAPE_FRONT_MASK);
+            uint8_t front = (uint8_t)ThisEvent.EventParam & TAPE_FRONT_MASK;
 
-            if (chosen != Perim_Seek) {
-                nextState      = chosen;
+            if (ShallowRight(front)) {
+                nextState      = Perim_ShallowRecover;
                 makeTransition = TRUE;
+            } else {
+                SubPerimeterHSMState_t chosen = CaptureFront(front);
+
+                if (chosen != Perim_Seek) {
+                    nextState      = chosen;
+                    makeTransition = TRUE;
+                }
             }
             ThisEvent.EventType = ES_NO_EVENT;
             break;
@@ -447,6 +466,48 @@ ES_Event RunSubPerimeterHSM(ES_Event ThisEvent)
                 if (TakeValidStateTimeout()) {
                     nextState      = Perim_CornerTurnCW;
                     makeTransition = TRUE;
+                }
+                ThisEvent.EventType = ES_NO_EVENT;
+            } else if (ThisEvent.EventParam == PERIM_STEER_TIMER) {
+                TakeValidSteerTimeout();
+                ThisEvent.EventType = ES_NO_EVENT;
+            }
+            break;
+
+        case ES_EXIT:
+            StopStateTimer();
+            break;
+
+        default:
+            break;
+        }
+        break;
+
+    case Perim_ShallowRecover:
+        switch (ThisEvent.EventType) {
+        case ES_ENTRY:
+            shallowPhase = 0;
+            Sluggy_Drive(BACKOFF_SPEED, BACKOFF_SPEED);
+            ArmStateTimer(SHALLOW_BACK_MS);
+            break;
+
+        case TAPE_DETECTED:
+        case TAPE_CLEARED:
+            // Keep the 1000 ms reverse and 500 ms CW even if the tape mask changes.
+            ThisEvent.EventType = ES_NO_EVENT;
+            break;
+
+        case ES_TIMEOUT:
+            if (ThisEvent.EventParam == PERIM_STATE_TIMER) {
+                if (TakeValidStateTimeout()) {
+                    if (shallowPhase == 0U) {
+                        shallowPhase = 1U;
+                        Sluggy_Drive(TURN_SPEED, -TURN_SPEED);
+                        ArmStateTimer(SHALLOW_CW_MS);
+                    } else {
+                        nextState      = Perim_Seek;
+                        makeTransition = TRUE;
+                    }
                 }
                 ThisEvent.EventType = ES_NO_EVENT;
             } else if (ThisEvent.EventParam == PERIM_STEER_TIMER) {

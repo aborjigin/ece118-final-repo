@@ -151,10 +151,14 @@ static void testSteepAndObtuseEntry(void)
     assert(RunSubPerimeterHSM(stale).EventType == ES_NO_EVENT);
     assert(leftCmd > 0 && rightCmd > 0);
 
-    /* FR-only turns in place instead of backing away from the tape. */
+    /* Still searching, FR on and FL off: reverse 1000 ms, then CW 500 ms. */
     startPerim(0, 0);
     postTape(TAPE_FR_MASK);
+    assert(leftCmd < 0 && rightCmd < 0);
+    advanceMs(1000);
     assert(leftCmd > 0 && rightCmd < 0);
+    advanceMs(500);
+    assert(leftCmd > 0 && leftCmd == rightCmd);
 }
 
 static void testFanGapBridge(void)

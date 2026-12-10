@@ -6,12 +6,14 @@
  *                               crawls CW at 35% holding max left overhang
  *                               until the left banner sensor sees the dark
  *                               vertical stripe (BANNER_FOUND).
- *     2. Tower_SpinUp:          Stops motors and settles dual flywheels for
+ *     2. Tower_Backup:          After the stripe is confirmed, reverse for 75 ms
+ *                               to undo the travel during that confirmation.
+ *     3. Tower_SpinUp:          Stops motors and settles dual flywheels for
  *                               550 ms before opening the feeder gate.
- *     3. Tower_GateFeed / Return / ReloadWait:
+ *     4. Tower_GateFeed / Return / ReloadWait:
  *                               Fires 2 balls (1400 us fast push 310 ms,
  *                               2000 us slow backstroke 1350 ms, 1.0 s delay).
- *     4. Tower_LeaveCooldown:   Drives CW along the tape past this tower so
+ *     5. Tower_LeaveCooldown:   Drives CW along the tape past this tower so
  *                               the next search does not reshoot it immediately.
  ****************************************************************************/
 
@@ -29,6 +31,8 @@
  ******************************************************************************/
 #define TOWER_CRAWL_SPEED       60      /* Smooth CW crawl along tower face (%) */
 #define TOWER_CRAWL_TIMEOUT_MS  1800    /* Safety abort if banner missed */
+#define TOWER_BACKUP_MS         75      /* Reverse after the stripe to undo the overshoot */
+#define TOWER_BACKUP_SPEED      70      /* Follow speed during that reverse */
 
 #define TOWER_SPINUP_MS         550     /* Full dual flywheel spin-up settle (ms) */
 #define TOWER_GATE_FEED_MS      310     /* Full-speed forward push (~120 ms) + open dwell */
@@ -42,6 +46,7 @@
 typedef enum {
     InitPSubState,
     Tower_CrawlFindBanner,
+    Tower_Backup,
     Tower_SpinUp,
     Tower_GateFeed,
     Tower_GateReturn,
@@ -52,6 +57,7 @@ typedef enum {
 static const char *StateNames[] = {
 	"InitPSubState",
 	"Tower_CrawlFindBanner",
+	"Tower_Backup",
 	"Tower_SpinUp",
 	"Tower_GateFeed",
 	"Tower_GateReturn",
@@ -122,7 +128,7 @@ ES_Event RunSubTowerHSM(ES_Event ThisEvent)
             shotsInVolley     = 0;
             towerFrontOutside = ((initMask & TAPE_FL_MASK) == 0);
             // The perimeter may already have received the stripe event.
-            nextState = Sluggy_GetCachedBannerMask() ? Tower_SpinUp : Tower_CrawlFindBanner;
+            nextState = Sluggy_GetCachedBannerMask() ? Tower_Backup : Tower_CrawlFindBanner;
             makeTransition    = TRUE;
             ThisEvent.EventType = ES_NO_EVENT;
         }
@@ -162,8 +168,7 @@ ES_Event RunSubTowerHSM(ES_Event ThisEvent)
             break;
 
         case BANNER_FOUND:
-            Sluggy_StopMotors();
-            nextState = Tower_SpinUp;
+            nextState = Tower_Backup;
             makeTransition = TRUE;
             ThisEvent.EventType = ES_NO_EVENT;
             break;
@@ -178,6 +183,36 @@ ES_Event RunSubTowerHSM(ES_Event ThisEvent)
 
         case ES_EXIT:
             ES_Timer_StopTimer(NAV_TIMER);
+            Sluggy_StopMotors();
+            break;
+
+        default:
+            break;
+        }
+        break;
+
+    case Tower_Backup:
+        switch (ThisEvent.EventType) {
+        case ES_ENTRY:
+            Sluggy_SetLauncherPower(0);
+            Sluggy_Drive(-TOWER_BACKUP_SPEED, -TOWER_BACKUP_SPEED);
+            ES_Timer_InitTimer(LAUNCHER_TIMER, TOWER_BACKUP_MS);
+            break;
+
+        case ES_TIMEOUT:
+            if (ThisEvent.EventParam == NAV_TIMER) {
+                // A crawl timeout may already have been queued when the stripe was found.
+                ThisEvent.EventType = ES_NO_EVENT;
+            } else if (ThisEvent.EventParam == LAUNCHER_TIMER) {
+                Sluggy_StopMotors();
+                nextState = Tower_SpinUp;
+                makeTransition = TRUE;
+                ThisEvent.EventType = ES_NO_EVENT;
+            }
+            break;
+
+        case ES_EXIT:
+            ES_Timer_StopTimer(LAUNCHER_TIMER);
             Sluggy_StopMotors();
             break;
 

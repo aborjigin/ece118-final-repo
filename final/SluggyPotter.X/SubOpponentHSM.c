@@ -3,10 +3,9 @@
  * Description:
  *   Opponent Engagement Sub-HSM (Left-Facing Coaxial Beacon Z-07, Digital Only):
  *     1. Opp_SpinScan:       360-deg slow CW tank spin searching for 2 kHz beacon.
- *     2. Opp_AdvanceAimCW:   Continues CW for 425 ms once the beacon is
- *                            seen, then checks Z-07 and shoots if it is still on.
- *     3. Opp_SpinUp + Burst: Stops in place, spins the flywheels for 1.65 s,
- *                            then fires 3 balls. No drive toward the opponent.
+ *     2. Opp_SpinUp + Burst: On beacon, stop and shoot on that heading.
+ *                            Flywheels spin for 1.65 s, then 2 balls.
+ *                            Both shots stay on that heading.
  ****************************************************************************/
 
 #include "ES_Configure.h"
@@ -23,20 +22,16 @@
 #define OPP_SCAN_SPEED          70      /* CW spin speed (%) — breaks tank static friction */
 
 #define OPP_SCAN_TIMEOUT_MS     5000    /* Max search spin before leaving for the perimeter */
-#define OPP_AIM_ADVANCE_MS      425     /* Extra CW after the beacon is seen, then shoot */
 
 #define OPP_SPINUP_MS           1650    /* 650 ms settle plus 1 s before the gate opens */
 #define OPP_GATE_FEED_MS        310     /* Full-speed push (~120 ms) + open dwell */
 #define OPP_GATE_RETURN_MS      1350    /* ~1200 ms slow backstroke + margin */
 #define OPP_RELOAD_WAIT_MS      400     /* Pause before the next spin-up */
-#define OPP_ARC_SPEED           68      /* Small aim spread pivot speed (%) */
-#define OPP_ARC_CW_MS           110     /* Shot 3: small Right (CW) arc from the first aim */
-#define OPP_SHOTS_PER_VOLLEY    3
+#define OPP_SHOTS_PER_VOLLEY    2
 
 typedef enum {
     InitPSubState,
     Opp_SpinScan,
-    Opp_AdvanceAimCW,
     Opp_SpinUp,
     Opp_GateFeed,
     Opp_GateReturn,
@@ -46,7 +41,6 @@ typedef enum {
 static const char *StateNames[] = {
 	"InitPSubState",
 	"Opp_SpinScan",
-	"Opp_AdvanceAimCW",
 	"Opp_SpinUp",
 	"Opp_GateFeed",
 	"Opp_GateReturn",
@@ -58,8 +52,7 @@ static const char *StateNames[] = {
  * PRIVATE MODULE VARIABLES                                                    *
  ******************************************************************************/
 static SubOpponentHSMState_t CurrentState = InitPSubState;
-static uint8_t  shotsInVolley = 0;
-static uint32_t aimAdvanceStartMs;
+static uint8_t shotsInVolley = 0;
 
 /*******************************************************************************
  * PUBLIC FUNCTIONS                                                            *
@@ -91,7 +84,7 @@ ES_Event RunSubOpponentHSM(ES_Event ThisEvent)
     case InitPSubState:
         if (ThisEvent.EventType == ES_INIT) {
             shotsInVolley = 0;
-            nextState = SensorService_GetBeacon() ? Opp_AdvanceAimCW : Opp_SpinScan;
+            nextState = SensorService_GetBeacon() ? Opp_SpinUp : Opp_SpinScan;
             makeTransition      = TRUE;
             ThisEvent.EventType = ES_NO_EVENT;
         }
@@ -106,46 +99,13 @@ ES_Event RunSubOpponentHSM(ES_Event ThisEvent)
             break;
 
         case BEACON_FOUND:
-            nextState = Opp_AdvanceAimCW;
+            nextState = Opp_SpinUp;
             makeTransition = TRUE;
             ThisEvent.EventType = ES_NO_EVENT;
             break;
 
         case ES_TIMEOUT:
             // Let NAV_TIMER scan timeout bubble up to SluggyHSM to begin perimeter search
-            break;
-
-        case ES_EXIT:
-            ES_Timer_StopTimer(NAV_TIMER);
-            Sluggy_StopMotors();
-            break;
-
-        default:
-            break;
-        }
-        break;
-
-    case Opp_AdvanceAimCW:
-        switch (ThisEvent.EventType) {
-        case ES_ENTRY:
-            Sluggy_Drive(OPP_SCAN_SPEED, -OPP_SCAN_SPEED);
-            aimAdvanceStartMs = ES_Timer_GetTime();
-            ES_Timer_InitTimer(NAV_TIMER, OPP_AIM_ADVANCE_MS);
-            break;
-
-        case ES_TIMEOUT:
-            if (ThisEvent.EventParam != NAV_TIMER) {
-                break;
-            }
-            if (ES_Timer_GetTime() - aimAdvanceStartMs < OPP_AIM_ADVANCE_MS) {
-                // A scan or pre-turn timeout may already have been queued at the edge.
-                ThisEvent.EventType = ES_NO_EVENT;
-            } else if (SensorService_GetBeacon() && Sluggy_ReadBeaconDigitalRaw()) {
-                nextState = Opp_SpinUp;
-                makeTransition = TRUE;
-                ThisEvent.EventType = ES_NO_EVENT;
-            }
-            // If the beacon is gone, pass the timeout up to begin perimeter search.
             break;
 
         case ES_EXIT:
@@ -167,7 +127,10 @@ ES_Event RunSubOpponentHSM(ES_Event ThisEvent)
             break;
 
         case ES_TIMEOUT:
-            if (ThisEvent.EventParam == LAUNCHER_TIMER) {
+            if (ThisEvent.EventParam == NAV_TIMER) {
+                // A scan timeout may already have been queued when the beacon was found.
+                ThisEvent.EventType = ES_NO_EVENT;
+            } else if (ThisEvent.EventParam == LAUNCHER_TIMER) {
                 nextState = Opp_GateFeed;
                 makeTransition = TRUE;
                 ThisEvent.EventType = ES_NO_EVENT;
@@ -248,11 +211,6 @@ ES_Event RunSubOpponentHSM(ES_Event ThisEvent)
         switch (ThisEvent.EventType) {
         case ES_ENTRY:
             ES_Timer_InitTimer(LAUNCHER_TIMER, OPP_RELOAD_WAIT_MS);
-            if (shotsInVolley == 2U) {
-                // Shots 1 and 2 stay on the 425 ms aim. Nudge CW before shot 3.
-                Sluggy_Drive(OPP_ARC_SPEED, -OPP_ARC_SPEED);
-                ES_Timer_InitTimer(NAV_TIMER, OPP_ARC_CW_MS);
-            }
             break;
 
         case ES_TIMEOUT:
