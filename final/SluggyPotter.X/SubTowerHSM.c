@@ -1,21 +1,4 @@
-/****************************************************************************
- * File:   SubTowerHSM.c
- * Description:
- *   Single-Sensor (V-4) Slime Tower Engagement Sub-HSM:
- *     1. Tower_CrawlFindBanner: Pre-spins flywheels (TOWER_SHOOTER_PWM) and
- *                               crawls CW at 35% holding max left overhang
- *                               until the left banner sensor sees the dark
- *                               vertical stripe (BANNER_FOUND).
- *     2. Tower_Backup:          After the stripe is confirmed, reverse for 75 ms
- *                               to undo the travel during that confirmation.
- *     3. Tower_SpinUp:          Stops motors and settles dual flywheels for
- *                               550 ms before opening the feeder gate.
- *     4. Tower_GateFeed / Return / ReloadWait:
- *                               Fires 2 balls (1400 us fast push 310 ms,
- *                               2000 us slow backstroke 1350 ms, 1.0 s delay).
- *     5. Tower_LeaveCooldown:   Drives CW along the tape past this tower so
- *                               the next search does not reshoot it immediately.
- ****************************************************************************/
+// On a confirmed stripe, back up, shoot 2 balls, then drive past the tower.
 
 #include "ES_Configure.h"
 #include "ES_Framework.h"
@@ -26,9 +9,6 @@
 #include "SubTowerHSM.h"
 #include "SubPerimeterHSM.h"
 
-/*******************************************************************************
- * MODULE #DEFINES                                                             *
- ******************************************************************************/
 #define TOWER_CRAWL_SPEED       60      /* Smooth CW crawl along tower face (%) */
 #define TOWER_CRAWL_TIMEOUT_MS  1800    /* Safety abort if banner missed */
 #define TOWER_BACKUP_MS         75      /* Reverse after the stripe to undo the overshoot */
@@ -66,19 +46,12 @@ static const char *StateNames[] = {
 };
 
 
-/*******************************************************************************
- * PRIVATE MODULE VARIABLES                                                    *
- ******************************************************************************/
 static SubTowerHSMState_t CurrentState = InitPSubState;
 static uint8_t  shotsInVolley     = 0;
 static uint8_t  towerFrontOutside = TRUE;
 static uint8_t  leaveFinished     = FALSE;  /* VOLLEY_COMPLETE already posted */
 
-/*******************************************************************************
- * PRIVATE HELPER FUNCTIONS                                                    *
- ******************************************************************************/
-
-/* Return to perimeter recovery if the tower crawl loses the line. */
+// Stop if the front sensors leave the tape.
 static uint8_t ApplyGuidedDriveCW(uint8_t mask, int8_t speed)
 {
     towerFrontOutside = (mask & TAPE_FL_MASK) == 0;
@@ -89,9 +62,6 @@ static uint8_t ApplyGuidedDriveCW(uint8_t mask, int8_t speed)
     return SubPerimeter_Steer(mask, speed);
 }
 
-/*******************************************************************************
- * PUBLIC FUNCTIONS                                                            *
- ******************************************************************************/
 
 uint8_t SubTower_IsFrontOutside(void)
 {
@@ -127,7 +97,7 @@ ES_Event RunSubTowerHSM(ES_Event ThisEvent)
             uint8_t initMask  = Sluggy_GetCachedTapeMask();
             shotsInVolley     = 0;
             towerFrontOutside = ((initMask & TAPE_FL_MASK) == 0);
-            // The perimeter may already have received the stripe event.
+            // Stripe already seen: skip the crawl.
             nextState = Sluggy_GetCachedBannerMask() ? Tower_Backup : Tower_CrawlFindBanner;
             makeTransition    = TRUE;
             ThisEvent.EventType = ES_NO_EVENT;
@@ -137,10 +107,10 @@ ES_Event RunSubTowerHSM(ES_Event ThisEvent)
     case Tower_CrawlFindBanner:
         switch (ThisEvent.EventType) {
         case ES_ENTRY:
-            // Keep flywheels OFF while driving to conserve pack voltage, hold max overhang
+            // Flywheels off while crawling.
             Sluggy_SetLauncherPower(0);
 #if HAS_TRACK_WIRE
-            // Track-wire entry may precede optical tower-face detection.
+            // Track wire can start the crawl before the tower face is seen.
             BannerChecker_EnableEdgeScanMode(TRUE);
 #endif
             if (ApplyGuidedDriveCW(Sluggy_GetCachedTapeMask(), TOWER_CRAWL_SPEED)) {
@@ -155,9 +125,7 @@ ES_Event RunSubTowerHSM(ES_Event ThisEvent)
         case TAPE_DETECTED:
         case TAPE_CLEARED:
             if (ApplyGuidedDriveCW((uint8_t)ThisEvent.EventParam, TOWER_CRAWL_SPEED)) {
-                // Crossed a tape line (corner) mid-crawl: abort this tower the same
-                // way a crawl timeout does, so SluggyHSM returns to PerimeterSearch
-                // (which backs up and turns CW).
+                // Lost the tape: abort this tower.
                 ES_Timer_StopTimer(NAV_TIMER);
                 BannerChecker_ResetTowerLatch();
                 ThisEvent.EventType  = ES_TIMEOUT;
@@ -201,7 +169,7 @@ ES_Event RunSubTowerHSM(ES_Event ThisEvent)
 
         case ES_TIMEOUT:
             if (ThisEvent.EventParam == NAV_TIMER) {
-                // A crawl timeout may already have been queued when the stripe was found.
+                // Ignore a crawl timeout that was already queued.
                 ThisEvent.EventType = ES_NO_EVENT;
             } else if (ThisEvent.EventParam == LAUNCHER_TIMER) {
                 Sluggy_StopMotors();
@@ -249,7 +217,7 @@ ES_Event RunSubTowerHSM(ES_Event ThisEvent)
     case Tower_GateFeed:
         switch (ThisEvent.EventType) {
         case ES_ENTRY:
-            // Open MG90S gate at full speed to calibrated GATE_FEED_US (1400 us)
+            // Open the gate.
             Sluggy_SetFeederServo(GATE_FEED_US);
             ES_Timer_InitTimer(LAUNCHER_TIMER, TOWER_GATE_FEED_MS);
             break;

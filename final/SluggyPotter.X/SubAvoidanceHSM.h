@@ -1,10 +1,4 @@
-/****************************************************************************
- * File:   SubAvoidanceHSM.h
- * Description:
- *   Sub-HSM for bumper collision recovery and inward-arc obstacle bypass,
- *   guaranteeing contact is broken well inside the 5-second rule while
- *   keeping the robot safely inside the 2 in. black perimeter boundary.
- ****************************************************************************/
+// Break bumper contact, then resume driving.
 
 #ifndef SUB_AVOIDANCE_HSM_H
 #define SUB_AVOIDANCE_HSM_H

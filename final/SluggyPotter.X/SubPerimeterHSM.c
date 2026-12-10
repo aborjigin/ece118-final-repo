@@ -1,20 +1,5 @@
-/****************************************************************************
- * File:   SubPerimeterHSM.c
- * Description:
- *   Event-driven ES_Framework Sub-HSM for clockwise perimeter tape capture
- *   and following using 3 front tape sensors (FL=V05, FC=V06, FR=V07) and
- *   1 rear-center tape sensor (RC=W04).
- *
- *   Design highlights:
- *     - Responds instantaneously to TAPE_DETECTED / TAPE_CLEARED events.
- *     - Uses dedicated timers PERIM_STATE_TIMER (12) and PERIM_STEER_TIMER (11)
- *       with stale-timeout timestamp guards (never touches NAV_TIMER).
- *     - The 3 front sensors ride the tape. Center on the tape (FC, not both
- *       flanks) enters follow immediately. While still searching, FR on and
- *       FL off backs up 1000 ms and turns CW 500 ms. Both flanks turn in place.
- *     - Handles 90-deg CW outer corners (front off tape into white margin)
- *       and escapes 36" center '+' cross intersections and dead-end tips.
- ****************************************************************************/
+// Search for the tape and follow it clockwise.
+// While searching, FR on and FL off: reverse 1000 ms, then CW 500 ms.
 
 #include <stdint.h>
 
@@ -26,9 +11,6 @@
 #include "SluggyEventCheckers.h"
 #include "SubPerimeterHSM.h"
 
-/*******************************************************************************
- * MODULE #DEFINES                                                             *
- ******************************************************************************/
 /* Timings (ms) */
 #define SEEK_WATCHDOG_MS        5500U   /* Exceeds full 113" arena diagonal */
 #define ENTRY_ADVANCE_MS         145U   /* FL-only shallow hit advance to FC */
@@ -109,9 +91,6 @@ static const char *StateNames[] = {
 };
 
 
-/*******************************************************************************
- * PRIVATE MODULE VARIABLES                                                    *
- ******************************************************************************/
 static SubPerimeterHSMState_t CurrentState = InitPSubState;
 
 static uint8_t  resumeMode        = FALSE;
@@ -139,9 +118,6 @@ static uint8_t  steerTimerArmed   = FALSE;
 static uint32_t steerTimerStartMs = 0;
 static uint32_t steerTimerDelayMs = 0;
 
-/*******************************************************************************
- * PRIVATE HELPER FUNCTIONS                                                    *
- ******************************************************************************/
 
 static int8_t ClampSpeed(int16_t speed)
 {
@@ -164,7 +140,7 @@ static uint8_t FrontOnTape(uint8_t front)
     return (uint8_t)(((front & TAPE_FC_MASK) != 0) && !IsWideFront(front));
 }
 
-/* Searching only: right sensor on the tape, left sensor off. Center is ignored. */
+// While searching: FR on, FL off. Center does not matter.
 static uint8_t ShallowRight(uint8_t front)
 {
     return (uint8_t)(((front & TAPE_FR_MASK) != 0) && ((front & TAPE_FL_MASK) == 0));
@@ -319,9 +295,6 @@ static void UpdateWallAlignment(uint8_t mask, uint32_t now)
     }
 }
 
-/*******************************************************************************
- * PUBLIC FUNCTIONS                                                            *
- ******************************************************************************/
 
 uint8_t SubPerimeter_Steer(uint8_t tapeMask, int8_t speed)
 {
@@ -493,7 +466,7 @@ ES_Event RunSubPerimeterHSM(ES_Event ThisEvent)
 
         case TAPE_DETECTED:
         case TAPE_CLEARED:
-            // Keep the 1000 ms reverse and 500 ms CW even if the tape mask changes.
+            // Finish the reverse and the turn.
             ThisEvent.EventType = ES_NO_EVENT;
             break;
 

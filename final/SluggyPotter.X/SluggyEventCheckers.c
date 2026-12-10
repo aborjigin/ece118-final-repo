@@ -1,19 +1,5 @@
-/****************************************************************************
- * File:   SluggyEventCheckers.c
- * Description:
- *   Atomic, hysteresis-protected event checkers for Sluggy Potter:
- *     - CheckTapeSensors()   : Evaluates populated floor tape sensors
- *                              (front left/center/right and rear center).
- *     - CheckBannerAndTower(): Dual-contrast Left top banner sensor (V-4, BANNER_LEFT_AD_PIN)
- *                              only — distinguishes empty open air from reflective
- *                              Slime Tower body (TOWER_BODY_SEEN) and the dark
- *                              vertical banner notch (BANNER_FOUND / BANNER_LOST
- *                              with EventParam = BANNER_LEFT_MASK or 0).
- *     - CheckTrackWire()     : Optional V-3 track wire detector (HAS_TRACK_WIRE).
- *
- *   Note: 4x Bumpers (X-07..X-10) and Z-07 Digital Beacon are debounced in
- *         SensorService.c on SENSOR_POLL_TIMER (10 ms).
- ****************************************************************************/
+// Post tape, banner, and track-wire changes.
+// Bumpers and the beacon are debounced in SensorService.
 
 #include "ES_Configure.h"
 #include "ES_Events.h"
@@ -25,9 +11,6 @@
 #include "SluggyEventCheckers.h"
 #include TARGET_EVENT_HEADER
 
-/*******************************************************************************
- * OPTIONAL STANDALONE EVENT CHECKER TEST HARNESS                              *
- ******************************************************************************/
 //#define EVENTCHECKER_TEST
 #ifdef EVENTCHECKER_TEST
 #include <stdio.h>
@@ -36,9 +19,6 @@ static const char *eventName;
 static ES_Event storedEvent;
 #endif
 
-/*******************************************************************************
- * PRIVATE TYPES & MODULE VARIABLES                                            *
- ******************************************************************************/
 typedef struct {
     uint8_t  mask;
     uint16_t adPin;
@@ -65,9 +45,6 @@ static uint32_t brightStartMs    = 0;
 static uint8_t  darkTiming       = FALSE;
 static uint32_t darkStartMs      = 0;
 
-/*******************************************************************************
- * PRIVATE HELPER FUNCTIONS                                                    *
- ******************************************************************************/
 
 static uint8_t UpdateTapeBit(uint16_t adVal, uint8_t wasOnTape)
 {
@@ -123,9 +100,6 @@ static uint8_t IsBannerDarkExit(uint16_t val)
 #endif
 }
 
-/*******************************************************************************
- * PUBLIC EVENT CHECKERS                                                       *
- ******************************************************************************/
 
 uint8_t Sluggy_GetCachedTapeMask(void)
 {
@@ -206,7 +180,7 @@ uint8_t CheckBannerAndTower(void)
     uint32_t nowMs     = ES_Timer_GetTime();
 
     if (!inTowerSurface) {
-        // Wait for Left top banner sensor (V-4) to hold reflective tower face
+        // Wait for V-4 to hold the bright tower face.
         if (IsTowerBright(leftVal)) {
             if (!brightTiming) {
                 brightTiming  = TRUE;
@@ -306,9 +280,6 @@ uint8_t CheckNoOp(void)
     return FALSE;
 }
 
-/*******************************************************************************
- * STANDALONE EVENT CHECKER TEST HARNESS                                       *
- ******************************************************************************/
 #ifdef EVENTCHECKER_TEST
 static uint8_t (*EventList[])(void) = {EVENT_CHECK_LIST};
 

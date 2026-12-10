@@ -1,9 +1,4 @@
-/****************************************************************************
- * File:   SubOpponentHSM.h
- * Description:
- *   Sub-HSM for locating, digital lobe-bisect aiming, and shooting the
- *   opponent robot via its 2 kHz IR beacon (Z-07 digital detect only).
- ****************************************************************************/
+// Spin for the beacon and fire 2 shots.
 
 #ifndef SUB_OPPONENT_HSM_H
 #define SUB_OPPONENT_HSM_H

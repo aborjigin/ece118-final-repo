@@ -1,28 +1,5 @@
-/****************************************************************************
- * File:   SluggyHSM.c
- * Description:
- *   Top-level Hierarchical State Machine for Sluggy Potter and the
- *   Philosopher's Slime (ECE-118 Final Project).
- *
- *   Autonomous Game Loop:
- *     1. OpponentStrikeState (SubOpponentHSM):
- *        Immediately off the center start, performs a 360-deg spin lock on
- *        the 2 kHz beacon (Z-07), executes a 90-deg CCW hybrid approach with
- *        front tape & front bumper backoff guards, CW re-locks, and fires
- *        a 2-ball burst.
- *     2. PerimeterSearchState (SubPerimeterHSM):
- *        Drives to the 80" x 80" outer boundary (escaping the 36" center '+'
- *        cross automatically) and follows Clockwise (CW) so the left-facing
- *        shooter and V-4 banner sensor sweep past the Slime Towers.
- *     3. EngageTowerState (SubTowerHSM):
- *        Crawls toward the stripe after body detection or a track wire hit.
- *        A confirmed banner stops the drive and starts the shooter, then
- *        returns to the tape. At 100 s, if the robot is on the tape it turns
- *        CW for 2 s and drives forward for 2 s, then searches for the opponent.
- *     4. AvoidanceState (SubAvoidanceHSM):
- *        Breaks contact from any bumper collision within COLLISION_WATCHDOG_MS
- *        (3.0 s < 5.0 s rule) via inward-arc bypass.
- ****************************************************************************/
+// Match loop: opponent search, follow the tape, shoot banners, escape bumps.
+// A second opponent search starts at 100 s.
 
 #include <stdio.h>
 #include "ES_Configure.h"
@@ -37,9 +14,6 @@
 #include "SubTowerHSM.h"
 #include "SubAvoidanceHSM.h"
 
-/*******************************************************************************
- * MODULE #DEFINES                                                             *
- ******************************************************************************/
 #define MATCH_DURATION_MS           120000  /* 2-minute competition round */
 #define OPP_RETRY_MS                100000  /* Second opponent search, 20 s before the end */
 #define STARTUP_SETTLE_MS           300     /* Switch-flip hand-clear delay before scan */
@@ -74,9 +48,6 @@ static const char *StateNames[] = {
 };
 
 
-/*******************************************************************************
- * PRIVATE MODULE VARIABLES                                                    *
- ******************************************************************************/
 static SluggyHSMState_t CurrentState = InitPState;
 static uint8_t MyPriority;
 
@@ -108,9 +79,6 @@ static SluggyHSMState_t StateForSecondOpponent(void)
 }
 #endif
 
-/*******************************************************************************
- * PRIVATE HELPER FUNCTIONS                                                    *
- ******************************************************************************/
 
 static uint8_t HandleBumpInActiveState(uint16_t bumpMask)
 {
@@ -127,9 +95,6 @@ static uint8_t HandleBumpInActiveState(uint16_t bumpMask)
     return TRUE;
 }
 
-/*******************************************************************************
- * PUBLIC FUNCTIONS                                                            *
- ******************************************************************************/
 
 uint8_t InitSluggyHSM(uint8_t Priority)
 {
@@ -166,7 +131,7 @@ ES_Event RunSluggyHSM(ES_Event ThisEvent)
     ES_Tattle();
 
 #ifndef BENCH_TEST_LANE_TOWER
-    // Global 2-minute competition round timeout check
+    // End the match at 2 minutes.
     if ((CurrentState != InitPState) && (CurrentState != DoneState) &&
         (ThisEvent.EventType == ES_TIMEOUT) && (ThisEvent.EventParam == MATCH_TIMER)) {
         nextState = DoneState;
@@ -177,7 +142,7 @@ ES_Event RunSluggyHSM(ES_Event ThisEvent)
                (CurrentState != LeaveTapeForOpponentState) &&
                (ThisEvent.EventType == ES_TIMEOUT) &&
                (ThisEvent.EventParam == OPP_RETRY_TIMER)) {
-        // Second opponent attempt. A banner volley already in progress finishes first.
+        // Second opponent search. Finish a banner volley first.
         if ((ballsRemaining > 0) && (CurrentState != EngageTowerState)) {
             nextState = StateForSecondOpponent();
             makeTransition = TRUE;
@@ -202,13 +167,13 @@ ES_Event RunSluggyHSM(ES_Event ThisEvent)
 #endif
 
 #ifdef BENCH_TEST_LANE_TOWER
-                // Lane-Keep + Tower test mode skips OpponentStrikeState and runs continuously
+                // Bench mode starts on the perimeter.
                 nextState = PerimeterSearchState;
 #else
                 ES_Timer_InitTimer(MATCH_TIMER, MATCH_DURATION_MS);
                 ES_Timer_InitTimer(OPP_RETRY_TIMER, OPP_RETRY_MS);
 
-                // Brief hand-clear delay after power-on before spinning for opponent lock
+                // Wait for hands to clear the robot.
                 nextState = StartupSettleState;
 #endif
                 makeTransition = TRUE;
@@ -224,7 +189,7 @@ ES_Event RunSluggyHSM(ES_Event ThisEvent)
                 break;
 
             case BUMP_PRESSED:
-                // Ignore accidental switch-flip finger bumps while settling
+                // Ignore bumps during that wait.
                 ThisEvent.EventType = ES_NO_EVENT;
                 break;
 
@@ -329,7 +294,7 @@ ES_Event RunSluggyHSM(ES_Event ThisEvent)
 
                 case ES_TIMEOUT:
                     if (ThisEvent.EventParam == NAV_TIMER) {
-                        // Scan timed out -> move to perimeter search for Slime Towers
+                        // No beacon: go find the tape.
                         nextState = PerimeterSearchState;
                         makeTransition = TRUE;
                         ThisEvent.EventType = ES_NO_EVENT;
@@ -370,8 +335,7 @@ ES_Event RunSluggyHSM(ES_Event ThisEvent)
 #if !HAS_TRACK_WIRE
                 case TOWER_BODY_SEEN:
                 case BANNER_FOUND: {
-                    // Require active tape following (not Seek/BackOff/Turn) so off-tape
-                    // reflections cannot latch open-air dark into a false BANNER_FOUND.
+                    // Shoot only while following the tape.
                     uint8_t canEngage =
                         ((ThisEvent.EventType == TOWER_BODY_SEEN) && SubPerimeter_IsWallStable()) ||
                         ((ThisEvent.EventType == BANNER_FOUND) && SubPerimeter_CanEngageBanner());
@@ -547,7 +511,7 @@ ES_Event RunSluggyHSM(ES_Event ThisEvent)
                     break;
 
                 case TAPE_DETECTED:
-                    // Bubbled up from Avoid_ArcBypass when front hits perimeter tape
+                    // Front tape during the bypass: resume the perimeter.
                     avoidFromOpponent = FALSE;
 #ifndef BENCH_TEST_LANE_TOWER
                     if (opponentRetryPending && (ballsRemaining > 0)) {

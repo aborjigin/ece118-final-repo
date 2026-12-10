@@ -1,11 +1,4 @@
-/****************************************************************************
- * File:   SensorService.c
- * Description:
- *   Periodic debouncing service (10 ms tick on SENSOR_POLL_TIMER) for:
- *     - 4x Mechanical Bumper Switches on PORT_X (X-07..X-10), 30 ms debounce.
- *     - 2 kHz Opponent Beacon digital output on Z-07, 20 ms debounce
- *       (digital detect/not-detected in EventParam).
- ****************************************************************************/
+// Debounce the bumpers and the beacon every 10 ms.
 
 #include "BOARD.h"
 #include "ES_Configure.h"
@@ -15,16 +8,10 @@
 #include "SensorService.h"
 #include TARGET_EVENT_HEADER
 
-/*******************************************************************************
- * MODULE #DEFINES                                                             *
- ******************************************************************************/
 #define SENSOR_POLL_PERIOD_MS       10  /* 100 Hz polling rate */
 #define BUMP_DEBOUNCE_SAMPLES       3   /* 30 ms stable window for bumpers */
 #define BEACON_DEBOUNCE_SAMPLES     4   /* 40 ms stable window for Z-07 beacon */
 
-/*******************************************************************************
- * PRIVATE MODULE VARIABLES                                                    *
- ******************************************************************************/
 static uint8_t MyPriority;
 
 static uint8_t debouncedBumpers = 0x00;
@@ -35,9 +22,6 @@ static uint8_t debouncedBeacon  = 0;
 static uint8_t lastRawBeacon    = 0;
 static uint8_t beaconStableCount = 0;
 
-/*******************************************************************************
- * PUBLIC FUNCTIONS                                                            *
- ******************************************************************************/
 
 uint8_t SensorService_GetBumpers(void)
 {
@@ -54,7 +38,7 @@ uint8_t InitSensorService(uint8_t Priority)
     ES_Event ThisEvent;
     MyPriority = Priority;
 
-    // Seed initial debounced states without firing spurious startup edges
+    // Seed the debounce without posting a startup event.
     debouncedBumpers = Sluggy_ReadBumpersRaw();
     lastRawBumpers   = debouncedBumpers;
     bumpStableCount  = 0;
@@ -63,7 +47,7 @@ uint8_t InitSensorService(uint8_t Priority)
     lastRawBeacon     = debouncedBeacon;
     beaconStableCount = 0;
 
-    // Mirror initial bumper state on LED Bank 1 (Red) — never touch Bank 2
+    // Show bumpers on LED bank 1.
     Sluggy_SetLEDs(LED_BANK1, debouncedBumpers);
 
     ES_Timer_InitTimer(SENSOR_POLL_TIMER, SENSOR_POLL_PERIOD_MS);
@@ -93,7 +77,7 @@ ES_Event RunSensorService(ES_Event ThisEvent)
 
     case ES_TIMEOUT:
         if (ThisEvent.EventParam == SENSOR_POLL_TIMER) {
-            // 1. Debounce 4x PORT_X Bumpers (30 ms window)
+            // Debounce the bumpers.
             uint8_t rawBumpers = Sluggy_ReadBumpersRaw();
             if (rawBumpers == lastRawBumpers) {
                 if (bumpStableCount < BUMP_DEBOUNCE_SAMPLES) {
@@ -107,7 +91,7 @@ ES_Event RunSensorService(ES_Event ThisEvent)
                     bumpEvent.EventType = (newlyPressed != 0) ? BUMP_PRESSED : BUMP_RELEASED;
                     bumpEvent.EventParam = debouncedBumpers;
 
-                    // Mirror live debounced bumpers onto LED Bank 1 (Red) only
+                    // Show bumpers on LED bank 1.
                     Sluggy_SetLEDs(LED_BANK1, debouncedBumpers);
 
                     TARGET_EVENT_POSTER(bumpEvent);
@@ -117,7 +101,7 @@ ES_Event RunSensorService(ES_Event ThisEvent)
                 bumpStableCount = 0;
             }
 
-            // 2. Debounce Z-07 Digital 2 kHz Beacon (20 ms window)
+            // Debounce the beacon.
             uint8_t rawBeacon = Sluggy_ReadBeaconDigitalRaw();
             if (rawBeacon == lastRawBeacon) {
                 if (beaconStableCount < BEACON_DEBOUNCE_SAMPLES) {
@@ -137,10 +121,10 @@ ES_Event RunSensorService(ES_Event ThisEvent)
                 beaconStableCount = 0;
             }
 
-            // 3. Step MG90S feeder servo software ramp every 10 ms tick
+            // Step the gate servo.
             Sluggy_ServiceFeederServo();
 
-            // Restart periodic 10 ms sensor timer
+            // Poll again in 10 ms.
             ES_Timer_InitTimer(SENSOR_POLL_TIMER, SENSOR_POLL_PERIOD_MS);
         }
         break;

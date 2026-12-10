@@ -1,15 +1,5 @@
-/****************************************************************************
- * File:   SubAvoidanceHSM.c
- * Description:
- *   Collision Recovery & Inward-Arc Obstacle Bypass Sub-HSM:
- *     - Front bump (FL=X-08 or FR=X-07):
- *         1. Avoid_BackUp:      Reverse at -76% for 800 ms (or until rear tape)
- *         2. Avoid_PivotInward: Pivot Right (+55%, -55%) into white interior (380 ms)
- *         3. Avoid_ArcBypass:   Drive forward (+55%, +55%) 600 ms around obstacle
- *                               (stops immediately if front TAPE_DETECTED occurs)
- *     - Rear bump (RL=X-10 or RR=X-09 only):
- *         1. Avoid_BackUp:      Drive forward (+60%, +60%) for 350 ms -> complete
- ****************************************************************************/
+// Front bump: reverse, turn CW, drive forward. Rear bump: drive forward.
+// Both front bumpers while on the tape: reverse 1000 ms, CW 500 ms, then resume.
 
 #include "ES_Configure.h"
 #include "ES_Framework.h"
@@ -18,9 +8,6 @@
 #include "SluggyEventCheckers.h"
 #include "SubAvoidanceHSM.h"
 
-/*******************************************************************************
- * MODULE #DEFINES                                                             *
- ******************************************************************************/
 #define AVOID_DRIVE_SPEED       76      /* Back/forward breakaway speed (%) */
 #define AVOID_PIVOT_SPEED       70      /* Inward Right pivot speed (%) */
 #define AVOID_ARC_SPEED         64      /* Forward bypass speed (%) */
@@ -47,9 +34,6 @@ static const char *StateNames[] = {
 };
 
 
-/*******************************************************************************
- * PRIVATE MODULE VARIABLES                                                    *
- ******************************************************************************/
 static SubAvoidanceHSMState_t CurrentState = InitPSubState;
 static AvoidReason_t triggerReason = AVOID_REASON_BUMP;
 static uint16_t triggerMask = 0;
@@ -63,9 +47,6 @@ static uint8_t DoubleBumpOnTape(void)
     return (uint8_t)((triggerReason == AVOID_REASON_BUMP) && bothFront && onTape);
 }
 
-/*******************************************************************************
- * PUBLIC FUNCTIONS                                                            *
- ******************************************************************************/
 
 void SubAvoidance_SetTrigger(AvoidReason_t reason, uint16_t mask)
 {
@@ -110,14 +91,14 @@ ES_Event RunSubAvoidanceHSM(ES_Event ThisEvent)
                 isFrontTrigger = (triggerMask & TAPE_FRONT_MASK) != 0;
             }
             if (forceDoubleOnTape) {
-                // Both front bumpers while on the tape. Finish this reverse.
+                // Both front bumpers on the tape: finish the reverse.
                 Sluggy_Drive(-AVOID_DRIVE_SPEED, -AVOID_DRIVE_SPEED);
                 ES_Timer_InitTimer(NAV_TIMER, AVOID_DOUBLE_BACK_MS);
             } else if (isFrontTrigger) {
                 Sluggy_Drive(-AVOID_DRIVE_SPEED, -AVOID_DRIVE_SPEED);
                 ES_Timer_InitTimer(NAV_TIMER, AVOID_FRONT_BACK_MS);
             } else {
-                // Rear bump -> drive forward to break contact
+                // Rear bump drives forward.
                 Sluggy_Drive(AVOID_DRIVE_SPEED, AVOID_DRIVE_SPEED);
                 ES_Timer_InitTimer(NAV_TIMER, AVOID_REAR_FWD_MS);
             }
@@ -129,7 +110,7 @@ ES_Event RunSubAvoidanceHSM(ES_Event ThisEvent)
                 break;
             }
             if (isFrontTrigger && ((ThisEvent.EventParam & TAPE_REAR_MASK) != 0)) {
-                // Don't back over rear perimeter tape! Pivot inward immediately
+                // Rear tape ends the reverse.
                 nextState = Avoid_PivotInward;
                 makeTransition = TRUE;
                 ThisEvent.EventType = ES_NO_EVENT;
@@ -143,7 +124,7 @@ ES_Event RunSubAvoidanceHSM(ES_Event ThisEvent)
                     makeTransition = TRUE;
                     ThisEvent.EventType = ES_NO_EVENT;
                 } else {
-                    // Rear breakaway complete -> let NAV_TIMER bubble to SluggyHSM
+                    // Rear escape is done.
                     Sluggy_StopMotors();
                 }
             }
@@ -162,7 +143,7 @@ ES_Event RunSubAvoidanceHSM(ES_Event ThisEvent)
     case Avoid_PivotInward:
         switch (ThisEvent.EventType) {
         case ES_ENTRY:
-            // Pivot Right CW inward into open white arena (away from outer border)
+            // Turn CW.
             Sluggy_Drive(AVOID_PIVOT_SPEED, -AVOID_PIVOT_SPEED);
             ES_Timer_InitTimer(NAV_TIMER, forceDoubleOnTape ? AVOID_DOUBLE_CW_MS : AVOID_PIVOT_INWARD_MS);
             break;
@@ -177,7 +158,7 @@ ES_Event RunSubAvoidanceHSM(ES_Event ThisEvent)
         case ES_TIMEOUT:
             if (ThisEvent.EventParam == NAV_TIMER) {
                 if (forceDoubleOnTape) {
-                    // Reverse and CW are done. Let the timeout resume forward driving.
+                    // Resume forward driving.
                     Sluggy_StopMotors();
                 } else {
                     nextState = Avoid_ArcBypass;
@@ -206,8 +187,7 @@ ES_Event RunSubAvoidanceHSM(ES_Event ThisEvent)
 
         case TAPE_DETECTED:
             if ((ThisEvent.EventParam & TAPE_FRONT_MASK) != 0) {
-                // Reached boundary tape early -> stop & bubble TAPE_DETECTED up
-                // to AvoidanceState so SluggyHSM rejoins PerimeterSearchState!
+                // Front tape ends the bypass.
                 Sluggy_StopMotors();
             } else {
                 ThisEvent.EventType = ES_NO_EVENT;
@@ -215,7 +195,7 @@ ES_Event RunSubAvoidanceHSM(ES_Event ThisEvent)
             break;
 
         case ES_TIMEOUT:
-            // Let NAV_TIMER completion bubble up to SluggyHSM -> PerimeterSearchState
+            // Bypass done: resume the perimeter.
             if (ThisEvent.EventParam == NAV_TIMER) {
                 Sluggy_StopMotors();
             }

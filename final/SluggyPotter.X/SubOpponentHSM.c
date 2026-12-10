@@ -1,12 +1,4 @@
-/****************************************************************************
- * File:   SubOpponentHSM.c
- * Description:
- *   Opponent Engagement Sub-HSM (Left-Facing Coaxial Beacon Z-07, Digital Only):
- *     1. Opp_SpinScan:       360-deg slow CW tank spin searching for 2 kHz beacon.
- *     2. Opp_SpinUp + Burst: On beacon, stop and shoot on that heading.
- *                            Flywheels spin for 1.65 s, then 2 balls.
- *                            Both shots stay on that heading.
- ****************************************************************************/
+// Spin until the beacon is seen, stop, and fire 2 shots on that heading.
 
 #include "ES_Configure.h"
 #include "ES_Framework.h"
@@ -16,9 +8,6 @@
 #include "SluggyHSM.h"
 #include "SubOpponentHSM.h"
 
-/*******************************************************************************
- * MODULE #DEFINES                                                             *
- ******************************************************************************/
 #define OPP_SCAN_SPEED          70      /* CW spin speed (%) — breaks tank static friction */
 
 #define OPP_SCAN_TIMEOUT_MS     5000    /* Max search spin before leaving for the perimeter */
@@ -48,15 +37,9 @@ static const char *StateNames[] = {
 };
 
 
-/*******************************************************************************
- * PRIVATE MODULE VARIABLES                                                    *
- ******************************************************************************/
 static SubOpponentHSMState_t CurrentState = InitPSubState;
 static uint8_t shotsInVolley = 0;
 
-/*******************************************************************************
- * PUBLIC FUNCTIONS                                                            *
- ******************************************************************************/
 
 uint8_t InitSubOpponentHSM(uint8_t onLeadingEdge)
 {
@@ -93,7 +76,7 @@ ES_Event RunSubOpponentHSM(ES_Event ThisEvent)
     case Opp_SpinScan:
         switch (ThisEvent.EventType) {
         case ES_ENTRY:
-            // Slow CW tank spin to sweep left-facing coaxial beacon across 360 deg
+            // CW scan.
             Sluggy_Drive(OPP_SCAN_SPEED, -OPP_SCAN_SPEED);
             ES_Timer_InitTimer(NAV_TIMER, OPP_SCAN_TIMEOUT_MS);
             break;
@@ -105,7 +88,7 @@ ES_Event RunSubOpponentHSM(ES_Event ThisEvent)
             break;
 
         case ES_TIMEOUT:
-            // Let NAV_TIMER scan timeout bubble up to SluggyHSM to begin perimeter search
+            // No beacon: go find the tape.
             break;
 
         case ES_EXIT:
@@ -128,7 +111,7 @@ ES_Event RunSubOpponentHSM(ES_Event ThisEvent)
 
         case ES_TIMEOUT:
             if (ThisEvent.EventParam == NAV_TIMER) {
-                // A scan timeout may already have been queued when the beacon was found.
+                // Ignore a scan timeout that was already queued.
                 ThisEvent.EventType = ES_NO_EVENT;
             } else if (ThisEvent.EventParam == LAUNCHER_TIMER) {
                 nextState = Opp_GateFeed;
@@ -149,7 +132,7 @@ ES_Event RunSubOpponentHSM(ES_Event ThisEvent)
     case Opp_GateFeed:
         switch (ThisEvent.EventType) {
         case ES_ENTRY:
-            // Open MG90S gate at full speed to calibrated GATE_FEED_US (1400 us)
+            // Open the gate.
             Sluggy_SetFeederServo(GATE_FEED_US);
             ES_Timer_InitTimer(LAUNCHER_TIMER, OPP_GATE_FEED_MS);
             break;

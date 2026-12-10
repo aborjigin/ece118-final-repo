@@ -1,11 +1,4 @@
-/****************************************************************************
- * File:   SubTowerHSM.h
- * Description:
- *   Sub-HSM for Track-Wire-Free (or V-3 Track-Wire-Gated) Slime Tower locking:
- *   Reverse Pre-Scan -> Slow CW Rim & Banner Crawl -> Dual-Sensor Closed-Loop
- *   Banner Centering (V-4 Left + V-8 Right straddling shooter centerline) ->
- *   2-Ball 45-deg MG90S Burst -> 1.4 s Leave Cooldown to reach the next tower.
- ****************************************************************************/
+// Back up on a stripe, shoot 2 balls, then drive past the tower.
 
 #ifndef SUB_TOWER_HSM_H
 #define SUB_TOWER_HSM_H
@@ -17,10 +10,6 @@
 uint8_t InitSubTowerHSM(void);
 ES_Event RunSubTowerHSM(ES_Event ThisEvent);
 
-/**
- * @brief Returns TRUE if the front-left floor sensor was outside the perimeter
- *        tape when SubTowerHSM finished or aborted.
- */
 uint8_t SubTower_IsFrontOutside(void);
 
 #endif /* SUB_TOWER_HSM_H */

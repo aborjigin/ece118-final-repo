@@ -1,9 +1,4 @@
-/****************************************************************************
- * File:   SluggyMain.c
- * Description:
- *   Entry point for Sluggy Potter and the Philosopher's Slime (ECE-118).
- *   Initializes Uno32 board & robot hardware, then launches the ES_Framework.
- ****************************************************************************/
+// Start the board, the robot hardware, and the events-and-services loop.
 
 #include <xc.h>
 #include <stdio.h>
